@@ -1,0 +1,161 @@
+yarn install v1.22.22
+[1/5] Validating package.json...
+[2/5] Resolving packages...
+[3/5] Fetching packages...
+info There appears to be trouble with your network connection. Retrying...
+info There appears to be trouble with your network connection. Retrying...
+[4/5] Linking dependencies...
+[5/5] Building fresh packages...
+$ yarn test && yarn build
+yarn run v1.22.22
+$ cross-env NODE_ENV=test jest --env=jsdom
+PASS __tests__/formatElements.test.js (12.805 s)
+PASS __tests__/transCore.test.js (14.026 s)
+  ● Console
+
+    console.warn
+      [next-translate] "nsWithEmpty:emptyKey" is missing in current namespace configuration. Try adding "emptyKey" to the namespace "nsWithEmpty".
+
+      295 |     return
+      296 |   }
+    > 297 |   console.warn(
+          |           ^
+      298 |     `[next-translate] "${namespace}:${i18nKey}" is missing in current namespace configuration. Try adding "${i18nKey}" to the namespace "${namespace}".`
+      299 |   )
+      300 | }
+
+      at logger (src/transCore.tsx:297:11)
+      at t (src/transCore.tsx:98:7)
+      at Object.<anonymous> (__tests__/transCore.test.js:154:12)
+
+PASS __tests__/getT.test.js (14.126 s)
+PASS __tests__/loadNamespaces.test.js (13.944 s)
+PASS __tests__/getPageNamespaces.test.js (13.777 s)
+PASS __tests__/TransText.test.js (18.098 s)
+PASS __tests__/I18nProvider.test.js (17.997 s)
+  ● Console
+
+    console.error
+      Warning: React has detected a change in the order of Hooks called by I18nProvider. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks
+      
+         Previous render            Next render
+         ------------------------------------------------------
+      1. useContext                 useMemo
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      
+          at I18nProvider (/testbed/src/I18nProvider.tsx:11:9)
+          at App (/testbed/__tests__/I18nProvider.test.js:11:39)
+
+      20 |   }
+      21 |
+    > 22 |   const t = isServer() ? getT() : useMemo(getT, [defaultNS, lang])
+         |                                          ^
+      23 |   return { t, lang }
+      24 | }
+      25 |
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnOnHookMismatchInDev (node_modules/react-dom/cjs/react-dom.development.js:16220:9)
+      at updateHookTypesDev (node_modules/react-dom/cjs/react-dom.development.js:16179:9)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17881:7)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at useT (src/createTranslation.tsx:22:42)
+      at useTranslation (src/useTranslation.tsx:21:10)
+      at I18nProvider (src/I18nProvider.tsx:16:46)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:16305:18)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom.development.js:19588:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21601:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27426:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26560:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26466:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26434:7)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:26085:20)
+      at flushSyncCallbacks (node_modules/react-dom/cjs/react-dom.development.js:12042:22)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+PASS __tests__/Trans.test.js (17.706 s)
+PASS __tests__/withTranslation.test.js (18.122 s)
+PASS __tests__/useTranslation.test.js (17.52 s)
+FAIL __tests__/DynamicNamespaces.test.js (18.699 s)
+  ● Console
+
+    console.error
+      Warning: React has detected a change in the order of Hooks called by I18nProvider. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks
+      
+         Previous render            Next render
+         ------------------------------------------------------
+      1. useContext                 useMemo
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      
+          at I18nProvider (/testbed/src/I18nProvider.tsx:11:9)
+          at App (/testbed/__tests__/DynamicNamespaces.test.js:20:39)
+
+      20 |   }
+      21 |
+    > 22 |   const t = isServer() ? getT() : useMemo(getT, [defaultNS, lang])
+         |                                          ^
+      23 |   return { t, lang }
+      24 | }
+      25 |
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnOnHookMismatchInDev (node_modules/react-dom/cjs/react-dom.development.js:16220:9)
+      at updateHookTypesDev (node_modules/react-dom/cjs/react-dom.development.js:16179:9)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17881:7)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at useT (src/createTranslation.tsx:22:42)
+      at useTranslation (src/useTranslation.tsx:21:10)
+      at I18nProvider (src/I18nProvider.tsx:16:46)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:16305:18)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom.development.js:19588:20)
+      at beginWork (node_modules/react-dom/cjs/react-dom.development.js:21601:16)
+      at beginWork$1 (node_modules/react-dom/cjs/react-dom.development.js:27426:14)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:26560:12)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:26466:5)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom.development.js:26434:7)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:26085:20)
+      at flushSyncCallbacks (node_modules/react-dom/cjs/react-dom.development.js:12042:22)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+  ● DynamicNamespaces › should reload namespaces when lang changes
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "es", "common"
+    Received: "en", "common"
+
+    Number of calls: 1
+
+      47 |     })
+      48 |
+    > 49 |     expect(loadLocale).toHaveBeenCalledWith('es', 'common')
+         |                        ^
+      50 |
+      51 |     await act(async () => {
+      52 |       await Promise.resolve()
+
+      at Object.<anonymous> (__tests__/DynamicNamespaces.test.js:49:24)
+
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+Test Suites: 1 failed, 10 passed, 11 total
+Tests:       1 failed, 146 passed, 147 total
+Snapshots:   0 total
+Time:        37.031 s
+Ran all test suites.
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
+yarn run v1.22.22
+$ yarn clean && cross-env NODE_ENV=production && yarn tsc
+$ yarn clean:build && yarn clean:examples
+$ del lib appWith* Dynamic* I18n* index context loadNa* setLang* Trans* useT* withT* getP* getC* *.d.ts getT transC* wrapT* types formatElements isServer AppDirI18nProvider* createTrans*
+$ del examples/**/.next examples/**/node_modules examples/**/yarn.lock
+$ tsc -p tsconfig.json && tsc -p tsconfig-cjs.json && node build-packages.js
+Done in 24.42s.

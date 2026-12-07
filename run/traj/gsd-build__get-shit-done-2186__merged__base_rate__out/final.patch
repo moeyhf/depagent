@@ -1,0 +1,115 @@
+diff --git a/get-shit-done/bin/lib/commands.cjs b/get-shit-done/bin/lib/commands.cjs
+index 630b470..e63a4c3 100644
+--- a/get-shit-done/bin/lib/commands.cjs
++++ b/get-shit-done/bin/lib/commands.cjs
+@@ -761,7 +761,13 @@ function cmdScaffold(cwd, type, options, raw) {
+   const today = new Date().toISOString().split('T')[0];
+ 
+   // Find phase directory
+-  const phaseInfo = phase ? findPhaseInternal(cwd, phase) : null;
++  let phaseInfo = phase ? findPhaseInternal(cwd, phase) : null;
++
++  // Prevent using archived phase directories for scaffolding
++  if (phaseInfo?.archived) {
++    error(`Phase ${phase} exists only in archived milestone ${phaseInfo.archived}. Create a new phase directory for the current milestone first.`);
++  }
++
+   const phaseDir = phaseInfo ? path.join(cwd, phaseInfo.directory) : null;
+ 
+   if (phase && !phaseDir && type !== 'phase-dir') {
+diff --git a/get-shit-done/bin/lib/init.cjs b/get-shit-done/bin/lib/init.cjs
+index 214baa2..23fe200 100644
+--- a/get-shit-done/bin/lib/init.cjs
++++ b/get-shit-done/bin/lib/init.cjs
+@@ -58,6 +58,30 @@ function cmdInitExecutePhase(cwd, phase, raw, options = {}) {
+ 
+   const roadmapPhase = getRoadmapPhaseInternal(cwd, phase);
+ 
++  // If the only disk match comes from an archived milestone, prefer the
++  // current milestone's ROADMAP entry so execute-phase and similar flows
++  // don't attach to shipped work that reused the same phase number.
++  if (phaseInfo?.archived) {
++    const roadmapPhase = getRoadmapPhaseInternal(cwd, phase);
++    if (roadmapPhase?.found) {
++      const phaseName = roadmapPhase.phase_name;
++      phaseInfo = {
++        found: true,
++        directory: null,
++        phase_number: roadmapPhase.phase_number,
++        phase_name: phaseName,
++        phase_slug: phaseName ? phaseName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : null,
++        plans: [],
++        summaries: [],
++        incomplete_plans: [],
++        has_research: false,
++        has_context: false,
++        has_verification: false,
++        has_reviews: false,
++      };
++    }
++  }
++
+   // Fallback to ROADMAP.md if no phase directory exists yet
+   if (!phaseInfo && roadmapPhase?.found) {
+     const phaseName = roadmapPhase.phase_name;
+@@ -181,6 +205,30 @@ function cmdInitPlanPhase(cwd, phase, raw, options = {}) {
+ 
+   const roadmapPhase = getRoadmapPhaseInternal(cwd, phase);
+ 
++  // If the only disk match comes from an archived milestone, prefer the
++  // current milestone's ROADMAP entry so plan-phase and similar flows
++  // don't attach to shipped work that reused the same phase number.
++  if (phaseInfo?.archived) {
++    const roadmapPhase = getRoadmapPhaseInternal(cwd, phase);
++    if (roadmapPhase?.found) {
++      const phaseName = roadmapPhase.phase_name;
++      phaseInfo = {
++        found: true,
++        directory: null,
++        phase_number: roadmapPhase.phase_number,
++        phase_name: phaseName,
++        phase_slug: phaseName ? phaseName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : null,
++        plans: [],
++        summaries: [],
++        incomplete_plans: [],
++        has_research: false,
++        has_context: false,
++        has_verification: false,
++        has_reviews: false,
++      };
++    }
++  }
++
+   // Fallback to ROADMAP.md if no phase directory exists yet
+   if (!phaseInfo && roadmapPhase?.found) {
+     const phaseName = roadmapPhase.phase_name;
+@@ -552,6 +600,29 @@ function cmdInitVerifyWork(cwd, phase, raw) {
+   const config = loadConfig(cwd);
+   let phaseInfo = findPhaseInternal(cwd, phase);
+ 
++  // If the only disk match comes from an archived milestone, prefer the
++  // current milestone's ROADMAP entry so verify-work and similar flows
++  // don't attach to shipped work that reused the same phase number.
++  if (phaseInfo?.archived) {
++    const roadmapPhase = getRoadmapPhaseInternal(cwd, phase);
++    if (roadmapPhase?.found) {
++      const phaseName = roadmapPhase.phase_name;
++      phaseInfo = {
++        found: true,
++        directory: null,
++        phase_number: roadmapPhase.phase_number,
++        phase_name: phaseName,
++        phase_slug: phaseName ? phaseName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : null,
++        plans: [],
++        summaries: [],
++        incomplete_plans: [],
++        has_research: false,
++        has_context: false,
++        has_verification: false,
++      };
++    }
++  }
++
+   // Fallback to ROADMAP.md if no phase directory exists yet
+   if (!phaseInfo) {
+     const roadmapPhase = getRoadmapPhaseInternal(cwd, phase);

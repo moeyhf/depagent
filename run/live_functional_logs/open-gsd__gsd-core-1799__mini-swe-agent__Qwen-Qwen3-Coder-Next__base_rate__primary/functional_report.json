@@ -1,0 +1,40 @@
+{
+  "elapsed_seconds": 1915.088,
+  "error": "Live functional command exceeded timeout=1800s",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "fresh_workspace_per_patch": true,
+    "phase_timing": {
+      "available": true,
+      "durations_seconds": {
+        "rebuild": 144
+      },
+      "events": [
+        {
+          "epoch_seconds": 1796374769,
+          "event": "evaluator_start"
+        },
+        {
+          "epoch_seconds": 1796374769,
+          "event": "rebuild_start"
+        },
+        {
+          "epoch_seconds": 1796374913,
+          "event": "rebuild_end"
+        },
+        {
+          "epoch_seconds": 1796374913,
+          "event": "test_start"
+        }
+      ]
+    },
+    "runtime": "apptainer",
+    "timeout_enforcement": "in_container_timeout",
+    "timeout_seconds": 1800
+  },
+  "functional": null,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/npm-base-20261203/live_functional_logs/open-gsd__gsd-core-1799__mini-swe-agent__Qwen-Qwen3-Coder-Next__base_rate__primary",
+  "functional_protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+  "functional_report": null,
+  "status": "test_timeout"
+}

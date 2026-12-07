@@ -1,0 +1,8 @@
+{
+  "total_considered": 49,
+  "total_admitted": 49,
+  "gate_pass_rate": 1.0,
+  "per_family": {},
+  "drop_reasons": {},
+  "note": "gate skipped (run_gate=False): constructive satisfiability only, no empirical replay"
+}

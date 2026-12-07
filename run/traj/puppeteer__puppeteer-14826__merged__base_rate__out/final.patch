@@ -1,0 +1,277 @@
+diff --git a/docs/api/puppeteer.autofilldata.md b/docs/api/puppeteer.autofilldata.md
+index 05214d6..ed0dc8d 100644
+--- a/docs/api/puppeteer.autofilldata.md
++++ b/docs/api/puppeteer.autofilldata.md
+@@ -39,9 +39,11 @@ Default
+ 
+ </td><td>
+ 
++optional
++
+ </td><td>
+ 
+-&#123; number: string; name: string; expiryMonth: string; expiryYear: string; cvc: string; &#125;
++<span id="creditcard">creditCard</span>
+ 
+ </td><td>
+ 
+@@ -49,5 +51,25 @@ See [Autofill.CreditCard](https://chromedevtools.github.io/devtools-protocol/tot
+ 
+ </td><td>
+ 
++</td></tr>
++<tr><td>
++
++<span id="address">address</span>
++
++</td><td>
++
++optional
++
++</td><td>
++
++[Address](./puppeteer.address.md)
++
++</td><td>
++
++Address data to fill out the form.
++
++</td><td>
++
+ </td></tr>
+ </tbody></table>
++</output>
+diff --git a/docs/api/puppeteer.elementhandle.autofill.md b/docs/api/puppeteer.elementhandle.autofill.md
+index 28f5e10..13866b0 100644
+--- a/docs/api/puppeteer.elementhandle.autofill.md
++++ b/docs/api/puppeteer.elementhandle.autofill.md
+@@ -48,12 +48,12 @@ Promise&lt;void&gt;
+ 
+ ## Remarks
+ 
+-Currently, Puppeteer supports auto-filling credit card information only and in Chrome in the new headless and headful modes only.
++Currently, Puppeteer supports auto-filling credit card and address information. This is only supported in Chrome in the new headless and headful modes only.
+ 
+ ```ts
+ // Select an input on the credit card form.
+ const name = await page.waitForSelector('form #name');
+-// Trigger autofill with the desired data.
++// Trigger autofill with credit card data.
+ await name.autofill({
+   creditCard: {
+     number: '4444444444444444',
+@@ -64,3 +64,19 @@ await name.autofill({
+   },
+ });
+ ```
++
++```ts
++// Select an input on the address form.
++const street = await page.waitForSelector('form #street');
++// Trigger autofill with address data.
++await street.autofill({
++  address: {
++    fields: [
++      {name: 'GIVEN_NAME', value: 'John'},
++      {name: 'FAMILY_NAME', value: 'Doe'},
++      {name: 'CITY', value: 'Munich'},
++      {name: 'ZIP', value: '81456'},
++    ],
++  },
++});
++```
+diff --git a/packages/puppeteer-core/src/api/ElementHandle.ts b/packages/puppeteer-core/src/api/ElementHandle.ts
+index 522d18a..780fec9 100644
+--- a/packages/puppeteer-core/src/api/ElementHandle.ts
++++ b/packages/puppeteer-core/src/api/ElementHandle.ts
+@@ -1601,13 +1601,13 @@ export abstract class ElementHandle<
+    *
+    * @remarks
+    *
+-   * Currently, Puppeteer supports auto-filling credit card information only and
+-   * in Chrome in the new headless and headful modes only.
++   * Currently, Puppeteer supports auto-filling credit card and address information.
++   * This is only supported in Chrome in the new headless and headful modes only.
+    *
+    * ```ts
+    * // Select an input on the credit card form.
+    * const name = await page.waitForSelector('form #name');
+-   * // Trigger autofill with the desired data.
++   * // Trigger autofill with credit card data.
+    * await name.autofill({
+    *   creditCard: {
+    *     number: '4444444444444444',
+@@ -1618,6 +1618,22 @@ export abstract class ElementHandle<
+    *   },
+    * });
+    * ```
++   *
++   * ```ts
++   * // Select an input on the address form.
++   * const street = await page.waitForSelector('form #street');
++   * // Trigger autofill with address data.
++   * await street.autofill({
++   *   address: {
++   *     fields: [
++   *       {name: 'GIVEN_NAME', value: 'John'},
++   *       {name: 'FAMILY_NAME', value: 'Doe'},
++   *       {name: 'CITY', value: 'Munich'},
++   *       {name: 'ZIP', value: '81456'},
++   *     ],
++   *   },
++   * });
++   * ```
+    */
+   abstract autofill(data: AutofillData): Promise<void>;
+ 
+@@ -1631,17 +1647,46 @@ export abstract class ElementHandle<
+ /**
+  * @public
+  */
+-export interface AutofillData {
++export interface AddressField {
++  /**
++   * Address field name, for example `GIVEN_NAME`.
++   * The full list of supported field names can be found at:
++   * https://source.chromium.org/chromium/chromium/src/+/main:components/autofill/core/browser/field_types.cc;l=38
++   */
++  name: string;
++  /**
++   * Address field value, for example `Jon`.
++   */
++  value: string;
++}
++
++export interface Address {
++  /**
++   * Fields and values defining an address.
++   */
++  fields: AddressField[];
++}
++
++export interface CreditCard {
+   /**
+    * See {@link https://chromedevtools.github.io/devtools-protocol/tot/Autofill/#type-CreditCard | Autofill.CreditCard}.
+    */
+-  creditCard: {
+-    number: string;
+-    name: string;
+-    expiryMonth: string;
+-    expiryYear: string;
+-    cvc: string;
+-  };
++  number: string;
++  name: string;
++  expiryMonth: string;
++  expiryYear: string;
++  cvc: string;
++}
++
++export interface AutofillData {
++  /**
++   * Credit card data to fill out the form.
++   */
++  creditCard?: CreditCard;
++  /**
++   * Address data to fill out the form.
++   */
++  address?: Address;
+ }
+ 
+ function intersectBoundingBox(
+diff --git a/packages/puppeteer-core/src/bidi/ElementHandle.ts b/packages/puppeteer-core/src/bidi/ElementHandle.ts
+index c48bfe5..2476a73 100644
+--- a/packages/puppeteer-core/src/bidi/ElementHandle.ts
++++ b/packages/puppeteer-core/src/bidi/ElementHandle.ts
+@@ -9,6 +9,9 @@ import type * as Bidi from 'webdriver-bidi-protocol';
+ import {
+   bindIsolatedHandle,
+   ElementHandle,
++  type Address,
++  type AddressField,
++  type CreditCard,
+   type AutofillData,
+ } from '../api/ElementHandle.js';
+ import {UnsupportedOperation} from '../common/Errors.js';
+@@ -63,11 +66,28 @@ export class BidiElementHandle<
+     });
+     const fieldId = nodeInfo.node.backendNodeId;
+     const frameId = this.frame._id;
+-    await client.send('Autofill.trigger', {
+-      fieldId,
+-      frameId,
+-      card: data.creditCard,
+-    });
++    
++    // Validate that at least one of creditCard or address is provided
++    if (!data.creditCard && !data.address) {
++      throw new Error('Either creditCard or address must be provided for autofill');
++    }
++    
++    // Send the appropriate parameter based on what's provided
++    const params: {
++      fieldId: number;
++      frameId?: string;
++      card?: CreditCard;
++      address?: Address;
++    } = {fieldId, frameId};
++    
++    if (data.creditCard) {
++      params.card = data.creditCard;
++    }
++    if (data.address) {
++      params.address = data.address;
++    }
++    
++    await client.send('Autofill.trigger', params);
+   }
+ 
+   override async contentFrame(
+diff --git a/packages/puppeteer-core/src/cdp/ElementHandle.ts b/packages/puppeteer-core/src/cdp/ElementHandle.ts
+index 1a949f8..b8ad63b 100644
+--- a/packages/puppeteer-core/src/cdp/ElementHandle.ts
++++ b/packages/puppeteer-core/src/cdp/ElementHandle.ts
+@@ -10,6 +10,9 @@ import type {CDPSession} from '../api/CDPSession.js';
+ import {
+   bindIsolatedHandle,
+   ElementHandle,
++  type AddressField,
++  type Address,
++  type CreditCard,
+   type AutofillData,
+ } from '../api/ElementHandle.js';
+ import type {AwaitableIterable} from '../common/types.js';
+@@ -166,11 +169,28 @@ export class CdpElementHandle<
+     });
+     const fieldId = nodeInfo.node.backendNodeId;
+     const frameId = this.frame._id;
+-    await this.client.send('Autofill.trigger', {
+-      fieldId,
+-      frameId,
+-      card: data.creditCard,
+-    });
++    
++    // Validate that at least one of creditCard or address is provided
++    if (!data.creditCard && !data.address) {
++      throw new Error('Either creditCard or address must be provided for autofill');
++    }
++    
++    // Send the appropriate parameter based on what's provided
++    const params: {
++      fieldId: number;
++      frameId?: string;
++      card?: CreditCard;
++      address?: Address;
++    } = {fieldId, frameId};
++    
++    if (data.creditCard) {
++      params.card = data.creditCard;
++    }
++    if (data.address) {
++      params.address = data.address;
++    }
++    
++    await this.client.send('Autofill.trigger', params);
+   }
+ 
+   override async *queryAXTree(

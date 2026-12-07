@@ -1,0 +1,71 @@
+diff --git a/lib/db/notion/filterCollectionViewData.js b/lib/db/notion/filterCollectionViewData.js
+index d3ee442..c15ec38 100644
+--- a/lib/db/notion/filterCollectionViewData.js
++++ b/lib/db/notion/filterCollectionViewData.js
+@@ -276,6 +276,13 @@ function comparePropertyValues(left, right, propertySchema) {
+   }
+ 
+   if (propertySchema?.type === 'date') {
++    const leftDate = new Date(left)
++    const rightDate = new Date(right)
++    // If both are valid dates, compare timestamps
++    if (!isNaN(leftDate.getTime()) && !isNaN(rightDate.getTime())) {
++      return leftDate.getTime() - rightDate.getTime()
++    }
++    // Fall back to string comparison if dates are invalid
+     return normalizeDate(left).localeCompare(normalizeDate(right))
+   }
+ 
+@@ -337,15 +344,48 @@ function matchesFilter(values, filter, propertySchema) {
+     case 'number_less_than_or_equal_to':
+       return toNumber(actualValues[0]) <= toNumber(expectedValues[0])
+     case 'date_is':
++      // For date_is, we compare only the date part (YYYY-MM-DD)
+       return normalizeDate(actualValues[0]) === normalizeDate(expectedValues[0])
+-    case 'date_is_before':
++    case 'date_is_before': {
++      // For date_is_before, try to use full datetime if possible
++      const actualDate = new Date(actualValues[0])
++      const expectedDate = new Date(expectedValues[0])
++      if (!isNaN(actualDate.getTime()) && !isNaN(expectedDate.getTime())) {
++        return actualDate.getTime() < expectedDate.getTime()
++      }
++      // Fall back to string comparison if dates are invalid
+       return normalizeDate(actualValues[0]) < normalizeDate(expectedValues[0])
+-    case 'date_is_after':
++    }
++    case 'date_is_after': {
++      // For date_is_after, try to use full datetime if possible
++      const actualDate = new Date(actualValues[0])
++      const expectedDate = new Date(expectedValues[0])
++      if (!isNaN(actualDate.getTime()) && !isNaN(expectedDate.getTime())) {
++        return actualDate.getTime() > expectedDate.getTime()
++      }
++      // Fall back to string comparison if dates are invalid
+       return normalizeDate(actualValues[0]) > normalizeDate(expectedValues[0])
+-    case 'date_is_on_or_before':
++    }
++    case 'date_is_on_or_before': {
++      // For date_is_on_or_before, try to use full datetime if possible
++      const actualDate = new Date(actualValues[0])
++      const expectedDate = new Date(expectedValues[0])
++      if (!isNaN(actualDate.getTime()) && !isNaN(expectedDate.getTime())) {
++        return actualDate.getTime() <= expectedDate.getTime()
++      }
++      // Fall back to string comparison if dates are invalid
+       return normalizeDate(actualValues[0]) <= normalizeDate(expectedValues[0])
+-    case 'date_is_on_or_after':
++    }
++    case 'date_is_on_or_after': {
++      // For date_is_on_or_after, try to use full datetime if possible
++      const actualDate = new Date(actualValues[0])
++      const expectedDate = new Date(expectedValues[0])
++      if (!isNaN(actualDate.getTime()) && !isNaN(expectedDate.getTime())) {
++        return actualDate.getTime() >= expectedDate.getTime()
++      }
++      // Fall back to string comparison if dates are invalid
+       return normalizeDate(actualValues[0]) >= normalizeDate(expectedValues[0])
++    }
+     case 'relation_contains':
+     case 'person_contains':
+       return expectedValues.some(value => actualValues.includes(value))

@@ -1,0 +1,13 @@
+diff --git a/src/phase.cts b/src/phase.cts
+index 51d1828..e2d7c26 100644
+--- a/src/phase.cts
++++ b/src/phase.cts
+@@ -1468,7 +1468,7 @@ function cmdPhaseComplete(cwd: string, phaseNum: string, raw: boolean): void {
+ 
+         const phaseEscaped = phaseMarkdownRegexSource(phaseNum);
+         const checkboxPattern = new RegExp(
+-          `(-\\s*\\[)[ ](\\]\\s*.*Phase\\s+${phaseEscaped}${OPTIONAL_PHASE_TAG_SOURCE}[:\\s][^\\n]*)`,
++          `(-\\s*\\[)[ ](\\]\\s*[\\s*]*Phase\\s+${phaseEscaped}${OPTIONAL_PHASE_TAG_SOURCE}[:\\s][^\\n]*)`,
+           'i',
+         );
+         roadmapContent = roadmapContent.replace(

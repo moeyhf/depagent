@@ -1,0 +1,16 @@
+diff --git a/src/I18nProvider.tsx b/src/I18nProvider.tsx
+index 8230eb3..32e0ca5 100644
+--- a/src/I18nProvider.tsx
++++ b/src/I18nProvider.tsx
+@@ -28,6 +28,11 @@ export default function I18nProvider({
+   const pluralRules = new Intl.PluralRules(ignoreLang ? undefined : lang)
+   const t = transCore({ config, allNamespaces, pluralRules, lang })
+ 
++  // Update globalThis.__NEXT_TRANSLATE__ so that createTranslation can read the correct lang
++  if (typeof window !== 'undefined') {
++    globalThis.__NEXT_TRANSLATE__ = { lang, namespaces: allNamespaces, config }
++  }
++
+   return (
+     <I18nContext.Provider value={{ lang, t }}>
+       <InternalContext.Provider value={{ ns: allNamespaces, config }}>

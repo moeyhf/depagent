@@ -1,0 +1,1413 @@
+
+> manifest-shared@0.1.0 test
+> jest --json --outputFile=/testbed/reports/shared-jest.json --runInBand
+
+PASS __tests__/subscription.spec.ts (6.898 s)
+PASS __tests__/agent-type.spec.ts
+PASS __tests__/provider-inference.spec.ts
+PASS __tests__/tiers.spec.ts
+PASS __tests__/auth-types.spec.ts
+PASS __tests__/api-key.spec.ts
+
+Test Suites: 6 passed, 6 total
+Tests:       83 passed, 83 total
+Snapshots:   0 total
+Time:        16.713 s
+Ran all test suites.
+Test results written to: ../../reports/shared-jest.json
+
+> manifest-backend@0.1.0 test
+> jest --json --outputFile=/testbed/reports/backend-unit.json --runInBand --forceExit
+
+PASS src/routing/proxy/__tests__/proxy.service.spec.ts (46.151 s)
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.9[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyService] [39m[33mNo model available for agent=agent-1: tier=simple model=null provider=null confidence=0.5 reason=ambiguous[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyService] [39m[33mNo model available for agent=agent-1: tier=simple model=null provider=null confidence=0.5 reason=ambiguous[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyService] [39m[33mNo model available for agent=agent-1: tier=simple model=null provider=null confidence=0.5 reason=ambiguous[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyService] [39m[33mNo model available for agent=agent-1: tier=simple model=null provider=null confidence=0.5 reason=ambiguous[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyService] [39m[33mNo model available for agent=agent-1: tier=simple model=null provider=null confidence=0.5 reason=ambiguous[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=qwen3.5-flash provider=Alibaba auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=complex model=claude-sonnet-4 provider=Anthropic auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=complex model=claude-sonnet-4-6 provider=Anthropic auth_type=subscription confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=grok-2 provider=xai auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-4o-mini provider=OpenAI auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=custom:cp-uuid/llama-3.1-70b provider=custom:cp-uuid auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=custom:cp-missing/model provider=custom:cp-missing auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=copilot/claude-sonnet-4.6 provider=copilot auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=copilot auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=openai auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=llama3 provider=Ollama auth_type=undefined confidence=0.7[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=claude-sonnet-4 provider=Anthropic auth_type=subscription confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-5.4 provider=OpenAI auth_type=undefined confidence=0.95[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-5.4)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyFallbackService] [39m[33mProvider transport failure: provider=OpenAI model=gpt-4o status=503 message=Failed to reach upstream provider[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyFallbackService] [39m[33mProvider transport failure: provider=OpenAI model=gpt-4o status=503 message=Failed to reach upstream provider: Failed to parse URL from https://bad.example/v1?key=***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gpt-5.1-codex-mini provider=OpenAI auth_type=subscription confidence=0.7[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=deepseek-chat provider=DeepSeek auth_type=api_key (primary=gpt-5.1-codex-mini)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [95m  DEBUG[39m [38;5;3m[ProxyFallbackService] [39m[95mFallback 0: skipping model=unknown-model (no provider data)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [95m  DEBUG[39m [38;5;3m[ProxyFallbackService] [39m[95mFallback 0: skipping model=claude-sonnet-4 provider=Anthropic (no API key)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=deepseek-chat provider=DeepSeek auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=model-a provider=ProvA auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=model-b provider=ProvA auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=model-a provider=ProvA auth_type=api_key (primary=gpt-4o)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyFallbackService] [39m[33mProvider transport failure: provider=ProvA model=model-a status=504 message=Upstream provider request timed out[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=model-b provider=ProvA auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=model-a provider=ProvA auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=model-b provider=ProvA auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=api_key confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=subscription (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=api_key confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4-6 provider=Anthropic auth_type=subscription (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=complex model=claude-sonnet-4 provider=Anthropic auth_type=subscription confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=gpt-4o provider=OpenAI auth_type=api_key (primary=claude-sonnet-4)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=claude-sonnet-4 provider=Anthropic auth_type=subscription confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=gemini-2.5-flash provider=Google auth_type=subscription (primary=claude-sonnet-4)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=api_key confidence=0.8[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [95m  DEBUG[39m [38;5;3m[ProxyFallbackService] [39m[95mFallback 0: skipping model=claude-sonnet-4 provider=Anthropic (no API key)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=deepseek-chat provider=DeepSeek auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=niche-model-v1 provider=niche-provider auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=custom:cp-abc/my-model provider=custom:cp-abc auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=simple model=gemini-flash provider=Google auth_type=undefined confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=deepseek-chat provider=DeepSeek auth_type=api_key (primary=gemini-flash)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=deepseek-chat provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=claude-sonnet-4 provider=anthropic auth_type=subscription confidence=0.9[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-haiku-3-5 provider=Anthropic auth_type=api_key (primary=claude-sonnet-4)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=openai auth_type=subscription confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=claude-sonnet-4 provider=anthropic auth_type=subscription confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=openai auth_type=api_key confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=claude-sonnet-4 provider=anthropic auth_type=api_key confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=gpt-4o provider=OpenAI auth_type=subscription (primary=claude-sonnet-4)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=MiniMax-M2.5 provider=minimax auth_type=subscription confidence=1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=gpt-4o provider=OpenAI auth_type=undefined confidence=0.8[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [32m    LOG[39m [38;5;3m[ProxyService] [39m[32mProxy: tier=standard model=MiniMax-M2.5 provider=minimax auth_type=subscription confidence=1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:10 AM [33m   WARN[39m [38;5;3m[ProxyFallbackService] [39m[33mIgnoring invalid MiniMax subscription resource URL[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Internal failure[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Internal failure[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Bad request: messages required[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Bad request: messages required[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Too many requests — wait a few seconds and retry.[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Internal failure[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Bad request[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Http Exception[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Http Exception[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Too many requests[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Too many requests[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Rate limit exceeded[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Too many concurrent requests[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Too many requests — wait a few seconds and retry.[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record success message: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 429: provider=OpenAI model=gpt-4o tier=standard body={"error": "rate limit"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 403: provider=OpenAI model=gpt-4o tier=standard body={"error":{"message":"Key limit exceeded"}}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 429: provider=OpenAI model=gpt-4o tier=standard body={"error":"rate limit"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 500: provider=Anthropic model=claude-opus-4 tier=complex body=Internal server error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 400: provider=OpenAI model=gpt-4o tier=standard body={"error":"bad request"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record provider error: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 429: provider=OpenAI model=gpt-4o tier=standard body={"error":"rate limit"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 429: provider=OpenAI model=gpt-4o tier=standard body={"error":"rate limit"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 401: provider=OpenAI model=gpt-4o tier=standard body={"error":{"message":"Unauthorized"}}[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Sensitive internal error details[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: messages array is required[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: string error[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: mid-stream failure[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: mid-stream failure[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Rate limit exceeded[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Limit exceeded[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Limit exceeded[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Limit exceeded[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: Limit exceeded[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 403: provider=OpenAI model=gpt-4o tier=standard body={"error":"bad"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 500: provider=OpenAI model=gpt-4o tier=standard body={"error":"bad"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 403: provider=OpenAI model=gpt-4o tier=standard body=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 502: provider=OpenAI model=gpt-4o tier=standard body={"error":"bad gateway"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyController] [39m[33mFailed to record provider error: Error: DB connection failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 429: provider=OpenAI model=gpt-4o tier=standard body={"error":"rate limit"}[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [31m  ERROR[39m [38;5;3m[ProxyController] [39m[31mProxy error: stream broke[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 400: provider=Anthropic model=claude-sonnet-4 tier=standard body={"error":"bad request"}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFallback chain exhausted: primary error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFallback chain exhausted: primary error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record fallback errors: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record primary failure: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record primary failure: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record fallback success: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record primary failure: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record fallback errors: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record fallback success: Error: DB write failed[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFallback chain exhausted: primary error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFallback chain exhausted: primary error[39m
+PASS src/routing/proxy/__tests__/proxy.controller.spec.ts (14.014 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFallback chain exhausted: primary error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:24 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 400: provider=OpenAI model=gpt-4o-mini tier=simple body=bad request[39m
+PASS src/routing/proxy/__tests__/anthropic-adapter.spec.ts
+PASS src/model-discovery/model-discovery.service.spec.ts (8.351 s)
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [33m   WARN[39m [38;5;3m[ModelDiscoveryService] [39m[33mFailed to decrypt key for provider openai[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 0 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 2 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 0 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo models.dev data for openai — using 1 models from OpenRouter[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 0 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 0 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 0 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 0 models for provider anthropic (agent agent-1)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [33m   WARN[39m [38;5;3m[ModelDiscoveryService] [39m[33mDiscovery failed for openai: Error: DB write failed[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider Mistral (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider unknown-provider (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider unknown-provider (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo models.dev data for anthropic — using 2 models from OpenRouter[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 2 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 4 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 4 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 4 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 3 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 5 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 7 models for provider minimax (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo models.dev data for openai — using 1 models from OpenRouter[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 4 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 0 models for provider qwen (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo token for subscription provider anthropic — using 3 fallback models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 3 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo token for subscription provider anthropic — using 3 fallback models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 3 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo token for subscription provider openai — using 4 fallback models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 4 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 11 models for provider copilot (agent agent-1)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [33m   WARN[39m [38;5;3m[ModelDiscoveryService] [39m[33mCopilot token exchange failed for model discovery — falling back to known models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo token for subscription provider copilot — using 11 fallback models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 11 models for provider copilot (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 11 models for provider copilot (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo token for subscription provider anthropic — using 3 fallback models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 3 models for provider anthropic (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNative API returned 0 models for openai — using 1 models from models.dev[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo models.dev data for openai — using 1 models from OpenRouter[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mNo models.dev data for openai — using 1 models from OpenRouter[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:18:34 AM [32m    LOG[39m [38;5;3m[ModelDiscoveryService] [39m[32mDiscovered 1 models for provider openai (agent agent-1)[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to deepseek: https://api.deepseek.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to moonshot: https://api.moonshot.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to qwen: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to xai: https://api.x.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to anthropic: https://api.anthropic.com/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***&alt=sse[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai-subscription: https://chatgpt.com/backend-api/codex/responses[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai-subscription: https://chatgpt.com/backend-api/codex/responses[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai-subscription: https://chatgpt.com/backend-api/codex/responses[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to zai-subscription: https://open.bigmodel.cn/api/coding/paas/v4/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to zai: https://api.z.ai/api/paas/v4/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to opencode-go: https://opencode.ai/zen/go/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to opencode-go-anthropic: https://opencode.ai/zen/go/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to opencode-go-anthropic: https://opencode.ai/zen/go/v1/messages[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to opencode-go: https://opencode.ai/zen/go/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to xai: https://api.x.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***&alt=sse[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to deepseek: https://api.deepseek.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to deepseek: https://api.deepseek.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to deepseek: https://api.deepseek.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to deepseek: https://api.deepseek.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to deepseek: https://api.deepseek.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to deepseek: https://api.deepseek.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openrouter: https://openrouter.ai/api/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to ollama: http://localhost:11434/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to ollama-cloud: https://ollama.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to mistral: https://api.mistral.ai/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to custom: https://api.groq.com/openai/v1/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to custom: http://localhost:8000/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to custom: http://localhost:8000/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to custom: https://api.minimax.io/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to custom: https://api.fireworks.ai/inference/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to openai: https://api.openai.com/v1/chat/completions[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:38 AM [95m  DEBUG[39m [38;5;3m[ProviderClient] [39m[95mForwarding to google: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=***[39m
+PASS src/routing/proxy/__tests__/provider-client.spec.ts
+PASS src/routing/proxy/__tests__/google-adapter.spec.ts
+PASS src/model-discovery/provider-model-fetcher.service.spec.ts
+[33m[Nest] 353  - [39m12/04/2026, 5:18:43 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mNo fetcher config for provider: nonexistent[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:43 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mFailed to fetch models from openai: network failure[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:43 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mFailed to fetch models from openai: string error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:43 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mProvider openai returned 401 from https://api.openai.com/v1/models[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:49 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mFailed to fetch models from openai: aborted[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:43 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mIgnoring invalid MiniMax subscription endpoint override[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:44 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mProvider ollama-cloud returned 403 from https://ollama.com/api/tags[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:44 AM [33m   WARN[39m [38;5;3m[ProviderModelFetcherService] [39m[33mProvider gemini returned 403 from https://generativelanguage.googleapis.com/v1beta/models?key=***[39m
+PASS src/scoring/__tests__/specificity-coverage.spec.ts
+PASS src/routing/proxy/__tests__/proxy-response-handler.spec.ts
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 500: provider=openai model=gpt-4o tier=standard body=Internal Server Error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFallback chain exhausted: Bad Gateway[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 500: provider=openai model=gpt-4o tier=standard body=Error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 404: provider=openai model=gpt-4o tier=standard body=Not Found[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 500: provider=openai model=gpt-4o tier=standard body=Error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mFailed to record provider error: Error: DB error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 400: provider=openai model=gpt-4o tier=standard body={"error":{"message":"Invalid model"}}[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:18:48 AM [33m   WARN[39m [38;5;3m[ProxyResponseHandler] [39m[33mUpstream error 500: provider=openai model=gpt-4o tier=standard body=Internal Server Error[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:18:56 AM [95m  DEBUG[39m [38;5;3m[ProviderService] [39m[95mIgnoring unsupported subscription provider registration for openai[39m
+PASS src/routing/routing-core/provider.service.spec.ts (8.298 s)
+PASS src/routing/proxy/__tests__/proxy-message-recorder.spec.ts (8.005 s)
+PASS src/analytics/services/messages-query.service.spec.ts (8.779 s)
+[31m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [31m  ERROR[39m [38;5;3m[ModelsDevSyncService] [39m[31mFailed to fetch models.dev data: Error: Network error[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [31m  ERROR[39m [38;5;3m[ModelsDevSyncService] [39m[31mmodels.dev API returned 500[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [31m  ERROR[39m [38;5;3m[ModelsDevSyncService] [39m[31mFailed to fetch models.dev data: Error: Network error[39m
+PASS src/database/models-dev-sync.service.spec.ts (5.331 s)
+[31m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOpenAI token exchange failed: bad request[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOpenAI token refresh failed: unauthorized[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOpenAI token refresh failed: token expired[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mFailed to refresh OpenAI token for agent=agent-1: Error: Token refresh failed[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mCallback server error: Random error[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 0 providers, 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 0 providers, 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 0 providers, 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 0 providers, 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 0 providers, 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 1 providers, 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mRefreshing models.dev cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:18 AM [32m    LOG[39m [38;5;3m[ModelsDevSyncService] [39m[32mmodels.dev cache loaded: 6 providers, 14 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [33m   WARN[39m [38;5;3m[OpenaiOauthService] [39m[33mModel discovery after OAuth failed: Error: discovery boom[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token refreshed for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token refreshed for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token revoked[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [33m   WARN[39m [38;5;3m[OpenaiOauthService] [39m[33mOpenAI token revocation failed: invalid_token[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [33m   WARN[39m [38;5;3m[OpenaiOauthService] [39m[33mOpenAI token revocation error: Error: Network error[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [33m   WARN[39m [38;5;3m[OpenaiOauthService] [39m[33mPort 1455 in use — callback server not started[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOAuth callback error from provider: User denied[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOAuth callback failed: Error: Invalid or expired OAuth state[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOpenAI token exchange failed: bad request[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOAuth callback failed: Error: Token exchange failed[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:28 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+PASS src/routing/openai-oauth.service.spec.ts (10.48 s)
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server listening on port 1455[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:29 AM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOAuth callback server shut down (no pending flows)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:19:39 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+PASS src/routing/tier-auto-assign.service.spec.ts (10.357 s)
+PASS src/routing/resolve.service.spec.ts (10.115 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:19:49 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mgetEffectiveModel returned null for agent=agent-1 tier=simple override=null auto=gpt-4o-mini[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:19:49 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mNo tier assignment found for agent=agent-1 tier=simple (available tiers: none)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:19:49 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mNo tier assignment found for agent=agent-1 tier=simple (available tiers: complex)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:19:49 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mgetEffectiveModel returned null for agent=agent-1 tier=simple override=null auto=gpt-4o-mini[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 6 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 0 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 0 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 4 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 1 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 1 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 1 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 1 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 2 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 2 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 1 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 2 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 1 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mOverlaid 1 models.dev pricing entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:00 AM [32m    LOG[39m [38;5;3m[ModelPricingCacheService] [39m[32mLoaded 1 pricing entries[39m
+PASS src/model-prices/model-pricing-cache.service.spec.ts (10.841 s)
+PASS src/routing/proxy/__tests__/proxy-fallback.service.spec.ts (10.987 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [33m   WARN[39m [38;5;3m[ProxyFallbackService] [39m[33mProvider transport failure: provider=OpenAI model=gpt-4o status=503 message=Failed to reach upstream provider[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [33m   WARN[39m [38;5;3m[ProxyFallbackService] [39m[33mProvider transport failure: provider=OpenAI model=gpt-4o status=504 message=Upstream provider request timed out[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [33m   WARN[39m [38;5;3m[ProxyFallbackService] [39m[33mIgnoring invalid MiniMax subscription resource URL[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=model-a provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [95m  DEBUG[39m [38;5;3m[ProxyFallbackService] [39m[95mFallback 0: skipping model=unknown-model (no provider data)[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [95m  DEBUG[39m [38;5;3m[ProxyFallbackService] [39m[95mFallback 0: skipping model=claude-sonnet-4 provider=Anthropic (no API key)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=custom:cp-1/my-model provider=custom:cp-1 auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=gpt-4o provider=OpenAI auth_type=api_key (primary=claude-sonnet-4)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=claude-sonnet-4 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=claude-haiku-3-5 provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=model-a provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 1: trying model=model-b provider=Anthropic auth_type=api_key (primary=gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:20:11 AM [32m    LOG[39m [38;5;3m[ProxyFallbackService] [39m[32mFallback 0: trying model=anthropic/claude-sonnet-4 provider=openrouter auth_type=api_key (primary=gpt-4o)[39m
+PASS src/routing/proxy/__tests__/provider-client-converters.spec.ts
+PASS src/public-stats/public-stats.service.spec.ts (10.407 s)
+PASS src/routing/proxy/__tests__/stream-writer.spec.ts
+PASS src/routing/routing-core/provider-key.service.spec.ts (9.639 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:20:36 AM [33m   WARN[39m [38;5;3m[ProviderKeyService] [39m[33mFailed to decrypt API key for custom provider custom:cp-123[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:20:36 AM [33m   WARN[39m [38;5;3m[ProviderKeyService] [39m[33mFailed to decrypt API key for provider openai[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:20:36 AM [33m   WARN[39m [38;5;3m[ProviderKeyService] [39m[33mFailed to decrypt token for provider openai[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:20:36 AM [33m   WARN[39m [38;5;3m[ProviderKeyService] [39m[33mOverride gpt-4o falling through to auto for agent=agent-1 tier=simple (auto=gpt-3.5)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:20:36 AM [33m   WARN[39m [38;5;3m[ProviderKeyService] [39m[33mauto_assigned_model is null for agent=agent-1 tier=simple[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:20:36 AM [33m   WARN[39m [38;5;3m[ProviderKeyService] [39m[33mOverride nonexistent-model falling through to auto for agent=agent-1 tier=simple (auto=claude-3-haiku)[39m
+PASS src/model-discovery/model-fallback.spec.ts
+[31m[Nest] 353  - [39m12/04/2026, 5:21:00 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch usage stats: fail[39m
+[31m[Nest] 353  - [39m12/05/2026, 5:21:05 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch usage stats: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:21:22 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch free models: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:21:45 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch provider tokens: fail[39m
+[31m[Nest] 353  - [39m12/05/2026, 5:21:49 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch provider tokens: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:21:59 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch provider tokens: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:23:04 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch usage stats: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:23:10 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch usage stats: string error[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:23:15 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch free models: string error[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:23:20 AM [31m  ERROR[39m [38;5;3m[PublicStatsController] [39m[31mFailed to fetch provider tokens: string error[39m
+PASS src/public-stats/public-stats.controller.spec.ts (189.447 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:24:00 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mRequest without auth from 203.0.113.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:00 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mRequest without auth from 203.0.113.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:00 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mRejected unknown agent key: mnfst_un...[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:00 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mRejected unknown agent key: mnfst_un...[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:01 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mRequest without auth from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:01 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mRequest without auth from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:01 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mRequest without auth from undefined[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:01 AM [33m   WARN[39m [38;5;3m[AgentKeyAuthGuard] [39m[33mFailed to update last_used_at: DB write error[39m
+PASS src/otlp/guards/agent-key-auth.guard.spec.ts (13.48 s)
+PASS src/routing/resolve/resolve.service.spec.ts (11.588 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:24:13 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mNo tier assignment found for agent=agent-1 tier=simple (available tiers: none)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:13 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mNo tier assignment found for agent=agent-1 tier=standard (available tiers: none)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:13 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mNo tier assignment found for agent=agent-1 tier=simple (available tiers: none)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:13 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mNo tier assignment found for agent=agent-1 tier=simple (available tiers: none)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:13 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mSpecificity override custom:deleted-uuid/gemini-2.5-flash-lite is unavailable for agent=agent-1; falling through to tier routing[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:13 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mNo tier assignment found for agent=agent-1 tier=complex (available tiers: simple)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:24:13 AM [33m   WARN[39m [38;5;3m[ResolveService] [39m[33mgetEffectiveModel returned null for agent=agent-1 tier=standard override=null auto=null[39m
+PASS src/notifications/services/alert-scenarios.spec.ts (8.475 s)
+PASS src/otlp/services/api-key.service.spec.ts (10.16 s)
+PASS src/routing/routing-core/tier.service.spec.ts (8.327 s)
+PASS src/routing/provider.controller.spec.ts (9.065 s)
+[31m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [31m  ERROR[39m [38;5;3m[PricingSyncService] [39m[31mStartup OpenRouter cache refresh failed: Error: Unexpected failure[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [31m  ERROR[39m [38;5;3m[PricingSyncService] [39m[31mOpenRouter API returned 503[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [31m  ERROR[39m [38;5;3m[PricingSyncService] [39m[31mFailed to fetch OpenRouter models: Error: Network error[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [31m  ERROR[39m [38;5;3m[PricingSyncService] [39m[31mFailed to fetch OpenRouter models: Error: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [31m  ERROR[39m [38;5;3m[PricingSyncService] [39m[31mOpenRouter API returned 500[39m
+PASS src/database/pricing-sync.service.spec.ts
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 2 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 2 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 1 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mOpenRouter pricing cache loaded: 0 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:24:53 AM [32m    LOG[39m [38;5;3m[PricingSyncService] [39m[32mRefreshing OpenRouter pricing cache...[39m
+PASS src/analytics/controllers/agents.controller.spec.ts (9.687 s)
+PASS src/notifications/services/email-provider-config.service.spec.ts (6.438 s)
+PASS src/routing/proxy/__tests__/proxy-message-dedup.spec.ts (6.077 s)
+PASS src/auth/auth.instance.spec.ts
+PASS src/notifications/services/limit-check.service.spec.ts (8.026 s)
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSEED_DATA=true is ignored in production — use the first-run setup wizard at /setup to create the admin account. Demo data is not seeded in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:35 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mFailed to check Better Auth user: DB down[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mFailed to check Better Auth user: string error[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mFailed to get admin user ID: connection lost[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mFailed to get admin user ID: string rejection[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded tenant/agent with OTLP key: mnfst_de***[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded 679 agent messages[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [32m    LOG[39m [38;5;3m[DatabaseSeederService] [39m[32mSeeded demo data (SEED_DATA=true, dev/test only)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:25:36 AM [33m   WARN[39m [38;5;3m[DatabaseSeederService] [39m[33mSECURITY: Default seed credentials are active (admin@manifest.build). Do NOT use in production.[39m
+PASS src/database/database-seeder.service.spec.ts (10.693 s)
+PASS src/routing/custom-provider.service.spec.ts (7.947 s)
+PASS src/notifications/services/notification-rules.service.spec.ts (8.341 s)
+PASS src/database/quality-score.util.spec.ts
+PASS src/database/seed-messages.spec.ts
+PASS src/notifications/dto/set-email-provider.dto.spec.ts
+PASS src/routing/routing-core/__tests__/specificity.service.spec.ts (9.319 s)
+PASS src/scoring/__tests__/score-request.spec.ts
+PASS src/model-discovery/filter-non-chat-models.spec.ts
+PASS src/analytics/services/timeseries-queries.service.spec.ts (7.776 s)
+PASS src/routing/proxy/chatgpt-adapter.spec.ts
+PASS src/routing/proxy/__tests__/provider-endpoints.spec.ts
+PASS src/routing/proxy/__tests__/proxy-rate-limiter.spec.ts
+PASS src/notifications/notifications.controller.spec.ts (11.392 s)
+[31m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [31m  ERROR[39m [38;5;3m[MinimaxOauthService] [39m[31mMiniMax OAuth code request failed: {"error":"oops"}[39m
+[31m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [31m  ERROR[39m [38;5;3m[MinimaxOauthService] [39m[31mMiniMax token refresh failed: {}[39m
+[31m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [31m  ERROR[39m [38;5;3m[MinimaxOauthService] [39m[31mFailed to refresh MiniMax token: Error: network[39m
+PASS src/routing/oauth/minimax-oauth.service.spec.ts (9.04 s)
+[32m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [32m    LOG[39m [38;5;3m[MinimaxOauthService] [39m[32mMiniMax OAuth token stored for agent=agent-1[39m
+[33m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [33m   WARN[39m [38;5;3m[MinimaxOauthService] [39m[33mModel discovery after MiniMax OAuth failed: Error: boom[39m
+[32m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [32m    LOG[39m [38;5;3m[MinimaxOauthService] [39m[32mMiniMax OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [32m    LOG[39m [38;5;3m[MinimaxOauthService] [39m[32mMiniMax OAuth token refreshed for agent=agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:26:55 AM [32m    LOG[39m [38;5;3m[SetupService] [39m[32mFirst-run setup complete — admin user created: founder@example.com[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:26:55 AM [32m    LOG[39m [38;5;3m[SetupService] [39m[32mFirst-run setup complete — admin user created: founder@example.com[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:26:55 AM [32m    LOG[39m [38;5;3m[SetupService] [39m[32mFirst-run setup complete — admin user created: founder@example.com[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:26:55 AM [32m    LOG[39m [38;5;3m[SetupService] [39m[32mFirst-run setup recovery — completed verification for founder@example.com[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:26:55 AM [32m    LOG[39m [38;5;3m[SetupService] [39m[32mFirst-run setup complete — admin user created: founder@example.com[39m
+PASS src/setup/setup.service.spec.ts (5.207 s)
+PASS src/scoring/__tests__/specificity-detector.spec.ts
+PASS src/model-prices/model-name-normalizer.spec.ts
+PASS src/routing/custom-provider/custom-provider.service.spec.ts (7.449 s)
+[31m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOpenAI token exchange failed: invalid_grant[39m
+[31m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mOpenAI token refresh failed: {}[39m
+[31m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [31m  ERROR[39m [38;5;3m[OpenaiOauthService] [39m[31mFailed to refresh OpenAI token for agent=a: Error: network[39m
+PASS src/routing/oauth/openai-oauth.service.spec.ts (9.801 s)
+[32m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[33m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [33m   WARN[39m [38;5;3m[OpenaiOauthService] [39m[33mModel discovery after OAuth failed: Error: boom[39m
+[32m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token refreshed for agent=agent-1[39m
+[32m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [32m    LOG[39m [38;5;3m[OpenaiOauthService] [39m[32mOpenAI OAuth token revoked[39m
+[33m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [33m   WARN[39m [38;5;3m[OpenaiOauthService] [39m[33mOpenAI token revocation failed: bad_token[39m
+[33m[Nest] 353  - [39m04/20/2026, 12:00:00 PM [33m   WARN[39m [38;5;3m[OpenaiOauthService] [39m[33mOpenAI token revocation error: Error: network[39m
+PASS src/analytics/services/aggregation.service.spec.ts (7.863 s)
+[31m[Nest] 353  - [39m12/04/2026, 5:27:34 AM [31m  ERROR[39m [38;5;3m[NotificationCronService] [39m[31mStartup catch-up failed: Error: DB not ready[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:27:34 AM [31m  ERROR[39m [38;5;3m[NotificationCronService] [39m[31mError evaluating rule rule-1: Error: DB down[39m
+PASS src/notifications/services/notification-cron.service.spec.ts (10.345 s)
+PASS src/routing/model.controller.spec.ts (13.112 s)
+PASS src/analytics/services/agent-lifecycle.service.spec.ts (8.136 s)
+PASS src/routing/proxy/__tests__/proxy-exception.filter.spec.ts (5.116 s)
+[31m[Nest] 353  - [39m12/04/2026, 5:28:10 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthController] [39m[31mOAuth callback exchange failed: Invalid state[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:28:10 AM [31m  ERROR[39m [38;5;3m[OpenaiOauthController] [39m[31mOAuth callback exchange failed: Token exchange failed[39m
+PASS src/routing/openai-oauth.controller.spec.ts (9.375 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:28:10 AM [33m   WARN[39m [38;5;3m[OpenaiOauthController] [39m[33mCould not parse OAuth token blob for revocation[39m
+PASS src/routing/routing-cache.service.spec.ts (5.093 s)
+PASS src/routing/routing-core/tier-auto-assign.service.spec.ts (8.376 s)
+[32m[Nest] 353  - [39m12/04/2026, 5:28:23 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:28:23 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:28:23 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:28:23 AM [32m    LOG[39m [38;5;3m[TierAutoAssignService] [39m[32mRecalculated tier assignments for agent agent-1[39m
+PASS src/routing/proxy/__tests__/proxy-transport.spec.ts
+PASS src/common/constants/providers.spec.ts
+PASS src/routing/minimax-oauth.service.spec.ts (7.829 s)
+[32m[Nest] 353  - [39m10/09/2025, 8:53:20 AM [32m    LOG[39m [38;5;3m[MinimaxOauthService] [39m[32mMiniMax OAuth token stored for agent=agent-1[39m
+[32m[Nest] 353  - [39m10/09/2025, 8:53:20 AM [32m    LOG[39m [38;5;3m[MinimaxOauthService] [39m[32mMiniMax OAuth token refreshed for agent=agent-1[39m
+[32m[Nest] 353  - [39m10/09/2025, 8:53:20 AM [32m    LOG[39m [38;5;3m[MinimaxOauthService] [39m[32mMiniMax OAuth token refreshed for agent=agent-1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 1ms ip=127.0.0.1 ua=test-agent/1.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m500 GET /api/v1/health 0ms ip=127.0.0.1 ua=test-agent/1.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m404 POST /v1/chat/completions 0ms ip=127.0.0.1 ua=custom-ua/2.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=1.2.3.4 ua=ua[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=5.6.7.8 ua=ua[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=10.0.0.1 ua=test-agent/1.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=127.0.0.1 ua=[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=127.0.0.1 ua=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip= ua=ua[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=127.0.0.1 ua=test-agent/1.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m410 POST /api/v1/some-endpoint 0ms ip=127.0.0.1 ua=test-agent/1.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m500 POST /otlp/v1/metrics 0ms ip=127.0.0.1 ua=test-agent/1.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=127.0.0.1 ua=evilbot/1.0[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=1.2.3.4 ua=ua[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:38 AM [33m   WARN[39m [38;5;3m[HttpErrors] [39m[33m400 POST /v1/chat/completions 0ms ip=5.67.8 ua=ua[39m
+PASS src/common/middleware/http-error-logger.middleware.spec.ts
+PASS src/analytics/services/message-details.service.spec.ts (6.898 s)
+PASS src/auth/session.guard.spec.ts
+[33m[Nest] 353  - [39m12/04/2026, 5:28:49 AM [33m   WARN[39m [38;5;3m[SessionGuard] [39m[33mSession lookup failed: DB connection lost[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:49 AM [33m   WARN[39m [38;5;3m[SessionGuard] [39m[33mSession lookup failed: DB error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:28:49 AM [33m   WARN[39m [38;5;3m[SessionGuard] [39m[33mSession lookup failed: DB error[39m
+PASS src/routing/proxy/__tests__/chatgpt-response.spec.ts
+PASS src/routing/proxy/__tests__/chatgpt-helpers-extractors.spec.ts
+PASS src/database/migrations/1776679833383-CleanupOrphanedCustomProviderRefs.spec.ts
+PASS src/analytics/services/query-helpers.spec.ts
+PASS src/routing/custom-provider.controller.spec.ts (8.234 s)
+PASS src/model-discovery/anthropic-subscription-probe.spec.ts
+[32m[Nest] 353  - [39m12/04/2026, 5:29:07 AM [32m    LOG[39m [38;5;3m[AnthropicSubscriptionProbe] [39m[32mAnthropic subscription: sonnet models not accessible (probed claude-sonnet-4-6)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:07 AM [32m    LOG[39m [38;5;3m[AnthropicSubscriptionProbe] [39m[32mAnthropic subscription: opus models not accessible (probed claude-opus-4-6)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:07 AM [32m    LOG[39m [38;5;3m[AnthropicSubscriptionProbe] [39m[32mAnthropic subscription: accessible families=[haiku], blocked families=[sonnet, opus][39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:07 AM [32m    LOG[39m [38;5;3m[AnthropicSubscriptionProbe] [39m[32mAnthropic subscription: opus models not accessible (probed claude-opus-4-6)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:07 AM [32m    LOG[39m [38;5;3m[AnthropicSubscriptionProbe] [39m[32mAnthropic subscription: accessible families=[haiku, sonnet], blocked families=[opus][39m
+PASS src/routing/__tests__/specificity.controller.spec.ts (9.159 s)
+PASS src/analytics/controllers/overview.controller.spec.ts (12.004 s)
+PASS src/routing/proxy/__tests__/chatgpt-helpers-converters.spec.ts
+PASS src/common/utils/url-validation.spec.ts
+PASS src/routing/routing-core/routing-invalidation.service.spec.ts (8.013 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [33m   WARN[39m [38;5;3m[RoutingInvalidationService] [39m[33mClearing override gpt-4o for agent agent-1 tier simple (model removed)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [32m    LOG[39m [38;5;3m[RoutingInvalidationService] [39m[32mInvalidated 1 overrides for 1 agents (removed models: gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [32m    LOG[39m [38;5;3m[RoutingInvalidationService] [39m[32mInvalidated 0 overrides for 1 agents (removed models: gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [32m    LOG[39m [38;5;3m[RoutingInvalidationService] [39m[32mInvalidated 0 overrides for 1 agents (removed models: gpt-4o)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [33m   WARN[39m [38;5;3m[RoutingInvalidationService] [39m[33mClearing override gpt-4o for agent agent-1 tier simple (model removed)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [33m   WARN[39m [38;5;3m[RoutingInvalidationService] [39m[33mClearing override gpt-4o for agent agent-2 tier simple (model removed)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [32m    LOG[39m [38;5;3m[RoutingInvalidationService] [39m[32mInvalidated 2 overrides for 2 agents (removed models: gpt-4o)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [33m   WARN[39m [38;5;3m[RoutingInvalidationService] [39m[33mClearing override gpt-4o for agent agent-1 tier simple (model removed)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [32m    LOG[39m [38;5;3m[RoutingInvalidationService] [39m[32mInvalidated 1 overrides for 1 agents (removed models: gpt-4o, gpt-4o-mini)[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [33m   WARN[39m [38;5;3m[RoutingInvalidationService] [39m[33mClearing override gpt-4o for agent agent-1 tier simple (model removed)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:39 AM [32m    LOG[39m [38;5;3m[RoutingInvalidationService] [39m[32mInvalidated 1 overrides for 1 agents (removed models: gpt-4o)[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:46 AM [32m    LOG[39m [38;5;3m[ProviderModelRegistryService] [39m[32mProvider model registry loaded: 2 providers, 3 model entries[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:46 AM [32m    LOG[39m [38;5;3m[ProviderModelRegistryService] [39m[32mProvider model registry loaded: 1 providers, 1 model entries[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:29:46 AM [33m   WARN[39m [38;5;3m[ProviderModelRegistryService] [39m[33mFailed to load provider model registry from cache: Error: DB down[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:29:46 AM [32m    LOG[39m [38;5;3m[ProviderModelRegistryService] [39m[32mProvider model registry loaded: 1 providers, 2 model entries[39m
+PASS src/model-discovery/provider-model-registry.service.spec.ts (6.566 s)
+PASS src/routing/resolve.controller.spec.ts (10.944 s)
+PASS src/routing/dto/routing.dto.spec.ts
+PASS src/notifications/services/notification-email.service.spec.ts
+[32m[Nest] 353  - [39m12/04/2026, 5:30:05 AM [32m    LOG[39m [38;5;3m[NotificationEmailService] [39m[32mThreshold alert sent to user@test.com for agent demo-agent[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:05 AM [32m    LOG[39m [38;5;3m[NotificationEmailService] [39m[32mThreshold alert sent to user@test.com for agent demo-agent[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:05 AM [32m    LOG[39m [38;5;3m[NotificationEmailService] [39m[32mThreshold alert sent to user@test.com for agent demo-agent[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:05 AM [32m    LOG[39m [38;5;3m[NotificationEmailService] [39m[32mThreshold alert sent to user@test.com for agent demo-agent[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:05 AM [32m    LOG[39m [38;5;3m[NotificationEmailService] [39m[32mThreshold alert sent to user@test.com for agent demo-agent[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:05 AM [32m    LOG[39m [38;5;3m[NotificationEmailService] [39m[32mThreshold alert sent to user@test.com for agent demo-agent[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [33m   WARN[39m [38;5;3m[OllamaSyncService] [39m[33mCould not reach Ollama at http://localhost:11434/api/tags: connect ECONNREFUSED 127.0.0.1:11434[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [33m   WARN[39m [38;5;3m[OllamaSyncService] [39m[33mCould not reach Ollama at http://localhost:11434/api/tags: aborted[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:16 AM [33m   WARN[39m [38;5;3m[OllamaSyncService] [39m[33mCould not reach Ollama at http://localhost:11434/api/tags: aborted[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [33m   WARN[39m [38;5;3m[OllamaSyncService] [39m[33mOllama responded 500 from http://localhost:11434/api/tags[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [33m   WARN[39m [38;5;3m[OllamaSyncService] [39m[33mOllama responded 404 from http://localhost:11434/api/tags[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [32m    LOG[39m [38;5;3m[OllamaSyncService] [39m[32mSynced 3 models from Ollama[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [32m    LOG[39m [38;5;3m[OllamaSyncService] [39m[32mSynced 0 models from Ollama[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [32m    LOG[39m [38;5;3m[OllamaSyncService] [39m[32mSynced 1 models from Ollama[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:13 AM [32m    LOG[39m [38;5;3m[OllamaSyncService] [39m[32mSynced 6 models from Ollama[39m
+PASS src/database/ollama-sync.service.spec.ts (7.556 s)
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected request without API key from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected request without API key from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected request without API key from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected invalid API key from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected invalid API key from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected invalid API key from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected invalid API key from 127.0.0.1[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mFailed to update last_used_at: DB write error[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:21 AM [33m   WARN[39m [38;5;3m[ApiKeyGuard] [39m[33mRejected request without API key from 127.0.0.1[39m
+PASS src/common/guards/api-key.guard.spec.ts (8.398 s)
+PASS src/routing/proxy/chatgpt-helpers.spec.ts
+PASS src/scoring/__tests__/score-request-advanced.spec.ts
+PASS src/common/utils/cost-calculator.spec.ts
+PASS src/model-discovery/opencode-go-catalog.service.spec.ts
+[32m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [32m    LOG[39m [38;5;3m[OpencodeGoCatalogService] [39m[32mOpenCode Go catalog loaded: 7 models[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [32m    LOG[39m [38;5;3m[OpencodeGoCatalogService] [39m[32mOpenCode Go catalog loaded: 7 models[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [33m   WARN[39m [38;5;3m[OpencodeGoCatalogService] [39m[33mOpenCode Go catalog fetch returned 500[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [33m   WARN[39m [38;5;3m[OpencodeGoCatalogService] [39m[33mOpenCode Go catalog fetch returned 503[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [33m   WARN[39m [38;5;3m[OpencodeGoCatalogService] [39m[33mOpenCode Go catalog fetch returned 404[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [33m   WARN[39m [38;5;3m[OpencodeGoCatalogService] [39m[33mOpenCode Go catalog fetch failed: network down[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [33m   WARN[39m [38;5;3m[OpencodeGoCatalogService] [39m[33mOpenCode Go catalog fetch failed: raw string failure[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:30:31 AM [33m   WARN[39m [38;5;3m[OpencodeGoCatalogService] [39m[33mOpenCode Go catalog parsed zero entries — docs format may have changed[39m
+PASS src/notifications/services/email-providers/send-email.spec.ts
+PASS src/routing/proxy/__tests__/chatgpt-request.spec.ts
+PASS src/scoring/__tests__/text-extractor.spec.ts
+PASS src/scoring/__tests__/keyword-dimensions.spec.ts
+PASS src/routing/proxy/caller-classifier.spec.ts
+PASS src/common/utils/ttl-cache.spec.ts
+PASS src/routing/proxy/__tests__/chatgpt-stream.spec.ts
+PASS src/scoring/__tests__/keyword-trie.spec.ts
+PASS src/routing/proxy/__tests__/thinking-block-cache.spec.ts
+PASS src/scoring/__tests__/structural-dimensions.spec.ts
+PASS src/notifications/services/email-provider-validation.spec.ts
+PASS src/common/filters/spa-fallback.filter.spec.ts (21.588 s)
+PASS src/routing/proxy/__tests__/proxy-friendly-response.spec.ts
+PASS src/notifications/services/email-providers/mailgun.provider.spec.ts
+  ● Console
+
+    console.log
+      [Mailgun] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/mailgun.provider.ts:9:33)
+
+    console.log
+      [Mailgun] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/mailgun.provider.ts:9:33)
+
+    console.warn
+      [Mailgun] Mailgun not configured — skipping email send
+
+       5 |
+       6 | const logger = {
+    >  7 |   warn: (msg: string) => console.warn(`[Mailgun] ${msg}`),
+         |                                  ^
+       8 |   error: (msg: string) => console.error(`[Mailgun] ${msg}`),
+       9 |   log: (msg: string) => console.log(`[Mailgun] ${msg}`),
+      10 | };
+
+      at Object.warn (notifications/services/email-providers/mailgun.provider.ts:7:34)
+      at MailgunProvider.send (notifications/services/email-providers/mailgun.provider.ts:26:14)
+      at Object.<anonymous> (notifications/services/email-providers/mailgun.provider.spec.ts:46:35)
+
+    console.warn
+      [Mailgun] Mailgun not configured — skipping email send
+
+       5 |
+       6 | const logger = {
+    >  7 |   warn: (msg: string) => console.warn(`[Mailgun] ${msg}`),
+         |                                  ^
+       8 |   error: (msg: string) => console.error(`[Mailgun] ${msg}`),
+       9 |   log: (msg: string) => console.log(`[Mailgun] ${msg}`),
+      10 | };
+
+      at Object.warn (notifications/services/email-providers/mailgun.provider.ts:7:34)
+      at MailgunProvider.send (notifications/services/email-providers/mailgun.provider.ts:26:14)
+      at Object.<anonymous> (notifications/services/email-providers/mailgun.provider.spec.ts:53:35)
+
+    console.warn
+      [Mailgun] Mailgun not configured — skipping email send
+
+       5 |
+       6 | const logger = {
+    >  7 |   warn: (msg: string) => console.warn(`[Mailgun] ${msg}`),
+         |                                  ^
+       8 |   error: (msg: string) => console.error(`[Mailgun] ${msg}`),
+       9 |   log: (msg: string) => console.log(`[Mailgun] ${msg}`),
+      10 | };
+
+      at Object.warn (notifications/services/email-providers/mailgun.provider.ts:7:34)
+      at MailgunProvider.send (notifications/services/email-providers/mailgun.provider.ts:26:14)
+      at Object.<anonymous> (notifications/services/email-providers/mailgun.provider.spec.ts:60:35)
+
+    console.error
+      [Mailgun] Mailgun returned 401: Unauthorized
+
+       6 | const logger = {
+       7 |   warn: (msg: string) => console.warn(`[Mailgun] ${msg}`),
+    >  8 |   error: (msg: string) => console.error(`[Mailgun] ${msg}`),
+         |                                   ^
+       9 |   log: (msg: string) => console.log(`[Mailgun] ${msg}`),
+      10 | };
+      11 |
+
+      at Object.error (notifications/services/email-providers/mailgun.provider.ts:8:35)
+      at MailgunProvider.send (notifications/services/email-providers/mailgun.provider.ts:55:16)
+      at Object.<anonymous> (notifications/services/email-providers/mailgun.provider.spec.ts:73:20)
+
+    console.error
+      [Mailgun] Failed to send email: Error: Network failure
+
+       6 | const logger = {
+       7 |   warn: (msg: string) => console.warn(`[Mailgun] ${msg}`),
+    >  8 |   error: (msg: string) => console.error(`[Mailgun] ${msg}`),
+         |                                   ^
+       9 |   log: (msg: string) => console.log(`[Mailgun] ${msg}`),
+      10 | };
+      11 |
+
+      at Object.error (notifications/services/email-providers/mailgun.provider.ts:8:35)
+      at MailgunProvider.send (notifications/services/email-providers/mailgun.provider.ts:62:14)
+      at Object.<anonymous> (notifications/services/email-providers/mailgun.provider.spec.ts:81:20)
+
+    console.log
+      [Mailgun] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/mailgun.provider.ts:9:33)
+
+    console.log
+      [Mailgun] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/mailgun.provider.ts:9:33)
+
+    console.log
+      [Mailgun] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/mailgun.provider.ts:9:33)
+
+    console.log
+      [Mailgun] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/mailgun.provider.ts:9:33)
+
+    console.error
+      [Mailgun] Invalid Mailgun domain — must be a valid hostname
+
+       6 | const logger = {
+       7 |   warn: (msg: string) => console.warn(`[Mailgun] ${msg}`),
+    >  8 |   error: (msg: string) => console.error(`[Mailgun] ${msg}`),
+         |                                   ^
+       9 |   log: (msg: string) => console.log(`[Mailgun] ${msg}`),
+      10 | };
+      11 |
+
+      at Object.error (notifications/services/email-providers/mailgun.provider.ts:8:35)
+      at MailgunProvider.send (notifications/services/email-providers/mailgun.provider.ts:31:14)
+      at Object.<anonymous> (notifications/services/email-providers/mailgun.provider.spec.ts:138:35)
+
+    console.error
+      [Mailgun] Invalid Mailgun domain — must be a valid hostname
+
+       6 | const logger = {
+       7 |   warn: (msg: string) => console.warn(`[Mailgun] ${msg}`),
+    >  8 |   error: (msg: string) => console.error(`[Mailgun] ${msg}`),
+         |                                   ^
+       9 |   log: (msg: string) => console.log(`[Mailgun] ${msg}`),
+      10 | };
+      11 |
+
+      at Object.error (notifications/services/email-providers/mailgun.provider.ts:8:35)
+      at MailgunProvider.send (notifications/services/email-providers/mailgun.provider.ts:31:14)
+      at Object.<anonymous> (notifications/services/email-providers/mailgun.provider.spec.ts:145:35)
+
+PASS src/routing/proxy/proxy-error-sanitizer.spec.ts
+PASS src/routing/routing-core/routing-cache.service.spec.ts
+PASS src/model-prices/model-prices.service.spec.ts (6.531 s)
+PASS src/common/utils/period.util.spec.ts
+PASS src/routing/copilot.controller.spec.ts (9.265 s)
+PASS src/common/utils/secret-scrub.spec.ts
+[31m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [31m  ERROR[39m [38;5;3m[FreeModelsSyncService] [39m[31mStartup free models sync failed: Error: Unexpected[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [31m  ERROR[39m [38;5;3m[FreeModelsSyncService] [39m[31mGitHub raw returned 503[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [31m  ERROR[39m [38;5;3m[FreeModelsSyncService] [39m[31mFailed to fetch free models data: Error: Network error[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [31m  ERROR[39m [38;5;3m[FreeModelsSyncService] [39m[31mGitHub data.json missing providers array[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [31m  ERROR[39m [38;5;3m[FreeModelsSyncService] [39m[31mFailed to fetch free models data: Error: Network error[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [31m  ERROR[39m [38;5;3m[FreeModelsSyncService] [39m[31mFailed to fetch free models data: Error: fail[39m
+[31m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [31m  ERROR[39m [38;5;3m[FreeModelsSyncService] [39m[31mGitHub raw returned 500[39m
+PASS src/free-models/free-models-sync.service.spec.ts
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mFree models cache loaded: 2 providers[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mFree models cache loaded: 2 providers[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mFree models cache loaded: 2 providers[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mFree models cache loaded: 2 providers[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mFree models cache loaded: 1 providers[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+[32m[Nest] 353  - [39m12/04/2026, 5:31:42 AM [32m    LOG[39m [38;5;3m[FreeModelsSyncService] [39m[32mRefreshing free models cache from GitHub...[39m
+PASS src/github/github.controller.spec.ts (19.747 s)
+PASS src/free-models/free-models.service.spec.ts (6.029 s)
+PASS src/routing/proxy/__tests__/chatgpt-request-tools.spec.ts
+PASS src/routing/proxy/__tests__/copilot-token.service.spec.ts
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T06:02:13.000Z[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T06:02:13.000Z[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T05:33:13.000Z[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T06:02:13.000Z[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [33m   WARN[39m [38;5;3m[CopilotTokenService] [39m[33mCopilot token exchange failed: 401 Unauthorized[39m
+[33m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [33m   WARN[39m [38;5;3m[CopilotTokenService] [39m[33mCopilot token exchange failed: 500 [39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T06:02:13.000Z[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T06:02:13.000Z[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T05:32:03.000Z[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T06:02:13.000Z[39m
+[95m[Nest] 353  - [39m12/04/2026, 5:32:13 AM [95m  DEBUG[39m [38;5;3m[CopilotTokenService] [39m[95mCopilot token exchanged, expires at 2026-12-04T06:02:13.000Z[39m
+PASS src/routing/oauth/minimax-oauth-helpers.spec.ts
+PASS src/analytics/controllers/messages.controller.spec.ts (11.417 s)
+PASS src/common/services/tenant-cache.service.spec.ts (6.963 s)
+PASS src/routing/tier.controller.spec.ts (10.728 s)
+PASS src/scoring/__tests__/contextual-dimensions.spec.ts
+PASS src/notifications/services/email-providers/sendgrid.provider.spec.ts
+  ● Console
+
+    console.log
+      [SendGrid] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/sendgrid.provider.ts:6:33)
+
+    console.log
+      [SendGrid] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/sendgrid.provider.ts:6:33)
+
+    console.log
+      [SendGrid] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/sendgrid.provider.ts:6:33)
+
+    console.warn
+      [SendGrid] SendGrid not configured — skipping email send
+
+      2 |
+      3 | const logger = {
+    > 4 |   warn: (msg: string) => console.warn(`[SendGrid] ${msg}`),
+        |                                  ^
+      5 |   error: (msg: string) => console.error(`[SendGrid] ${msg}`),
+      6 |   log: (msg: string) => console.log(`[SendGrid] ${msg}`),
+      7 | };
+
+      at Object.warn (notifications/services/email-providers/sendgrid.provider.ts:4:34)
+      at SendGridProvider.send (notifications/services/email-providers/sendgrid.provider.ts:21:14)
+      at Object.<anonymous> (notifications/services/email-providers/sendgrid.provider.spec.ts:57:35)
+
+    console.error
+      [SendGrid] SendGrid returned 403: Forbidden
+
+      3 | const logger = {
+      4 |   warn: (msg: string) => console.warn(`[SendGrid] ${msg}`),
+    > 5 |   error: (msg: string) => console.error(`[SendGrid] ${msg}`),
+        |                                   ^
+      6 |   log: (msg: string) => console.log(`[SendGrid] ${msg}`),
+      7 | };
+      8 |
+
+      at Object.error (notifications/services/email-providers/sendgrid.provider.ts:5:35)
+      at SendGridProvider.send (notifications/services/email-providers/sendgrid.provider.ts:44:16)
+      at Object.<anonymous> (notifications/services/email-providers/sendgrid.provider.spec.ts:70:20)
+
+    console.error
+      [SendGrid] Failed to send email: Error: Network failure
+
+      3 | const logger = {
+      4 |   warn: (msg: string) => console.warn(`[SendGrid] ${msg}`),
+    > 5 |   error: (msg: string) => console.error(`[SendGrid] ${msg}`),
+        |                                   ^
+      6 |   log: (msg: string) => console.log(`[SendGrid] ${msg}`),
+      7 | };
+      8 |
+
+      at Object.error (notifications/services/email-providers/sendgrid.provider.ts:5:35)
+      at SendGridProvider.send (notifications/services/email-providers/sendgrid.provider.ts:51:14)
+      at Object.<anonymous> (notifications/services/email-providers/sendgrid.provider.spec.ts:78:20)
+
+    console.log
+      [SendGrid] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/sendgrid.provider.ts:6:33)
+
+    console.log
+      [SendGrid] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/sendgrid.provider.ts:6:33)
+
+    console.log
+      [SendGrid] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/sendgrid.provider.ts:6:33)
+
+    console.log
+      [SendGrid] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/sendgrid.provider.ts:6:33)
+
+PASS src/routing/dto/custom-provider.dto.spec.ts
+PASS src/routing/oauth/copilot-device-auth.service.spec.ts
+[33m[Nest] 353  - [39m12/04/2026, 5:32:54 AM [33m   WARN[39m [38;5;3m[CopilotDeviceAuthService] [39m[33mUnexpected GitHub poll response: {"error":"something_new"}[39m
+PASS src/setup/setup.controller.spec.ts (9.614 s)
+PASS src/routing/__tests__/copilot-device-auth.service.spec.ts
+[33m[Nest] 353  - [39m12/04/2026, 5:33:07 AM [33m   WARN[39m [38;5;3m[CopilotDeviceAuthService] [39m[33mUnexpected GitHub poll response: {"error":"unknown_error"}[39m
+PASS src/routing/proxy/__tests__/thought-signature-cache.spec.ts
+PASS src/routing/resolve-agent.service.spec.ts (7.973 s)
+PASS src/analytics/services/message-feedback.service.spec.ts (8.611 s)
+PASS src/analytics/controllers/tokens.controller.spec.ts (10.217 s)
+PASS src/notifications/services/email-providers/resend.provider.spec.ts
+  ● Console
+
+    console.log
+      [Resend] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/resend.provider.ts:6:33)
+
+    console.log
+      [Resend] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/resend.provider.ts:6:33)
+
+    console.log
+      [Resend] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/resend.provider.ts:6:33)
+
+    console.warn
+      [Resend] Resend not configured — skipping email send
+
+      2 |
+      3 | const logger = {
+    > 4 |   warn: (msg: string) => console.warn(`[Resend] ${msg}`),
+        |                                  ^
+      5 |   error: (msg: string) => console.error(`[Resend] ${msg}`),
+      6 |   log: (msg: string) => console.log(`[Resend] ${msg}`),
+      7 | };
+
+      at Object.warn (notifications/services/email-providers/resend.provider.ts:4:34)
+      at ResendProvider.send (notifications/services/email-providers/resend.provider.ts:21:14)
+      at Object.<anonymous> (notifications/services/email-providers/resend.provider.spec.ts:57:35)
+
+    console.error
+      [Resend] Resend returned 422: Invalid
+
+      3 | const logger = {
+      4 |   warn: (msg: string) => console.warn(`[Resend] ${msg}`),
+    > 5 |   error: (msg: string) => console.error(`[Resend] ${msg}`),
+        |                                   ^
+      6 |   log: (msg: string) => console.log(`[Resend] ${msg}`),
+      7 | };
+      8 |
+
+      at Object.error (notifications/services/email-providers/resend.provider.ts:5:35)
+      at ResendProvider.send (notifications/services/email-providers/resend.provider.ts:42:16)
+      at Object.<anonymous> (notifications/services/email-providers/resend.provider.spec.ts:66:20)
+
+    console.error
+      [Resend] Failed to send email: Error: Network failure
+
+      3 | const logger = {
+      4 |   warn: (msg: string) => console.warn(`[Resend] ${msg}`),
+    > 5 |   error: (msg: string) => console.error(`[Resend] ${msg}`),
+        |                                   ^
+      6 |   log: (msg: string) => console.log(`[Resend] ${msg}`),
+      7 | };
+      8 |
+
+      at Object.error (notifications/services/email-providers/resend.provider.ts:5:35)
+      at ResendProvider.send (notifications/services/email-providers/resend.provider.ts:49:14)
+      at Object.<anonymous> (notifications/services/email-providers/resend.provider.spec.ts:74:20)
+
+    console.log
+      [Resend] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/resend.provider.ts:6:33)
+
+    console.log
+      [Resend] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/resend.provider.ts:6:33)
+
+    console.log
+      [Resend] Email sent to user@test.com: Test
+
+      at Object.log (notifications/services/email-providers/resend.provider.ts:6:33)
+
+PASS src/routing/proxy/__tests__/session-momentum.service.spec.ts
+PASS src/otlp/otlp-deprecated.controller.spec.ts
+PASS src/database/migrations/1772940000000-DropRedundantIndexes.spec.ts
+PASS src/routing/proxy/cache-injection.spec.ts
+PASS src/analytics/controllers/costs.controller.spec.ts (11.556 s)
+PASS src/common/utils/crypto.util.spec.ts
+PASS src/notifications/services/notification-log.service.spec.ts (7.486 s)
+PASS src/analytics/services/agent-analytics.service.spec.ts (11.248 s)
+PASS src/config/app.config.spec.ts (48.202 s)
+PASS src/common/utils/sql-dialect.spec.ts
+PASS src/scoring/__tests__/scan-messages.spec.ts
+PASS src/scoring/__tests__/momentum.spec.ts
+PASS src/routing/routing-core/resolve-agent.service.spec.ts (8.314 s)
+PASS src/routing/qwen-region.spec.ts
+PASS src/common/utils/provider-inference.spec.ts
+PASS src/routing/minimax-oauth.controller.spec.ts (9.734 s)
+PASS src/routing/provider-aliases.spec.ts
+PASS src/common/interceptors/user-cache.interceptor.spec.ts
+PASS src/common/dto/create-agent.dto.spec.ts
+PASS src/database/migrations/1772905146384-AddDashboardIndexes.spec.ts
+PASS src/analytics/controllers/agent-analytics.controller.spec.ts (11.743 s)
+PASS src/database/migrations/1775600000000-AddMessageFeedback.spec.ts
+PASS src/routing/dto/resolve-request.dto.spec.ts
+PASS src/entities/agent.entity.spec.ts (5.181 s)
+PASS src/common/interceptors/agent-cache.interceptor.spec.ts
+PASS src/common/utils/frontend-path.spec.ts
+PASS src/notifications/dto/notification-rule.dto.spec.ts
+PASS src/analytics/dto/messages-query.dto.spec.ts (5.268 s)
+PASS src/database/migrations/1772960000000-DropUnusedIndexes.spec.ts
+PASS src/common/dto/rename-agent.dto.spec.ts
+PASS src/common/utils/hash.util.spec.ts
+PASS src/entities/agent-api-key.entity.spec.ts (5.448 s)
+PASS src/analytics/dto/message-feedback.dto.spec.ts
+PASS src/database/migrations/1772960000000-PurgeNonCuratedModels.spec.ts
+PASS src/common/services/ingest-event-bus.service.spec.ts (5.263 s)
+PASS src/common/utils/og-rewrite.spec.ts
+PASS src/scoring/__tests__/sigmoid.spec.ts
+PASS src/entities/email-provider-config.entity.spec.ts
+PASS src/database/migrations/1773202787708-AddModelsAgentIndex.spec.ts
+PASS src/database/migrations/1772948502780-BackfillTenantId.spec.ts
+PASS src/database/migrations/1775100000000-AddAgentType.spec.ts
+PASS src/auth/current-user.decorator.spec.ts
+PASS src/routing/openai-oauth.types.spec.ts
+PASS src/model-discovery/known-model-prices.spec.ts
+PASS src/database/migrations/1775500000000-AddMessageProvider.spec.ts
+PASS src/sse/sse.controller.spec.ts (6.031 s)
+PASS src/entities/tenant.entity.spec.ts
+PASS src/common/utils/detect-local-mode.spec.ts
+PASS src/entities/user-provider.entity.spec.ts (6.89 s)
+PASS src/notifications/dto/set-notification-email.dto.spec.ts
+PASS src/database/migrations/1773300000000-AddEmailProviderKeyPrefix.spec.ts
+PASS src/common/utils/slugify.spec.ts
+PASS src/database/migrations/1775200000000-AddSpecificityAssignments.spec.ts
+PASS src/free-models/free-models.controller.spec.ts (5.814 s)
+PASS src/database/migrations/1773700000000-DropSecurityEventTable.spec.ts
+PASS src/common/utils/range.util.spec.ts
+PASS src/common/dto/range-query.dto.spec.ts
+PASS src/database/migrations/1774000000000-WidenKeyHashColumn.spec.ts
+PASS src/database/migrations/1773800000000-FixNegativeCosts.spec.ts
+PASS src/notifications/services/email-providers/resolve-provider.spec.ts
+PASS src/database/migrations/1775300000000-AddSpecificityCategory.spec.ts
+PASS src/entities/tier-assignment.entity.spec.ts
+PASS src/database/migrations/1775400000000-AddCallerAttribution.spec.ts
+PASS src/entities/notification-rule.entity.spec.ts (5.034 s)
+PASS src/database/migrations/1774896789000-WidenApiKeyColumn.spec.ts
+PASS src/common/services/manifest-runtime.service.spec.ts (7.187 s)
+PASS src/database/migrations/1775000000000-AddErrorHttpStatus.spec.ts (6.554 s)
+PASS src/database/migrations/1773900000000-AddKeyPrefixIndex.spec.ts
+PASS src/health/health.controller.spec.ts
+PASS src/entities/notification-log.entity.spec.ts (6.555 s)

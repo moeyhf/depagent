@@ -1,0 +1,2 @@
+tee: /etc/hosts: Permission denied
+python3: can't open file '/testbed/test/web-platform-tests/wpt/wpt': [Errno 2] No such file or directory

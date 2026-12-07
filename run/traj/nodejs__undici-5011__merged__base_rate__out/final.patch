@@ -1,0 +1,147 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000..61074ef
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,29 @@
++--- a/lib/dispatcher/proxy-agent.js
+++++ b/lib/dispatcher/proxy-agent.js
++@@ -128,9 +128,12 @@ class ProxyAgent extends DispatcherBase {
++       this[kProxyHeaders]['proxy-authorization'] = `Basic ${Buffer.from(`${decodeURIComponent(username)}:${decodeURIComponent(password)}`).toString('base64')}`
++     }
++ 
++-    const connect = buildConnector({ ...opts.proxyTls })
++-    this[kConnectEndpoint] = buildConnector({ ...opts.requestTls })
++-    this[kConnectEndpointHTTP1] = buildConnector({ ...opts.requestTls, allowH2: false })
+++    const connectTimeout = opts.connectTimeout
+++    const connect = buildConnector({
+++      timeout: connectTimeout,
+++      ...opts.proxyTls
+++    })
+++    this[kConnectEndpoint] = buildConnector({ timeout: connectTimeout, ...opts.requestTls })
+++    this[kConnectEndpointHTTP1] = buildConnector({ timeout: connectTimeout, ...opts.requestTls, allowH2: false })
++ 
++     const agentFactory = opts.factory || defaultAgentFactory
++     const factory = (origin, options) => {
++@@ -162,7 +165,7 @@ class ProxyAgent extends DispatcherBase {
++     // The SOCKS5 connection is handled within Socks5ProxyAgent
++     if (protocol === 'socks5:' || protocol === 'socks:') {
++       this[kClient] = null
++     } else {
++-      this[kClient] = clientFactory(url, { connect })
+++      this[kClient] = clientFactory(url, { connectTimeout, connect })
++     }
++ 
++     this[kAgent] = new Agent({
+diff --git a/lib/dispatcher/proxy-agent.js b/lib/dispatcher/proxy-agent.js
+index 259f390..d23c6c3 100644
+--- a/lib/dispatcher/proxy-agent.js
++++ b/lib/dispatcher/proxy-agent.js
+@@ -128,9 +128,13 @@ class ProxyAgent extends DispatcherBase {
+       this[kProxyHeaders]['proxy-authorization'] = `Basic ${Buffer.from(`${decodeURIComponent(username)}:${decodeURIComponent(password)}`).toString('base64')}`
+     }
+ 
+-    const connect = buildConnector({ ...opts.proxyTls })
+-    this[kConnectEndpoint] = buildConnector({ ...opts.requestTls })
+-    this[kConnectEndpointHTTP1] = buildConnector({ ...opts.requestTls, allowH2: false })
++    const connectTimeout = opts.connectTimeout
++    const connect = buildConnector({
++      timeout: connectTimeout,
++      ...opts.proxyTls
++    })
++    this[kConnectEndpoint] = buildConnector({ timeout: connectTimeout, ...opts.requestTls })
++    this[kConnectEndpointHTTP1] = buildConnector({ timeout: connectTimeout, ...opts.requestTls, allowH2: false })
+ 
+     const agentFactory = opts.factory || defaultAgentFactory
+     const factory = (origin, options) => {
+@@ -163,7 +167,7 @@ class ProxyAgent extends DispatcherBase {
+     if (protocol === 'socks5:' || protocol === 'socks:') {
+       this[kClient] = null
+     } else {
+-      this[kClient] = clientFactory(url, { connect })
++      this[kClient] = clientFactory(url, { connectTimeout, connect })
+     }
+ 
+     this[kAgent] = new Agent({
+diff --git a/lib/dispatcher/socks5-proxy-agent.js b/lib/dispatcher/socks5-proxy-agent.js
+index 4a2f65e..0c621e3 100644
+--- a/lib/dispatcher/socks5-proxy-agent.js
++++ b/lib/dispatcher/socks5-proxy-agent.js
+@@ -59,8 +59,12 @@ class Socks5ProxyAgent extends DispatcherBase {
+       password: options.password || (url.password ? decodeURIComponent(url.password) : null)
+     }
+ 
++    // Extract connectTimeout from options
++    const connectTimeout = options.connectTimeout
++
+     // Create connector for proxy connection
+     this[kConnector] = options.connect || buildConnector({
++      timeout: connectTimeout,
+       ...options.proxyTls,
+       servername: options.proxyTls?.servername || url.hostname
+     })
+@@ -188,6 +192,7 @@ class Socks5ProxyAgent extends DispatcherBase {
+         this[kPool] = new Pool(origin, {
+           pipelining: opts.pipelining,
+           connections: opts.connections,
++          connectTimeout: opts.connectTimeout,
+           connect: async (connectOpts, callback) => {
+             try {
+               const url = new URL(origin)
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..ea24583
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,51 @@
++--- lib/dispatcher/proxy-agent.js.orig
+++++ lib/dispatcher/proxy-agent.js
++@@ -128,9 +128,13 @@
++       this[kProxyHeaders]['proxy-authorization'] = `Basic ${Buffer.from(`${decodeURIComponent(username)}:${decodeURIComponent(password)}`).toString('base64')}`
++     }
++ 
++-    const connect = buildConnector({ ...opts.proxyTls })
++-    this[kConnectEndpoint] = buildConnector({ ...opts.requestTls })
++-    this[kConnectEndpointHTTP1] = buildConnector({ ...opts.requestTls, allowH2: false })
+++    const connectTimeout = opts.connectTimeout
+++    const connect = buildConnector({
+++      timeout: connectTimeout,
+++      ...opts.proxyTls
+++    })
+++    this[kConnectEndpoint] = buildConnector({ timeout: connectTimeout, ...opts.requestTls })
+++    this[kConnectEndpointHTTP1] = buildConnector({ timeout: connectTimeout, ...opts.requestTls, allowH2: false })
++ 
++     const agentFactory = opts.factory || defaultAgentFactory
++     const factory = (origin, options) => {
++@@ -163,7 +167,7 @@
++     if (protocol === 'socks5:' || protocol === 'socks:') {
++       this[kClient] = null
++     } else {
++-      this[kClient] = clientFactory(url, { connect })
+++      this[kClient] = clientFactory(url, { connectTimeout, connect })
++     }
++ 
++     this[kAgent] = new Agent({
++--- lib/dispatcher/socks5-proxy-agent.js.orig
+++++ lib/dispatcher/socks5-proxy-agent.js
++@@ -59,8 +59,12 @@
++       password: options.password || (url.password ? decodeURIComponent(url.password) : null)
++     }
++ 
+++    // Extract connectTimeout from options
+++    const connectTimeout = options.connectTimeout
+++
++     // Create connector for proxy connection
++     this[kConnector] = options.connect || buildConnector({
+++      timeout: connectTimeout,
++       ...options.proxyTls,
++       servername: options.proxyTls?.servername || url.hostname
++     })
++@@ -188,6 +192,7 @@
++         this[kPool] = new Pool(origin, {
++           pipelining: opts.pipelining,
++           connections: opts.connections,
+++          connectTimeout: opts.connectTimeout,
++           connect: async (connectOpts, callback) => {
++             try {
++               const url = new URL(origin)

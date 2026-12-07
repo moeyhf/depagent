@@ -1,0 +1,156 @@
+ASSERT FAILED:  BatchManager has not been created and is required for correct functionality.
+Failed to load resource [/test/assets/someurl.glb-container]: 404 404
+addComponent: ignoring unknown option 'asset' passed to the 'animation' component - check for a typo.
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Element.drawOrder larger than max size of: 16777215
+ASSERT FAILED:  Screen priority must be between 0 and 127, got 128
+ASSERT FAILED:  Screen priority must be between 0 and 127, got 255
+ASSERT FAILED:  Screen priority must be between 0 and 127, got 1000
+ASSERT FAILED:  Screen priority must be between 0 and 127, got -1
+ASSERT FAILED:  Screen priority must be between 0 and 127, got -100
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Elements will not get any input events because this.system.app.elementInput is not created
+Failed to load resource [/test/assets/sprites/red-material.json-material]: Cannot read properties of null (reading 'aoMap') TypeError: Cannot read properties of null (reading 'aoMap')
+    at MaterialHandler._bindAndAssignAssets (file:///testbed/src/framework/handlers/material.js:209:55)
+    at MaterialHandler.patch (file:///testbed/src/framework/handlers/material.js:111:14)
+    at ResourceLoader.patch (file:///testbed/src/framework/handlers/loader.js:308:21)
+    at _opened (file:///testbed/src/framework/asset/asset-registry.js:426:26)
+    at Array._loaded (file:///testbed/src/framework/asset/asset-registry.js:475:17)
+    at ResourceLoader._onSuccess (file:///testbed/src/framework/handlers/loader.js:257:35)
+    at file:///testbed/src/framework/handlers/loader.js:190:30
+    at Object.callback (file:///testbed/src/framework/handlers/material.js:78:21)
+    at Http._onSuccess (file:///testbed/src/platform/net/http.js:613:21)
+    at Http._onReadyStateChange (file:///testbed/src/platform/net/http.js:575:26)
+    at xhr.onreadystatechange (file:///testbed/src/platform/net/http.js:485:18)
+    at XMLHttpRequest.invokeTheCallbackFunction (/testbed/node_modules/jsdom/lib/generated/idl/EventHandlerNonNull.js:14:28)
+    at XMLHttpRequest.<anonymous> (/testbed/node_modules/jsdom/lib/jsdom/living/helpers/create-event-accessor.js:57:32)
+    at innerInvokeEventListeners (/testbed/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/testbed/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at XMLHttpRequestImpl._dispatch (/testbed/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at fireAnEvent (/testbed/node_modules/jsdom/lib/jsdom/living/helpers/events.js:18:36)
+    at readyStateChange (/testbed/node_modules/jsdom/lib/jsdom/living/xhr/XMLHttpRequest-impl.js:1034:3)
+    at /testbed/node_modules/jsdom/lib/jsdom/living/xhr/XMLHttpRequest-impl.js:858:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Could not load img: "http://localhost:3210/test/assets/sprites/red-atlas.json"
+Could not load img: "http://localhost:3210/test/assets/sprites/red-atlas.json?retry=1796444797337"
+Could not load img: "http://localhost:3210/test/assets/sprites/red-atlas.json?retry=1796444797751"
+Could not load img: "http://localhost:3210/test/assets/sprites/red-atlas.json?retry=1796444798559"
+Character ' ' is missing from the font Arial
+Could not load img: "http://localhost:3210/test/assets/sprites/red-atlas.json?retry=1796444800175"
+Markup error: found unclosed tag='color'
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 1/2)
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 2/2)
+GSplatAssetLoader: Failed to load http://example.com/chunk.json after 2 retries: simulated error
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 1/2)
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 2/2)
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 1/2)
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 2/2)
+GSplatAssetLoader: Failed to load http://example.com/chunk.json after 2 retries: simulated error
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 1/2)
+GSplatAssetLoader: Retrying load for http://example.com/chunk.json (attempt 2/2)
+GSplatAssetLoader: Failed to load http://example.com/chunk.json after 2 retries: simulated error
+JointComponent: invalid joint type 'bogus'
+Could not load img: "http://localhost:3210/test/assets/sprites/red-atlas.json?retry=1796444803400"
+DEPRECATED: pc.AppBase#loadSceneHierarchy is deprecated. Use pc.AppBase#scenes and pc.SceneRegistry#loadSceneHierarchy instead.
+script 'loadedLater' is not found, awaiting it to be added to registry
+script 'loadedLater' is not found, awaiting it to be added to registry
+script 'loadedLater' is not found, awaiting it to be added to registry
+script 'loadedLater' is not found, awaiting it to be added to registry
+script 'loadedLater' is not found, awaiting it to be added to registry
+ASSERT FAILED:  The application can be started only one time.
+The Script class "TestScript" must have a static "scriptName" property: `TestScript.scriptName = "testScript";`. This will be an error in future versions of PlayCanvas.
+The Script class "" must have a static "scriptName" property: `.scriptName = "";`. This will be an error in future versions of PlayCanvas.
+The script class could not be added to entity 'Untitled' because its name could not be resolved. Add a static "scriptName" property to the class.
+addComponent: Entity already has 'anim' component
+addComponent: Entity already has 'animation' component
+addComponent: Entity already has 'audiolistener' component
+addComponent: Entity already has 'button' component
+addComponent: Entity already has 'camera' component
+addComponent: Entity already has 'collision' component
+addComponent: Entity already has 'element' component
+addComponent: Entity already has 'joint' component
+addComponent: Entity already has 'layoutchild' component
+addComponent: Entity already has 'layoutgroup' component
+addComponent: Entity already has 'light' component
+addComponent: Entity already has 'model' component
+addComponent: Entity already has 'particlesystem' component
+addComponent: Entity already has 'render' component
+addComponent: Entity already has 'rigidbody' component
+addComponent: Entity already has 'screen' component
+addComponent: Entity already has 'scrollview' component
+addComponent: Entity already has 'scrollbar' component
+addComponent: Entity already has 'script' component
+addComponent: Entity already has 'sound' component
+addComponent: Entity already has 'sprite' component
+addComponent: Entity already has 'zone' component
+I18n.removeData: failed to parse localization data: Cannot read properties of null (reading 'parse') TypeError: Cannot read properties of null (reading 'parse')
+    at I18n.removeData (file:///testbed/src/framework/i18n/i18n.js:350:35)
+    at I18n._onAssetUnload (file:///testbed/src/framework/i18n/i18n.js:448:18)
+    at Asset.fire (file:///testbed/src/core/event-handler.js:312:26)
+    at Asset.unload (file:///testbed/src/framework/asset/asset.js:600:14)
+    at Application.destroy (file:///testbed/src/framework/app-base.js:1947:23)
+    at Context.<anonymous> (file:///testbed/test/framework/i18n/i18n.test.mjs:19:14)
+    at callFn (/testbed/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/testbed/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/testbed/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/testbed/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:534:21)
+I18n.removeData: failed to parse localization data: Cannot read properties of null (reading 'parse') TypeError: Cannot read properties of null (reading 'parse')
+    at I18n.removeData (file:///testbed/src/framework/i18n/i18n.js:350:35)
+    at I18n._onAssetUnload (file:///testbed/src/framework/i18n/i18n.js:448:18)
+    at Asset.fire (file:///testbed/src/core/event-handler.js:312:26)
+    at Asset.unload (file:///testbed/src/framework/asset/asset.js:600:14)
+    at Application.destroy (file:///testbed/src/framework/app-base.js:1947:23)
+    at Context.<anonymous> (file:///testbed/test/framework/i18n/i18n.test.mjs:19:14)
+    at callFn (/testbed/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/testbed/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/testbed/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/testbed/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:534:21)
+I18n.removeData: failed to parse localization data: Cannot read properties of null (reading 'parse') TypeError: Cannot read properties of null (reading 'parse')
+    at I18n.removeData (file:///testbed/src/framework/i18n/i18n.js:350:35)
+    at I18n._onAssetUnload (file:///testbed/src/framework/i18n/i18n.js:448:18)
+    at Asset.fire (file:///testbed/src/core/event-handler.js:312:26)
+    at Asset.unload (file:///testbed/src/framework/asset/asset.js:600:14)
+    at Application.destroy (file:///testbed/src/framework/app-base.js:1947:23)
+    at Context.<anonymous> (file:///testbed/test/framework/i18n/i18n.test.mjs:19:14)
+    at callFn (/testbed/node_modules/mocha/lib/runnable.js:366:21)
+    at Runnable.run (/testbed/node_modules/mocha/lib/runnable.js:354:5)
+    at next (/testbed/node_modules/mocha/lib/runner.js:551:10)
+    at Immediate._onImmediate (/testbed/node_modules/mocha/lib/runner.js:612:5)
+    at process.processImmediate (node:internal/timers:534:21)
+script class '' has no name and cannot be added to the script registry.
+script class 'class extends Script {}' has no name and cannot be registered. Add a static "scriptName" property or pass an explicit name.
+script name 'destroy' is reserved and cannot be added to the script registry.
+Texture#copy: a source texture must be provided.
+Texture#copy: source and destination formats must match (source 'test', destination 'test').
+Texture#copy: sourceMipLevel 3 is out of range (source has 3 levels).
+Texture#copy: destMipLevel 3 is out of range (destination has 3 levels).
+Texture#copy: copy region is out of bounds (source 4x4, destination 4x4).
+Texture#copy: copy region is out of bounds (source 4x4, destination 4x4).
+Texture#copy: copy region is out of bounds (source 4x4, destination 4x4).
+Texture#copy: copying compressed textures is not supported.
+Texture#copy: copying 3D (volume) textures is not supported.

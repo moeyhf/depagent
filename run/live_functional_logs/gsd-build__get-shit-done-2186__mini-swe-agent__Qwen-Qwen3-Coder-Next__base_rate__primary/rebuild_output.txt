@@ -1,0 +1,51 @@
+
+added 101 packages, and audited 102 packages in 12s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+13 vulnerabilities (7 moderate, 5 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm notice
+npm notice New minor version of npm available! 11.9.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+
+> get-shit-done-cc@1.35.0 build:hooks
+> node scripts/build-hooks.js
+
+[32m✓[0m Copying gsd-check-update.js...
+[32m✓[0m Copying gsd-context-monitor.js...
+[32m✓[0m Copying gsd-prompt-guard.js...
+[32m✓[0m Copying gsd-read-guard.js...
+[32m✓[0m Copying gsd-statusline.js...
+[32m✓[0m Copying gsd-workflow-guard.js...
+[32m✓[0m Copying gsd-session-state.sh...
+[32m✓[0m Copying gsd-validate-commit.sh...
+[32m✓[0m Copying gsd-phase-boundary.sh...
+
+Build complete.
+
+added 62 packages, and audited 63 packages in 15s
+
+20 packages are looking for funding
+  run `npm fund` for details
+
+10 vulnerabilities (1 low, 1 moderate, 6 high, 2 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+> @gsd-build/sdk@0.1.0 build
+> tsc
+

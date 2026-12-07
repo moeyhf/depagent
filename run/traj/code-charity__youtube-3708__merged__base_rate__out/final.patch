@@ -1,0 +1,12 @@
+diff --git a/js&css/web-accessible/www.youtube.com/themes.js b/js&css/web-accessible/www.youtube.com/themes.js
+index 2f5f1cb..1055345 100644
+--- a/js&css/web-accessible/www.youtube.com/themes.js
++++ b/js&css/web-accessible/www.youtube.com/themes.js
+@@ -110,7 +110,6 @@ ImprovedTube.setTheme = function () {
+ 			break
+ 
+ 		case 'light':
+-			ImprovedTube.messages.send({action: 'set', key: 'theme', value: null});
+ 			ImprovedTube.setPrefCookieValueByName('f6', null);
+ 			// fall through
+ 		case 'dawn':

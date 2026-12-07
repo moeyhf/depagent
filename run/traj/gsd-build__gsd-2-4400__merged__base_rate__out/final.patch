@@ -1,0 +1,88 @@
+diff --git a/packages/pi-coding-agent/src/core/auth-storage.ts b/packages/pi-coding-agent/src/core/auth-storage.ts
+index 9eb30c2..e4deea6 100644
+--- a/packages/pi-coding-agent/src/core/auth-storage.ts
++++ b/packages/pi-coding-agent/src/core/auth-storage.ts
+@@ -474,6 +474,38 @@ export class AuthStorage {
+ 	hasLegacyOAuthCredential(provider: string): boolean {
+ 		return this.getCredentialsForProvider(provider).some((c) => c.type === "oauth");
+ 	}
++	/**
++	 * Remove OAuth credentials for a provider while preserving API keys.
++	 * Used for self-healing when OAuth credentials become stale
++	 * (e.g., Anthropic OAuth removal in v2.74.0, #3952).
++	 * Returns true if any OAuth credentials were removed.
++	 */
++	removeOAuthCredential(provider: string): boolean {
++		const existing = this.getCredentialsForProvider(provider);
++		const oauthCreds = existing.filter((c) => c.type === "oauth");
++		if (oauthCreds.length === 0) return false;
++
++		const apiKeys = existing.filter((c) => c.type === "api_key");
++		
++		// Update data and persist
++		if (apiKeys.length === 0) {
++			// No API keys left, remove the provider entirely
++			delete this.data[provider];
++			this.persistProviderChange(provider, undefined);
++		} else {
++			// Keep only API keys
++			const updated = apiKeys.length === 1 ? apiKeys[0] : apiKeys;
++			this.data[provider] = updated;
++			this.persistProviderChange(provider, updated);
++		}
++		
++		// Clear backoff tracking for this provider since we changed credentials
++		this.providerRoundRobinIndex.delete(provider);
++		this.credentialBackoff.delete(provider);
++		this.providerBackoff.delete(provider);
++		
++		return true;
++	}
+ 
+ 	/**
+ 	 * Get all credentials (for passing to getOAuthApiKey).
+diff --git a/packages/pi-coding-agent/src/core/sdk.ts b/packages/pi-coding-agent/src/core/sdk.ts
+index 19548be..853f116 100644
+--- a/packages/pi-coding-agent/src/core/sdk.ts
++++ b/packages/pi-coding-agent/src/core/sdk.ts
+@@ -441,16 +441,34 @@ export async function createAgentSession(options: CreateAgentSessionOptions = {}
+ 				// Anthropic OAuth was removed in v2.74.0 for TOS compliance (#3952).
+ 				// Users who upgraded from an older version may still have OAuth
+ 				// credentials in auth.json that will never resolve to a valid API key.
+-				// Surface a targeted migration message instead of the generic cooldown.
+ 				if (
+ 					resolvedProvider === "anthropic" &&
+ 					modelRegistry.authStorage.hasLegacyOAuthCredential(resolvedProvider)
+ 				) {
+-					throw new Error(
+-						`Your Anthropic credentials were set up via OAuth, which is no longer supported. ` +
+-							`Please re-authenticate: run '/login', select 'Paste an API key' → Anthropic. ` +
+-							`Alternatively, switch to the Claude Code CLI provider.`,
+-					);
++					// Self-heal: remove OAuth credentials while preserving any API keys
++					const removedOAuth = modelRegistry.authStorage.removeOAuthCredential(resolvedProvider);
++					
++					// Check if claude-code provider is ready (installed + authenticated)
++					const claudeCodeReady = modelRegistry.isProviderRequestReady("claude-code");
++					
++					// OAuth credential successfully removed (if any existed)
++					
++					// Surface appropriate message based on claude-code availability
++					if (claudeCodeReady) {
++						throw new Error(
++							`Your Anthropic credentials were set up via OAuth, which is no longer supported. ` +
++								`We've removed the stale credential. ` +
++								`To continue using Anthropic models, switch to the Claude Code CLI provider: ` +
++								`set your model to claude-code/<model-name> or run '/login claude-code'.`,
++						);
++					} else {
++						// claude-code is not ready, show "no key configured" message
++						throw new Error(
++							`No API key found for "anthropic". ` +
++								`Your previous OAuth credentials have been removed. ` +
++								`Set an API key environment variable or run '/login anthropic'.`,
++						);
++					}
+ 				}
+ 				const expiry = modelRegistry.authStorage.getEarliestBackoffExpiry(resolvedProvider);
+ 				const retryAfterMs = expiry !== undefined ? Math.max(0, expiry - Date.now()) : undefined;

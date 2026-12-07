@@ -1,0 +1,302 @@
+yarn run v1.22.22
+warning From Yarn 1.0 onwards, scripts don't require "--" for options to be forwarded. In a future version, any explicit "--" will be forwarded as-is to the scripts.
+$ cross-env NODE_ENV=test jest --env=jsdom --json --outputFile=reports/jest-results.json --verbose
+PASS __tests__/formatElements.test.js (10.26 s)
+  formatElements
+    tagParsingRegex
+      ✓ should match tags in text (1 ms)
+      ✓ should match tags with attributes (1 ms)
+      ✓ should match empty tags
+      ✓ should match self closing tags without spaces
+      ✓ should match self closing tags with spaces
+      ✓ should match self closing tags with attributes
+      ✓ should match first occurrence of a tag when input has several
+      ✓ should match first occurrence of a tag when they are nested (1 ms)
+      ✓ should tolerate spaces in regular tags too
+    formatElements function
+      ✓ should inject href from attributes into React component (1 ms)
+      ✓ should support self-closing tags with attributes (1 ms)
+
+PASS __tests__/loadNamespaces.test.js (11.419 s)
+  loadNamespaces
+    ✓ should load a namespace (2 ms)
+    ✓ should load existing namespaces if one failed
+
+PASS __tests__/getPageNamespaces.test.js (10.715 s)
+  getPageNamespaces
+    empty
+      ✓ should not return any namespace with empty pages
+      ✓ should not return any namespace with pages as undefined
+    regular expressions
+      ✓ should return namespaces that match the rgx
+    as array
+      ✓ should return the page namespace
+      ✓ should return the page namespace + common
+    as function
+      ✓ should work as a fn
+      ✓ should work as an async fn (1 ms)
+
+PASS __tests__/getT.test.js (11.06 s)
+  getT
+    ✓ should load one namespace and translate + warning (2 ms)
+    ✓ should work with flat keys (1 ms)
+    ✓ should work inside appDir
+    ✓ should load multiple namespaces and translate (1 ms)
+    ✓ should use the only namespace as default
+    ✓ should use the first namespace as default
+
+  console.warn
+    [next-translate] "nsWithEmpty:emptyKey" is missing in current namespace configuration. Try adding "emptyKey" to the namespace "nsWithEmpty".
+
+      295 |     return
+      296 |   }
+    > 297 |   console.warn(
+          |           ^
+      298 |     `[next-translate] "${namespace}:${i18nKey}" is missing in current namespace configuration. Try adding "${i18nKey}" to the namespace "${namespace}".`
+      299 |   )
+      300 | }
+
+      at logger (src/transCore.tsx:297:11)
+      at t (src/transCore.tsx:98:7)
+      at Object.<anonymous> (__tests__/transCore.test.js:154:12)
+
+PASS __tests__/transCore.test.js (11.843 s)
+  transCore
+    ✓ should return an object of root keys (1 ms)
+    ✓ should return an object of root keys for the defaultNs (1 ms)
+    ✓ should return an object of root keys when using the keySeparator
+    ✓ should allow flat keys when keySeparator=false
+    ✓ should return an object of nested keys (1 ms)
+    ✓ should return an object of nested keys and interpolate correctly
+    ✓ should return empty string when allowEmptyStrings is passed as true.
+    ✓ should return empty string when allowEmptyStrings is omitted. (1 ms)
+    ✓ should return the key name when allowEmptyStrings is omit passed as false. (267 ms)
+
+PASS __tests__/TransText.test.js (13.837 s)
+  TransText
+    without components
+      ✓ should return the provided text (10 ms)
+    with components
+      ✓ should work with HTML5 Elements (5 ms)
+      ✓ should work with React Components (2 ms)
+      ✓ should work with very nested components (2 ms)
+      ✓ should work without replacing the HTMLElement if the index is incorrectly (2 ms)
+    components prop as a object
+      ✓ should work with component as a object (1 ms)
+      ✓ should work with component as a object of React Components (1 ms)
+      ✓ should work with component as a object without replacing the HTMLElement if the key is incorrect (2 ms)
+
+  console.error
+    Warning: React has detected a change in the order of Hooks called by I18nProvider. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks
+    
+       Previous render            Next render
+       ------------------------------------------------------
+    1. useContext                 useMemo
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    
+        at I18nProvider (/testbed/src/I18nProvider.tsx:11:9)
+        at App (/testbed/__tests__/I18nProvider.test.js:11:39)
+
+      20 |   }
+      21 |
+    > 22 |   const t = isServer() ? getT() : useMemo(getT, [defaultNS, lang])
+         |                                          ^
+      23 |   return { t, lang }
+      24 | }
+      25 |
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnOnHookMismatchInDev (node_modules/react-dom/cjs/react-dom.development.js:16220:9)
+      at updateHookTypesDev (node_modules/react-dom/cjs/react-dom.development.js:16179:9)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17881:7)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at createTranslation (src/createTranslation.tsx:22:42)
+
+PASS __tests__/Trans.test.js (14.118 s)
+  Trans
+    without components
+      ✓ should work the same way than useTranslate (10 ms)
+      ✓ should work with nested keys (2 ms)
+      ✓ should work with arrays (5 ms)
+      ✓ should work with arrays and singulars (3 ms)
+      ✓ should work with arrays and plurals (4 ms)
+      ✓ should work with nested keys and custom keySeparator (2 ms)
+      ✓ should work with no keySeparator (1 ms)
+      ✓ should work with ns prop (1 ms)
+      ✓ should work with flat keys (2 ms)
+      ✓ should work the same way than useTranslate with default value (3 ms)
+    with components
+      ✓ should work with HTML5 Elements (3 ms)
+      ✓ should work with React Components (2 ms)
+      ✓ should work with very nested components (2 ms)
+      ✓ should work without replacing the HTMLElement if the index is incorrectly (2 ms)
+      ✓ should work if translation is missing (1 ms)
+    components prop as a object
+      ✓ should work with component as a object (1 ms)
+      ✓ should work with component as a object of React Components (2 ms)
+      ✓ should work with component as a object without replacing the HTMLElement if the key is incorrectly (1 ms)
+      ✓ should work if translation is missing (1 ms)
+    logger
+      ✓ should log a warn key if a key does not exist in the namespace (1 ms)
+      ✓ should log a warn key if it has a fallback (1 ms)
+      ✓ should log a warn key multiple times if all fallbacks are also missing (2 ms)
+      ✓ should log correctly if the value includes a ":", for example an URL (1 ms)
+      ✓ should not log when the translation have ":" inside (1 ms)
+      ✓ should log a warn key if a nested key does not exist in the namespace (1 ms)
+      ✓ should pass the key and the namespace to the logger function if the key does not exist in the namespace (1 ms)
+
+PASS __tests__/I18nProvider.test.js (14.202 s)
+  I18nProvider
+    ✓ should update translation function when lang changes (227 ms)
+
+PASS __tests__/useTranslation.test.js (14.397 s)
+  useTranslation
+    fallbacks
+      ✓ should return an empty string if t(undefined) (11 ms)
+      ✓ interpolation should not be lazy (2 ms)
+      ✓ should return the key as fallback using wrong the nested translations (2 ms)
+      ✓ should return the key as fallback using wrong the very nested translations (2 ms)
+      ✓ should return the key as fallback WITH PROVIDER (2 ms)
+      ✓ should return the key as fallback WITHOUT PROVIDER (2 ms)
+      ✓ should return the key as fallback using a template string WITH PROVIDER (6 ms)
+      ✓ should work with a defined default namespace | t as template string (2 ms)
+      ✓ should work with custom nsSeparator (2 ms)
+      ✓ should work with natural text as key and defaultNS (2 ms)
+      ✓ should work with flat key (1 ms)
+      ✓ should work with a defined default namespace | t as function (2 ms)
+      ✓ should work with fallbacks that depend on the defined default namespace | t as function (2 ms)
+      ✓ should return the key as fallback using a template string WITHOUT PROVIDER (1 ms)
+    nested
+      ✓ should work with nested keys (1 ms)
+      ✓ should work with nested keys + plural (2 ms)
+      ✓ should work with nested keys + count=1 (1 ms)
+    plurals
+      ✓ should work with singular | count=1 (2 ms)
+      ✓ should work with singular | count=1 (1 ms)
+      ✓ should work with singular | count=0 (1 ms)
+      ✓ should work with plural | count=0 (1 ms)
+      ✓ should work with _1 | count=1 (1 ms)
+      ✓ should work with _0 | count=0 (1 ms)
+      ✓ should work with plural | count=2 (1 ms)
+      ✓ should work with _2 | count=2 (1 ms)
+      ✓ should work with _zero for ar language | count=0 (1 ms)
+      ✓ should work with _one for fr language | count=0 (2 ms)
+      ✓ should work as a template string (1 ms)
+      nested
+        ✓ should work with 0 | count=0 (1 ms)
+        ✓ should work with zero | count=0 (1 ms)
+        ✓ should work with singular | count=1 (1 ms)
+        ✓ should work with 1 | count=1 (1 ms)
+        ✓ should work with plural | count=2 (1 ms)
+        ✓ should work with 2 | count=2 (1 ms)
+    options
+      ✓ should work with returnObjects option and Array locale (1 ms)
+      ✓ should update value when using dynamic query with returnObjects (16 ms)
+      ✓ should work with returnObjects option and Object locale (1 ms)
+      ✓ should work with returnObjects option and Object locale with interpolation (1 ms)
+      ✓ should work with returnObjects option and Object locale with default property (1 ms)
+      ✓ should work with returnObjects option and Object locale with interpolation and highly nested object (2 ms)
+      ✓ should work fallback as string (1 ms)
+      ✓ should work fallback as array of strings (1 ms)
+      ✓ should ignore fallback if is not an array of string or string | array of objects (1 ms)
+      ✓ should ignore fallback if is not an array of string or string | object (1 ms)
+      ✓ should work fallback with returnObjects option and Object locale with interpolation (1 ms)
+      ✓ should support alternative interpolation delimeter options (1 ms)
+      ✓ should support alternative interpolation without suffix (1 ms)
+      ✓ should work with empty interpolation result (1 ms)
+      ✓ should allow empty translations (1 ms)
+      ✓ should allow default translation (3 ms)
+      ✓ should allow default translation with fallback as string (1 ms)
+      ✓ should allow default translation with fallback as array of strings (1 ms)
+      ✓ should allow default translation with interpolation (1 ms)
+      ✓ should allow default object translation with interpolation (1 ms)
+      ✓ should allow default array translation with interpolation (1 ms)
+      ✓ should return falsey default values (1 ms)
+    interpolation
+      ✓ works with spaces (1 ms)
+      ✓ works with empty format (1 ms)
+      ✓ uses configured formatter (1 ms)
+      ✓ uses configured formatter with an object (1 ms)
+      ✓ replaces all parameters (1 ms)
+      ✓ format allows spaces, hyphens and (upper-case) letters (1 ms)
+      ✓ skips invalid format (1 ms)
+      ✓ works without formatter (1 ms)
+    Next.js 13 app-dir
+      ✓ should work without context (with globalThis.__NEXT_TRANSLATE__) (1 ms)
+      ✓ `t` is stable (2 ms)
+
+PASS __tests__/withTranslation.test.js (14.402 s)
+  withTranslation
+    ✓ should work with default namespace (2 ms)
+    getInitialProps
+      ✓ should invoke getInitialProps of inner component (1 ms)
+    plurals
+      ✓ should work with singular | count=1 (13 ms)
+      ✓ should work with russian (16 ms)
+      ✓ should work with singular | count=0 (3 ms)
+      ✓ should work with _1 | count=1 (1 ms)
+      ✓ should work with _0 | count=0 (1 ms)
+      ✓ should work with plural | count=2 (2 ms)
+      ✓ should work with _2 | count=2 (1 ms)
+
+  console.error
+    Warning: React has detected a change in the order of Hooks called by I18nProvider. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks
+    
+       Previous render            Next render
+       ------------------------------------------------------
+    1. useContext                 useMemo
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    
+        at I18nProvider (/testbed/src/I18nProvider.tsx:11:9)
+        at App (/testbed/__tests__/DynamicNamespaces.test.js:20:39)
+
+      20 |   }
+      21 |
+    > 22 |   const t = isServer() ? getT() : useMemo(getT, [defaultNS, lang])
+         |                                          ^
+      23 |   return { t, lang }
+      24 | }
+      25 |
+
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnOnHookMismatchInDev (node_modules/react-dom/cjs/react-dom.development.js:16220:9)
+      at updateHookTypesDev (node_modules/react-dom/cjs/react-dom.development.js:16179:9)
+      at Object.useMemo (node_modules/react-dom/cjs/react-dom.development.js:17881:7)
+      at useMemo (node_modules/react/cjs/react.development.js:1650:21)
+      at createTranslation (src/createTranslation.tsx:22:42)
+
+FAIL __tests__/DynamicNamespaces.test.js (14.172 s)
+  DynamicNamespaces
+    ✕ should reload namespaces when lang changes (200 ms)
+    ✓ should not suffer from race conditions when lang changes rapidly (6 ms)
+
+  ● DynamicNamespaces › should reload namespaces when lang changes
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "es", "common"
+    Received: "en", "common"
+
+    Number of calls: 1
+
+      47 |     })
+      48 |
+    > 49 |     expect(loadLocale).toHaveBeenCalledWith('es', 'common')
+         |                        ^
+      50 |
+      51 |     await act(async () => {
+      52 |       await Promise.resolve()
+
+      at Object.<anonymous> (__tests__/DynamicNamespaces.test.js:49:24)
+
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+Test Suites: 1 failed, 10 passed, 11 total
+Tests:       1 failed, 146 passed, 147 total
+Snapshots:   0 total
+Time:        32.588 s
+Ran all test suites.
+Test results written to: reports/jest-results.json
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.

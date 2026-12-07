@@ -1,0 +1,184 @@
+{
+  "elapsed_seconds": 113.088,
+  "error": "",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "dataset": "swebench_live_multilang",
+    "fresh_workspace_per_patch": true,
+    "patch_normalization": {
+      "dropped_generated_sections": []
+    },
+    "phase_status": {
+      "print_returncode": 0,
+      "rebuild_returncode": 0,
+      "test_returncode": 1
+    },
+    "phase_timing": {
+      "available": true,
+      "durations_seconds": {
+        "evaluator": 92,
+        "print": 0,
+        "rebuild": 64,
+        "test": 28
+      },
+      "events": [
+        {
+          "epoch_seconds": 1796344118,
+          "event": "evaluator_start"
+        },
+        {
+          "epoch_seconds": 1796344118,
+          "event": "rebuild_start"
+        },
+        {
+          "epoch_seconds": 1796344182,
+          "event": "rebuild_end"
+        },
+        {
+          "epoch_seconds": 1796344182,
+          "event": "test_start"
+        },
+        {
+          "epoch_seconds": 1796344210,
+          "event": "test_end"
+        },
+        {
+          "epoch_seconds": 1796344210,
+          "event": "print_start"
+        },
+        {
+          "epoch_seconds": 1796344210,
+          "event": "print_end"
+        },
+        {
+          "epoch_seconds": 1796344210,
+          "event": "evaluator_end"
+        }
+      ]
+    },
+    "print_cmds": [
+      "cat reports/jest-results.json"
+    ],
+    "rebuild_cmds": [
+      "npm install"
+    ],
+    "runtime": "apptainer",
+    "runtime_image_ref": "starryzhang/sweb.eval.x86_64.code-charity_1776_youtube-3708:latest",
+    "test_cmds": [
+      "mkdir -p reports && npx jest --json --outputFile=reports/jest-results.json"
+    ],
+    "test_returncode": 0
+  },
+  "functional": false,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/npm-base-20261203/live_functional_logs/code-charity__youtube-3708__mini-swe-agent__Qwen-Qwen3-Coder-Next__base_rate__primary",
+  "functional_protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+  "functional_report": {
+    "FAIL_TO_PASS": {
+      "failure": [
+        "Theme PREF cookie handling removes the f6 theme preference when switching back to light",
+        "Themes menu radio state keeps YouTube light selected when light is explicitly stored",
+        "Themes menu radio state marks YouTube dark as checked when dark is the current theme"
+      ],
+      "missing": [],
+      "success": [
+        "Convert kebab-case to camelCase",
+        "Convert snake_case to camelCase",
+        "Day of Week indexing All days of week should be accessible without out-of-bounds error",
+        "Day of Week indexing Friday (getDay=5) should map to days[5]=\"Friday\"",
+        "Day of Week indexing Monday (getDay=1) should map to days[1]=\"Monday\"",
+        "Day of Week indexing Saturday (getDay=6) should map to days[6]=\"Saturday\"",
+        "Day of Week indexing Sunday (getDay=0) should map to days[0]=\"Sunday\"",
+        "Disable Thumbnail Playback (#3639) should match home page grid items",
+        "Disable Thumbnail Playback (#3639) should match search results items",
+        "Disable Thumbnail Playback (#3639) should match sidebar compact video items",
+        "Disable Thumbnail Playback (#3639) should use stopImmediatePropagation to block hover playback",
+        "Hide Pause Overlay Feature CSS Rules CSS should hide pause overlay with display:none",
+        "Hide Pause Overlay Feature CSS Rules CSS should target .ytp-bezel class",
+        "Hide Pause Overlay Feature CSS Rules CSS should target .ytp-bezel-text-wrapper class",
+        "Hide Pause Overlay Feature CSS Rules CSS should use it-player-hide-pause-overlay attribute",
+        "Hide Pause Overlay Feature Menu Configuration player_hide_pause_overlay option should exist in appearance.js",
+        "Hide Pause Overlay Feature Menu Configuration player_hide_pause_overlay should be a switch component",
+        "Hide Pause Overlay Feature Menu Configuration player_hide_pause_overlay should use hidePauseOverlay text key",
+        "Hide Pause Overlay Feature Translations hidePauseOverlay should have a message",
+        "Hide Pause Overlay Feature Translations hidePauseOverlay translation key should exist",
+        "Join Button Hiding (#3669) should hide legacy #sponsor-button",
+        "Join Button Hiding (#3669) should hide new ytd-sponsorships-offer-module-renderer",
+        "Join Button Hiding (#3669) should remove label from legacy #sponsor-button",
+        "Join Button Hiding (#3669) should remove label from new sponsorships renderer",
+        "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should create a separate span element instead of overwriting textContent",
+        "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should not overwrite durationEl.textContent with original + remaining",
+        "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should reuse existing remaining element to avoid duplicates",
+        "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should use insertAdjacentElement to append remaining duration",
+        "Player Remaining Duration Fix (#3611) core.js - cleanup on disable should not force display styles on ytp-time-contents",
+        "Player Remaining Duration Fix (#3611) core.js - cleanup on disable should remove the remaining duration element on disable",
+        "Sticky Navigation Feature should apply sticky navigation when setting is enabled",
+        "Sticky Navigation Feature should clean up observer when setting is disabled after being enabled",
+        "Sticky Navigation Feature should handle missing navigation elements gracefully",
+        "Sticky Navigation Feature should not apply sticky navigation when setting is disabled",
+        "Theme PREF cookie handling preserves the extra f6 bit when enabling dark theme",
+        "Themes menu radio state keeps YouTube light as the default option when there is no stored theme",
+        "Thumbnails per Row Configuration change_thumbnails_per_row should have a default option",
+        "Thumbnails per Row Configuration default option should be first in the options list",
+        "Trigger method should correctly retrieve and invoke listeners",
+        "Trigger method should handle asynchronous listeners",
+        "changeThumbnailsPerRow function should handle default value by returning early"
+      ]
+    },
+    "PASS_TO_PASS": {
+      "failure": [],
+      "missing": [],
+      "success": []
+    },
+    "parser": "swebench_live_task_log_parser",
+    "parser_sha256": "988ec72842829e7ed490cfe5ee4276c85fc6efe5b8a1cf363a0e81b073873bb6",
+    "protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+    "resolved": false,
+    "test_statuses": {
+      "Convert kebab-case to camelCase": "pass",
+      "Convert snake_case to camelCase": "pass",
+      "Day of Week indexing All days of week should be accessible without out-of-bounds error": "pass",
+      "Day of Week indexing Friday (getDay=5) should map to days[5]=\"Friday\"": "pass",
+      "Day of Week indexing Monday (getDay=1) should map to days[1]=\"Monday\"": "pass",
+      "Day of Week indexing Saturday (getDay=6) should map to days[6]=\"Saturday\"": "pass",
+      "Day of Week indexing Sunday (getDay=0) should map to days[0]=\"Sunday\"": "pass",
+      "Disable Thumbnail Playback (#3639) should match home page grid items": "pass",
+      "Disable Thumbnail Playback (#3639) should match search results items": "pass",
+      "Disable Thumbnail Playback (#3639) should match sidebar compact video items": "pass",
+      "Disable Thumbnail Playback (#3639) should use stopImmediatePropagation to block hover playback": "pass",
+      "Hide Pause Overlay Feature CSS Rules CSS should hide pause overlay with display:none": "pass",
+      "Hide Pause Overlay Feature CSS Rules CSS should target .ytp-bezel class": "pass",
+      "Hide Pause Overlay Feature CSS Rules CSS should target .ytp-bezel-text-wrapper class": "pass",
+      "Hide Pause Overlay Feature CSS Rules CSS should use it-player-hide-pause-overlay attribute": "pass",
+      "Hide Pause Overlay Feature Menu Configuration player_hide_pause_overlay option should exist in appearance.js": "pass",
+      "Hide Pause Overlay Feature Menu Configuration player_hide_pause_overlay should be a switch component": "pass",
+      "Hide Pause Overlay Feature Menu Configuration player_hide_pause_overlay should use hidePauseOverlay text key": "pass",
+      "Hide Pause Overlay Feature Translations hidePauseOverlay should have a message": "pass",
+      "Hide Pause Overlay Feature Translations hidePauseOverlay translation key should exist": "pass",
+      "Join Button Hiding (#3669) should hide legacy #sponsor-button": "pass",
+      "Join Button Hiding (#3669) should hide new ytd-sponsorships-offer-module-renderer": "pass",
+      "Join Button Hiding (#3669) should remove label from legacy #sponsor-button": "pass",
+      "Join Button Hiding (#3669) should remove label from new sponsorships renderer": "pass",
+      "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should create a separate span element instead of overwriting textContent": "pass",
+      "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should not overwrite durationEl.textContent with original + remaining": "pass",
+      "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should reuse existing remaining element to avoid duplicates": "pass",
+      "Player Remaining Duration Fix (#3611) appearance.js - playerRemainingDuration should use insertAdjacentElement to append remaining duration": "pass",
+      "Player Remaining Duration Fix (#3611) core.js - cleanup on disable should not force display styles on ytp-time-contents": "pass",
+      "Player Remaining Duration Fix (#3611) core.js - cleanup on disable should remove the remaining duration element on disable": "pass",
+      "Sticky Navigation Feature should apply sticky navigation when setting is enabled": "pass",
+      "Sticky Navigation Feature should clean up observer when setting is disabled after being enabled": "pass",
+      "Sticky Navigation Feature should handle missing navigation elements gracefully": "pass",
+      "Sticky Navigation Feature should not apply sticky navigation when setting is disabled": "pass",
+      "Theme PREF cookie handling preserves the extra f6 bit when enabling dark theme": "pass",
+      "Theme PREF cookie handling removes the f6 theme preference when switching back to light": "fail",
+      "Themes menu radio state keeps YouTube light as the default option when there is no stored theme": "pass",
+      "Themes menu radio state keeps YouTube light selected when light is explicitly stored": "fail",
+      "Themes menu radio state marks YouTube dark as checked when dark is the current theme": "fail",
+      "Thumbnails per Row Configuration change_thumbnails_per_row should have a default option": "pass",
+      "Thumbnails per Row Configuration default option should be first in the options list": "pass",
+      "Trigger method should correctly retrieve and invoke listeners": "pass",
+      "Trigger method should handle asynchronous listeners": "pass",
+      "changeThumbnailsPerRow function should handle default value by returning early": "pass"
+    }
+  },
+  "status": "ok"
+}

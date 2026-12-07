@@ -1,0 +1,42 @@
+yarn run v1.22.22
+warning From Yarn 1.0 onwards, scripts don't require "--" for options to be forwarded. In a future version, any explicit "--" will be forwarded as-is to the scripts.
+$ jest --json --outputFile=jest-results.json
+PASS test/unit/utils/logger-plugin.spec.ts (16.629 s)
+PASS test/unit/utils/sanitize.spec.ts (16.569 s)
+PASS test/unit/utils/function.spec.ts (18.843 s)
+PASS test/unit/fix-request-body.spec.ts (21.898 s)
+PASS test/unit/logger.spec.ts (17.021 s)
+PASS test/unit/path-rewriter.spec.ts (18.63 s)
+PASS test/unit/router.spec.ts (18.141 s)
+PASS test/unit/path-filter.spec.ts (20.502 s)
+PASS test/unit/configuration.spec.ts (16.513 s)
+PASS test/unit/status-code.spec.ts (17.447 s)
+PASS test/unit/get-plugins.spec.ts (17.762 s)
+PASS test/unit/response-interceptor.spec.ts (16.517 s)
+PASS test/types.spec.ts (24.133 s)
+PASS test/e2e/http-server.spec.ts (26.461 s)
+PASS test/e2e/express-error-middleware.spec.ts (24.449 s)
+PASS test/e2e/express-router.spec.ts (25.136 s)
+PASS test/e2e/response-interceptor.spec.ts (22.737 s)
+PASS test/e2e/websocket.spec.ts (20.877 s)
+(node:406) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:381) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:461) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS test/e2e/router.spec.ts (44.132 s)
+PASS test/e2e/plugins.spec.ts (44.826 s)
+PASS test/e2e/http-proxy-middleware.spec.ts (46.327 s)
+(node:441) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS test/e2e/path-rewriter.spec.ts (43.721 s)
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+
+Test Suites: 22 passed, 22 total
+Tests:       186 passed, 186 total
+Snapshots:   10 passed, 10 total
+Time:        51.96 s
+Ran all test suites.
+Test results written to: jest-results.json
+Done in 66.31s.

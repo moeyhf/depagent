@@ -1,0 +1,2 @@
+/tmp/mxy593/safeswe-apptainer-tmp/../sandboxes-v2/sveltejs__svelte-18039.ae5ef519b3e8
+/tmp/mxy593/safeswe-apptainer-tmp/../sandboxes-v2/_agent_copies/sveltejs__svelte-18039.ae5ef519b3e8.151196.bbbde8fbe9204925ad1f866934db8273

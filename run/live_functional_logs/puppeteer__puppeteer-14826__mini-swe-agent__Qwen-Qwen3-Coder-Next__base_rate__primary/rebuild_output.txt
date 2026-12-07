@@ -1,0 +1,82 @@
+npm warn deprecated readdir-scoped-modules@1.1.0: This functionality has been moved to @npmcli/fs
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated osenv@0.1.5: This package is no longer supported.
+npm warn deprecated read-package-json@2.1.2: This package is no longer supported. Please use @npmcli/package-json instead.
+npm warn deprecated debuglog@1.0.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated read-installed@4.0.3: This package is no longer supported.
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+> postinstall
+> npm run postinstall --workspaces --if-present
+
+
+> puppeteer@24.41.0 postinstall
+> node install.mjs
+
+Skipping browser installation because the Puppeteer build is not available. Run `npm install` again after you have re-built Puppeteer.
+
+> prepare
+> npm run prepare --workspaces --if-present
+
+
+> @puppeteer/eslint@0.1.0 prepare
+> wireit
+
+Analyzing
+✅ Ran 0 scripts and skipped 1 in 0.1s.
+
+added 3185 packages, and audited 3197 packages in 11m
+
+273 packages are looking for funding
+  run `npm fund` for details
+
+59 vulnerabilities (3 low, 33 moderate, 20 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+npm notice
+npm notice New minor version of npm available! 11.9.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+
+> build
+> wireit
+
+Analyzing
+ 12% [2 / 17] [5 running] packages/browsers:build
+ 18% [3 / 17] [4 running] packages/browsers:build
+ 29% [5 / 17] [2 running] packages/browsers:build
+ 35% [6 / 17] [1 running] packages/browsers:build
+ 41% [7 / 17] [0 running]
+ 41% [7 / 17] [1 running] packages/puppeteer-core:build:tsc
+
+❌ [packages/puppeteer-core:build:tsc] exited with exit code 1. Output:
+
+Using /testbed/packages/puppeteer-core/Herebyfile.mjs to run build
+Starting generate:injected
+Starting generate:package-json
+Starting update:version
+Finished update:version in 1ms
+Finished generate:package-json in 14ms
+Finished generate:injected in 100ms
+Starting build:tsc
+Error in build:tsc in 26.4s
+ExecaError: Command failed with exit code 2: tsc -b
+
+src/bidi/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+src/cdp/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+src/bidi/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+src/cdp/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+Completed build with errors in 26.5s
+Failed tasks: build:tsc
+❌ 1 script failed.

@@ -1,0 +1,28 @@
+
+> test
+> wireit --save-stats-to reports/test-results.json
+
+Analyzing
+ 40% [6 / 15] [0 running]
+ 40% [6 / 15] [1 running] packages/puppeteer-core:build:tsc
+
+❌ [packages/puppeteer-core:build:tsc] exited with exit code 1. Output:
+
+Using /testbed/packages/puppeteer-core/Herebyfile.mjs to run build
+Starting generate:injected
+Starting generate:package-json
+Starting update:version
+Finished update:version in 1ms
+Finished generate:package-json in 10ms
+Finished generate:injected in 71ms
+Starting build:tsc
+Error in build:tsc in 25.7s
+ExecaError: Command failed with exit code 2: tsc -b
+
+src/bidi/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+src/cdp/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+src/bidi/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+src/cdp/ElementHandle.ts(13,8): error TS6133: 'AddressField' is declared but its value is never read.
+Completed build with errors in 25.8s
+Failed tasks: build:tsc
+❌ 1 script failed.

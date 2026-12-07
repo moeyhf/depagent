@@ -1,0 +1,2 @@
+error: patch failed: src/resources/extensions/gsd/tests/model-router.test.ts:165
+error: src/resources/extensions/gsd/tests/model-router.test.ts: patch does not apply

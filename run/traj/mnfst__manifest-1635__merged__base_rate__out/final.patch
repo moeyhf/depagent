@@ -1,0 +1,13 @@
+diff --git a/packages/backend/src/routing/proxy/provider-client.ts b/packages/backend/src/routing/proxy/provider-client.ts
+index 8f27a33..698983c 100644
+--- a/packages/backend/src/routing/proxy/provider-client.ts
++++ b/packages/backend/src/routing/proxy/provider-client.ts
+@@ -38,6 +38,8 @@ const PROVIDER_TIMEOUT_MS = 180_000;
+ function stripModelPrefix(model: string, endpointKey: string): string {
+   // OpenRouter accepts and expects vendor prefixes
+   if (endpointKey === 'openrouter') return model;
++  // Custom endpoints already have the model name stripped by rawModelName
++  if (endpointKey === 'custom') return model;
+   const slashIdx = model.indexOf('/');
+   return slashIdx > 0 ? model.substring(slashIdx + 1) : model;
+ }

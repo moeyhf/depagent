@@ -1,0 +1,43 @@
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+> nemoclaw@0.1.0 prepare
+> husky || true
+
+.git can't be found
+added 887 packages, and audited 888 packages in 4m
+
+181 packages are looking for funding
+  run `npm fund` for details
+
+57 vulnerabilities (1 low, 17 moderate, 29 high, 10 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 10.9.7 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+added 184 packages, and audited 185 packages in 49s
+
+57 packages are looking for funding
+  run `npm fund` for details
+
+21 vulnerabilities (11 moderate, 8 high, 2 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+> nemoclaw@0.1.0 build
+> tsc
+

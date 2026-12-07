@@ -1,0 +1,1181 @@
+TAP version 14
+1..9
+# Subtest: test/file.js
+# Subtest: test/file.js
+    match mdx files only with syntax=mdx
+    match mdx files only with syntax=mdx
+    # Subtest: 
+    # Subtest: 
+        ok 1 - match mdx files only with syntax=mdx
+        ok 1 - match mdx files only with syntax=mdx
+        1..1
+        1..1
+    ok 1 - match mdx files only with syntax=mdx # time=45.707ms
+    ok 1 - match mdx files only with syntax=mdx # time=45.707ms
+    
+    
+    match md files only with syntax=md
+    match md files only with syntax=md
+    # Subtest: 
+    # Subtest: 
+        ok 1 - match md files only with syntax=md
+        ok 1 - match md files only with syntax=md
+        1..1
+        1..1
+    ok 2 - match md files only with syntax=md # time=3.211ms
+    ok 2 - match md files only with syntax=md # time=3.211ms
+    
+    
+    match md files only with undefined syntax
+    match md files only with undefined syntax
+    # Subtest: 
+    # Subtest: 
+        ok 1 - match md files only with undefined syntax
+        ok 1 - match md files only with undefined syntax
+        1..1
+        1..1
+    ok 3 - match md files only with undefined syntax # time=3.129ms
+    ok 3 - match md files only with undefined syntax # time=3.129ms
+    
+    
+    1..3
+    1..3
+ok 1 - test/file.js # time=16326.673ms
+ok 1 - test/file.js # time=16326.673ms
+
+
+# Subtest: test/transform-dryrun.js
+# Subtest: test/transform-dryrun.js
+    should exit with a error code due to --dryrun option
+    should exit with a error code due to --dryrun option
+    # Subtest: 
+    # Subtest: 
+        ok 1 - process exited with error code 1 as expected
+        ok 1 - process exited with error code 1 as expected
+        1..1
+        1..1
+    ok 1 - should exit with a error code due to --dryrun option # time=4294.799ms
+    ok 1 - should exit with a error code due to --dryrun option # time=4294.799ms
+    
+    
+    should exit with an error code due to invalid option
+    should exit with an error code due to invalid option
+    # Subtest: 
+    # Subtest: 
+        ok 1 - process exited with error code 2 as expected
+        ok 1 - process exited with error code 2 as expected
+        1..1
+        1..1
+    ok 2 - should exit with an error code due to invalid option # time=2617.965ms
+    ok 2 - should exit with an error code due to invalid option # time=2617.965ms
+    
+    
+    should exit with an error code due to invalid syntax
+    should exit with an error code due to invalid syntax
+    # Subtest: 
+    # Subtest: 
+        ok 1 - process exited with error code 2 as expected
+        ok 1 - process exited with error code 2 as expected
+        1..1
+        1..1
+    ok 3 - should exit with an error code due to invalid syntax # time=2806.512ms
+    ok 3 - should exit with an error code due to invalid syntax # time=2806.512ms
+    
+    
+    help should not produce an error code
+    help should not produce an error code
+    # Subtest: 
+    # Subtest: 
+        1..0
+        1..0
+    ok 4 - help should not produce an error code # time=2512.541ms
+    ok 4 - help should not produce an error code # time=2512.541ms
+    
+    
+    should exit with no error code with --dryrun, --github and --update-only options
+    should exit with no error code with --dryrun, --github and --update-only options
+    # Subtest: 
+    # Subtest: 
+        1..0
+        1..0
+    ok 5 - should exit with no error code with --dryrun, --github and --update-only options # time=2263.036ms
+    ok 5 - should exit with no error code with --dryrun, --github and --update-only options # time=2263.036ms
+    
+    
+    should exit no error code when not using --dryrun and using --all for out of date toc
+    should exit no error code when not using --dryrun and using --all for out of date toc
+    # Subtest: 
+    # Subtest: 
+        1..0
+        1..0
+    ok 6 - should exit no error code when not using --dryrun and using --all for out of date toc # time=1838.533ms
+    ok 6 - should exit no error code when not using --dryrun and using --all for out of date toc # time=1838.533ms
+    
+    
+    should exit with no error code
+    should exit with no error code
+    # Subtest: 
+    # Subtest: 
+        1..0
+        1..0
+    ok 7 - should exit with no error code # time=3369.241ms
+    ok 7 - should exit with no error code # time=3369.241ms
+    
+    
+    1..7
+    1..7
+ok 2 - test/transform-dryrun.js # time=35458.571ms
+ok 2 - test/transform-dryrun.js # time=35458.571ms
+
+
+# Subtest: test/transform-html.js
+# Subtest: test/transform-html.js
+    given a file that includes html with header tags and maxHeaderLevel 8
+    given a file that includes html with header tags and maxHeaderLevel 8
+    # Subtest: 
+    # Subtest: 
+        not ok 1 - generates correct toc for non html and html headers
+        not ok 1 - generates correct toc for non html and html headers
+          ---
+          ---
+          diff: >
+          diff: >
+            --- expected
+            --- expected
+          
+          
+            +++ actual
+            +++ actual
+          
+          
+            @@ -1,15 +1,15 @@
+            @@ -1,15 +1,15 @@
+             Array [
+             Array [
+               "**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*",
+               "**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*",
+               "",
+               "",
+               "- [Installation](#installation)",
+               "- [Installation](#installation)",
+               "- [API](#api)",
+               "- [API](#api)",
+            -  "    - [dockops::Containers(docker) → {Object}](#dockops::Containers)",
+            -  "    - [dockops::Containers(docker) → {Object}](#dockops::Containers)",
+          
+          
+            +  "    - [dockops::Containers(docker) → {Object}](#dockopscontainers)",
+            +  "    - [dockops::Containers(docker) → {Object}](#dockopscontainers)",
+               "      - [Parameters:](#parameters)",
+               "      - [Parameters:](#parameters)",
+               "      - [Returns:](#returns)",
+               "      - [Returns:](#returns)",
+            -  "    -
+            -  "    -
+            [dockops::Containers::activePorts(cb)](#dockops::Containers::activePorts)",
+            [dockops::Containers::activePorts(cb)](#dockops::Containers::activePorts)",
+          
+          
+            +  "    -
+            +  "    -
+            [dockops::Containers::activePorts(cb)](#dockopscontainersactiveports)",
+            [dockops::Containers::activePorts(cb)](#dockopscontainersactiveports)",
+               "      - [Parameters:](#parameters-1)",
+               "      - [Parameters:](#parameters-1)",
+            -  "    - [dockops::Containers::clean(id, cb)](#dockops::Containers::clean)",
+            -  "    - [dockops::Containers::clean(id, cb)](#dockops::Containers::clean)",
+          
+          
+            +  "    - [dockops::Containers::clean(id, cb)](#dockopscontainersclean)",
+            +  "    - [dockops::Containers::clean(id, cb)](#dockopscontainersclean)",
+               "      - [Parameters:](#parameters-2)",
+               "      - [Parameters:](#parameters-2)",
+               "- [License](#license)",
+               "- [License](#license)",
+               "",
+               "",
+             ]
+             ]
+          at:
+          at:
+            fileName: test/transform-html.js
+            fileName: test/transform-html.js
+            lineNumber: 11
+            lineNumber: 11
+            columnNumber: 5
+            columnNumber: 5
+            typeName: Test
+            typeName: Test
+          stack: |
+          stack: |
+            Test.<anonymous> (test/transform-html.js:11:5)
+            Test.<anonymous> (test/transform-html.js:11:5)
+            Object.<anonymous> (test/transform-html.js:7:1)
+            Object.<anonymous> (test/transform-html.js:7:1)
+          source: >2
+          source: >2
+              var headers = transform(content, 'github.com', 8);
+              var headers = transform(content, 'github.com', 8);
+          
+          
+              t.same(
+              t.same(
+            ----^
+            ----^
+                  headers.toc.split('\n')
+                  headers.toc.split('\n')
+                , [ '**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*',
+                , [ '**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*',
+          ...
+          ...
+        
+        
+        1..1
+        1..1
+    not ok 1 - given a file that includes html with header tags and maxHeaderLevel 8 # time=59.646ms
+    not ok 1 - given a file that includes html with header tags and maxHeaderLevel 8 # time=59.646ms
+      ---
+      ---
+      at:
+      at:
+        fileName: test/transform-html.js
+        fileName: test/transform-html.js
+        lineNumber: 7
+        lineNumber: 7
+        columnNumber: 1
+        columnNumber: 1
+        typeName: Object
+        typeName: Object
+      source: >2
+      source: >2
+          , transform = require('../lib/transform')
+          , transform = require('../lib/transform')
+      
+      
+        test('\ngiven a file that includes html with header tags and maxHeaderLevel
+        test('\ngiven a file that includes html with header tags and maxHeaderLevel
+        8', function (t) {
+        8', function (t) {
+      
+      
+        ^
+        ^
+          var content = require('fs').readFileSync(__dirname + '/fixtures/readme-with-html.md', 'utf8');
+          var content = require('fs').readFileSync(__dirname + '/fixtures/readme-with-html.md', 'utf8');
+          var headers = transform(content, 'github.com', 8);
+          var headers = transform(content, 'github.com', 8);
+      ...
+      ...
+    
+    
+    given a file that includes html with header tags using default maxHeaderLevel
+    given a file that includes html with header tags using default maxHeaderLevel
+    # Subtest: 
+    # Subtest: 
+        not ok 1 - generates correct toc for non html and html headers omitting headers larger than maxHeaderLevel
+        not ok 1 - generates correct toc for non html and html headers omitting headers larger than maxHeaderLevel
+          ---
+          ---
+          diff: >
+          diff: >
+            --- expected
+            --- expected
+          
+          
+            +++ actual
+            +++ actual
+          
+          
+            @@ -1,11 +1,11 @@
+            @@ -1,11 +1,11 @@
+             Array [
+             Array [
+               "**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*",
+               "**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*",
+               "",
+               "",
+               "- [Installation](#installation)",
+               "- [Installation](#installation)",
+               "- [API](#api)",
+               "- [API](#api)",
+            -  "    - [dockops::Containers(docker) → {Object}](#dockops::Containers)",
+            -  "    - [dockops::Containers(docker) → {Object}](#dockops::Containers)",
+          
+          
+            -  "    -
+            -  "    -
+            [dockops::Containers::activePorts(cb)](#dockops::Containers::activePorts)",
+            [dockops::Containers::activePorts(cb)](#dockops::Containers::activePorts)",
+          
+          
+            -  "    - [dockops::Containers::clean(id, cb)](#dockops::Containers::clean)",
+            -  "    - [dockops::Containers::clean(id, cb)](#dockops::Containers::clean)",
+          
+          
+            +  "    - [dockops::Containers(docker) → {Object}](#dockopscontainers)",
+            +  "    - [dockops::Containers(docker) → {Object}](#dockopscontainers)",
+          
+          
+            +  "    -
+            +  "    -
+            [dockops::Containers::activePorts(cb)](#dockopscontainersactiveports)",
+            [dockops::Containers::activePorts(cb)](#dockopscontainersactiveports)",
+          
+          
+            +  "    - [dockops::Containers::clean(id, cb)](#dockopscontainersclean)",
+            +  "    - [dockops::Containers::clean(id, cb)](#dockopscontainersclean)",
+               "- [License](#license)",
+               "- [License](#license)",
+               "",
+               "",
+             ]
+             ]
+          at:
+          at:
+            fileName: test/transform-html.js
+            fileName: test/transform-html.js
+            lineNumber: 36
+            lineNumber: 36
+            columnNumber: 5
+            columnNumber: 5
+            typeName: Test
+            typeName: Test
+          stack: |
+          stack: |
+            Test.<anonymous> (test/transform-html.js:36:5)
+            Test.<anonymous> (test/transform-html.js:36:5)
+            Object.<anonymous> (test/transform-html.js:32:1)
+            Object.<anonymous> (test/transform-html.js:32:1)
+          source: >2
+          source: >2
+              var headers = transform(content);
+              var headers = transform(content);
+          
+          
+              t.same(
+              t.same(
+            ----^
+            ----^
+                  headers.toc.split('\n')
+                  headers.toc.split('\n')
+                , [ '**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*',
+                , [ '**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*',
+          ...
+          ...
+        
+        
+        1..1
+        1..1
+    not ok 2 - given a file that includes html with header tags using default maxHeaderLevel # time=33.928ms
+    not ok 2 - given a file that includes html with header tags using default maxHeaderLevel # time=33.928ms
+      ---
+      ---
+      at:
+      at:
+        fileName: test/transform-html.js
+        fileName: test/transform-html.js
+        lineNumber: 32
+        lineNumber: 32
+        columnNumber: 1
+        columnNumber: 1
+        typeName: Object
+        typeName: Object
+      source: >
+      source: >
+        })
+        })
+      
+      
+      
+      
+        test('\ngiven a file that includes html with header tags using default
+        test('\ngiven a file that includes html with header tags using default
+        maxHeaderLevel', function (t) {
+        maxHeaderLevel', function (t) {
+      
+      
+        ^
+        ^
+          var content = require('fs').readFileSync(__dirname + '/fixtures/readme-with-html.md', 'utf8');
+          var content = require('fs').readFileSync(__dirname + '/fixtures/readme-with-html.md', 'utf8');
+          var headers = transform(content);
+          var headers = transform(content);
+      ...
+      ...
+    
+    
+    given a file with headers embedded in code
+    given a file with headers embedded in code
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when headers are embedded in code blocks
+        ok 1 - generates a correct toc when headers are embedded in code blocks
+        1..1
+        1..1
+    ok 3 - given a file with headers embedded in code # time=12.12ms
+    ok 3 - given a file with headers embedded in code # time=12.12ms
+    
+    
+    given a file with benign backticks
+    given a file with benign backticks
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when readme has benign backticks
+        ok 1 - generates a correct toc when readme has benign backticks
+        1..1
+        1..1
+    ok 4 - given a file with benign backticks # time=11.184ms
+    ok 4 - given a file with benign backticks # time=11.184ms
+    
+    
+    1..4
+    1..4
+not ok 3 - test/transform-html.js # time=20458.169ms
+not ok 3 - test/transform-html.js # time=20458.169ms
+  ---
+  ---
+  stdio: inherit
+  stdio: inherit
+  cwd: /testbed
+  cwd: /testbed
+  externalID: test/transform-html.js
+  externalID: test/transform-html.js
+  command: /usr/local/bin/node
+  command: /usr/local/bin/node
+  args:
+  args:
+    - --import=file:///testbed/node_modules/@tapjs/typescript/dist/esm/import.mjs
+    - --import=file:///testbed/node_modules/@tapjs/typescript/dist/esm/import.mjs
+    - --import=file:///testbed/node_modules/@tapjs/mock/dist/esm/import.mjs
+    - --import=file:///testbed/node_modules/@tapjs/mock/dist/esm/import.mjs
+    - --enable-source-maps
+    - --enable-source-maps
+    - --import=file:///testbed/node_modules/@tapjs/processinfo/dist/esm/import.mjs
+    - --import=file:///testbed/node_modules/@tapjs/processinfo/dist/esm/import.mjs
+    - /testbed/test/transform-html.js
+    - /testbed/test/transform-html.js
+  jobId: 3
+  jobId: 3
+  exitCode: 1
+  exitCode: 1
+  signal: null
+  signal: null
+  ...
+  ...
+
+
+# Subtest: test/transform-nested-markdown.js
+# Subtest: test/transform-nested-markdown.js
+    handle inline links and images
+    handle inline links and images
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates correct toc for nested markdown (links and images)
+        ok 1 - generates correct toc for nested markdown (links and images)
+        1..1
+        1..1
+    ok 1 - handle inline links and images # time=36.815ms
+    ok 1 - handle inline links and images # time=36.815ms
+    
+    
+    1..1
+    1..1
+ok 4 - test/transform-nested-markdown.js # time=19801.274ms
+ok 4 - test/transform-nested-markdown.js # time=19801.274ms
+
+
+# Subtest: test/transform-skipTag.js
+# Subtest: test/transform-skipTag.js
+    skip tag non first line transform
+    skip tag non first line transform
+    # Subtest: 
+    # Subtest: 
+        ok 1 - skip correct file
+        ok 1 - skip correct file
+        1..1
+        1..1
+    ok 1 - skip tag non first line transform # time=11.434ms
+    ok 1 - skip tag non first line transform # time=11.434ms
+    
+    
+    skip tag first line transform
+    skip tag first line transform
+    # Subtest: 
+    # Subtest: 
+        ok 1 - skip correct file
+        ok 1 - skip correct file
+        1..1
+        1..1
+    ok 2 - skip tag first line transform # time=7.1ms
+    ok 2 - skip tag first line transform # time=7.1ms
+    
+    
+    skip tag invalid nested transform
+    skip tag invalid nested transform
+    # Subtest: 
+    # Subtest: 
+        ok 1 - don't skip file as skipTag is invalid
+        ok 1 - don't skip file as skipTag is invalid
+        1..1
+        1..1
+    ok 3 - skip tag invalid nested transform # time=16.624ms
+    ok 3 - skip tag invalid nested transform # time=16.624ms
+    
+    
+    1..3
+    1..3
+ok 5 - test/transform-skipTag.js # time=19875.663ms
+ok 5 - test/transform-skipTag.js # time=19875.663ms
+
+
+# Subtest: test/transform-stdout.js
+# Subtest: test/transform-stdout.js
+    should print to stdout with --stdout option
+    should print to stdout with --stdout option
+    # Subtest: 
+    # Subtest: 
+        ok 1 - spits out the correct table of contents
+        ok 1 - spits out the correct table of contents
+        1..1
+        1..1
+    ok 1 - should print to stdout with --stdout option # time=4201.687ms
+    ok 1 - should print to stdout with --stdout option # time=4201.687ms
+    
+    
+    should print to stdout with -s option
+    should print to stdout with -s option
+    # Subtest: 
+    # Subtest: 
+        ok 1 - spits out the correct table of contents
+        ok 1 - spits out the correct table of contents
+        1..1
+        1..1
+    ok 2 - should print to stdout with -s option # time=2605.725ms
+    ok 2 - should print to stdout with -s option # time=2605.725ms
+    
+    
+    should print to stdout with --stdout option and default logging aka info
+    should print to stdout with --stdout option and default logging aka info
+    # Subtest: 
+    # Subtest: 
+        ok 1 - spits out the correct table of contents
+        ok 1 - spits out the correct table of contents
+        1..1
+        1..1
+    ok 3 - should print to stdout with --stdout option and default logging aka info # time=2856.519ms
+    ok 3 - should print to stdout with --stdout option and default logging aka info # time=2856.519ms
+    
+    
+    should exit with error code as --stdout option is not supported on a directory
+    should exit with error code as --stdout option is not supported on a directory
+    # Subtest: 
+    # Subtest: 
+        ok 1 - process exited with error code 2 as expected
+        ok 1 - process exited with error code 2 as expected
+        1..1
+        1..1
+    ok 4 - should exit with error code as --stdout option is not supported on a directory # time=3542.222ms
+    ok 4 - should exit with error code as --stdout option is not supported on a directory # time=3542.222ms
+    
+    
+    should exit with error code as --stdout option is not supported on multiple files
+    should exit with error code as --stdout option is not supported on multiple files
+    # Subtest: 
+    # Subtest: 
+        ok 1 - process exited with error code 2 as expected
+        ok 1 - process exited with error code 2 as expected
+        1..1
+        1..1
+    ok 5 - should exit with error code as --stdout option is not supported on multiple files # time=1899.13ms
+    ok 5 - should exit with error code as --stdout option is not supported on multiple files # time=1899.13ms
+    
+    
+    1..5
+    1..5
+ok 6 - test/transform-stdout.js # time=30890.155ms
+ok 6 - test/transform-stdout.js # time=30890.155ms
+
+
+# Subtest: test/transform-title.js
+# Subtest: test/transform-title.js
+    overwrite existing title
+    overwrite existing title
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates correct toc for when custom --title was passed
+        ok 1 - generates correct toc for when custom --title was passed
+        1..1
+        1..1
+    ok 1 - overwrite existing title # time=17.628ms
+    ok 1 - overwrite existing title # time=17.628ms
+    
+    
+    do not overwrite existing title
+    do not overwrite existing title
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates correct toc for when custom title exists in README already
+        ok 1 - generates correct toc for when custom title exists in README already
+        1..1
+        1..1
+    ok 2 - do not overwrite existing title # time=6.719ms
+    ok 2 - do not overwrite existing title # time=6.719ms
+    
+    
+    clobber existing title
+    clobber existing title
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates correct toc for when --notitle was passed
+        ok 1 - generates correct toc for when --notitle was passed
+        1..1
+        1..1
+    ok 3 - clobber existing title # time=6.519ms
+    ok 3 - clobber existing title # time=6.519ms
+    
+    
+    1..3
+    1..3
+ok 7 - test/transform-title.js # time=20217.864ms
+ok 7 - test/transform-title.js # time=20217.864ms
+
+
+# Subtest: test/transform-weird-headers.js
+# Subtest: test/transform-weird-headers.js
+    given a file with edge-case header names
+    given a file with edge-case header names
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when headers are weird
+        ok 1 - generates a correct toc when headers are weird
+        1..1
+        1..1
+    ok 1 - given a file with edge-case header names # time=33.65ms
+    ok 1 - given a file with edge-case header names # time=33.65ms
+    
+    
+    nameless table headers
+    nameless table headers
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when readme has nameless table headers
+        ok 1 - generates a correct toc when readme has nameless table headers
+        1..1
+        1..1
+    ok 2 - nameless table headers # time=11.086ms
+    ok 2 - nameless table headers # time=11.086ms
+    
+    
+    emoji-first header names
+    emoji-first header names
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when readme has emojis as the first character for headings
+        ok 1 - generates a correct toc when readme has emojis as the first character for headings
+        1..1
+        1..1
+    ok 3 - emoji-first header names # time=17.921ms
+    ok 3 - emoji-first header names # time=17.921ms
+    
+    
+    headers with references
+    headers with references
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when readme includes image/link references in the heading title
+        ok 1 - generates a correct toc when readme includes image/link references in the heading title
+        1..1
+        1..1
+    ok 4 - headers with references # time=19.104ms
+    ok 4 - headers with references # time=19.104ms
+    
+    
+    formatted headers
+    formatted headers
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when readme includes formatting in the heading title
+        ok 1 - generates a correct toc when readme includes formatting in the heading title
+        1..1
+        1..1
+    ok 5 - formatted headers # time=10.797ms
+    ok 5 - formatted headers # time=10.797ms
+    
+    
+    random md characters
+    random md characters
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when readme has special characters in table headers
+        ok 1 - generates a correct toc when readme has special characters in table headers
+        1..1
+        1..1
+    ok 6 - random md characters # time=28.845ms
+    ok 6 - random md characters # time=28.845ms
+    
+    
+    1..6
+    1..6
+ok 8 - test/transform-weird-headers.js # time=19844.369ms
+ok 8 - test/transform-weird-headers.js # time=19844.369ms
+
+
+# Subtest: test/transform.js
+# Subtest: test/transform.js
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 1 - transforming # time=14.164ms
+    ok 1 - transforming # time=14.164ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 2 - transforming # time=3.164ms
+    ok 2 - transforming # time=3.164ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 3 - transforming # time=2.124ms
+    ok 3 - transforming # time=2.124ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 4 - transforming # time=1.305ms
+    ok 4 - transforming # time=1.305ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 5 - transforming # time=2.182ms
+    ok 5 - transforming # time=2.182ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 6 - transforming # time=1.041ms
+    ok 6 - transforming # time=1.041ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 7 - transforming # time=1.846ms
+    ok 7 - transforming # time=1.846ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 8 - transforming # time=1.172ms
+    ok 8 - transforming # time=1.172ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 9 - transforming # time=1.213ms
+    ok 9 - transforming # time=1.213ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 10 - transforming # time=0.971ms
+    ok 10 - transforming # time=0.971ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 11 - transforming # time=1.026ms
+    ok 11 - transforming # time=1.026ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 12 - transforming # time=2.67ms
+    ok 12 - transforming # time=2.67ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 13 - transforming # time=1.053ms
+    ok 13 - transforming # time=1.053ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 14 - transforming # time=0.952ms
+    ok 14 - transforming # time=0.952ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 15 - transforming # time=1.228ms
+    ok 15 - transforming # time=1.228ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 16 - transforming # time=1.53ms
+    ok 16 - transforming # time=1.53ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 17 - transforming # time=1.301ms
+    ok 17 - transforming # time=1.301ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 18 - transforming # time=1.19ms
+    ok 18 - transforming # time=1.19ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 19 - transforming # time=1.394ms
+    ok 19 - transforming # time=1.394ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 20 - transforming # time=1.386ms
+    ok 20 - transforming # time=1.386ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 21 - transforming # time=1.29ms
+    ok 21 - transforming # time=1.29ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 22 - transforming # time=1.871ms
+    ok 22 - transforming # time=1.871ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 23 - transforming # time=1.979ms
+    ok 23 - transforming # time=1.979ms
+    
+    
+    # Subtest: transforming when old toc exists
+    # Subtest: transforming when old toc exists
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - replaces old toc
+        ok 2 - replaces old toc
+        ok 3 - wraps old toc
+        ok 3 - wraps old toc
+        ok 4 - updates the content with the new toc and ignores header before existing toc
+        ok 4 - updates the content with the new toc and ignores header before existing toc
+        1..4
+        1..4
+    ok 24 - transforming when old toc exists # time=1.525ms
+    ok 24 - transforming when old toc exists # time=1.525ms
+    
+    
+    # Subtest: transforming when old toc exists and --all flag is set
+    # Subtest: transforming when old toc exists and --all flag is set
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - replaces old toc
+        ok 2 - replaces old toc
+        ok 3 - wraps old toc
+        ok 3 - wraps old toc
+        ok 4 - updates the content with the new toc and ignores header before existing toc
+        ok 4 - updates the content with the new toc and ignores header before existing toc
+        1..4
+        1..4
+    ok 25 - transforming when old toc exists and --all flag is set # time=10.259ms
+    ok 25 - transforming when old toc exists and --all flag is set # time=10.259ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 26 - transforming # time=1.993ms
+    ok 26 - transforming # time=1.993ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 27 - transforming # time=2.073ms
+    ok 27 - transforming # time=2.073ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 28 - transforming # time=1.813ms
+    ok 28 - transforming # time=1.813ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 29 - transforming # time=1.74ms
+    ok 29 - transforming # time=1.74ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 30 - transforming # time=1.69ms
+    ok 30 - transforming # time=1.69ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 31 - transforming # time=1.712ms
+    ok 31 - transforming # time=1.712ms
+    
+    
+    # Subtest: transforming
+    # Subtest: transforming
+        ok 1 - transforms it
+        ok 1 - transforms it
+        ok 2 - generates correct anchors
+        ok 2 - generates correct anchors
+        1..2
+        1..2
+    ok 32 - transforming # time=1.728ms
+    ok 32 - transforming # time=1.728ms
+    
+    
+    # Subtest: should use <!-- --> comments if syntax=md
+    # Subtest: should use <!-- --> comments if syntax=md
+        ok 1 - should be equivalent
+        ok 1 - should be equivalent
+        1..1
+        1..1
+    ok 33 - should use <!-- --> comments if syntax=md # time=1.709ms
+    ok 33 - should use <!-- --> comments if syntax=md # time=1.709ms
+    
+    
+    # Subtest: should use {/* */} comments if syntax=mdx
+    # Subtest: should use {/* */} comments if syntax=mdx
+        ok 1 - should be equivalent
+        ok 1 - should be equivalent
+        1..1
+        1..1
+    ok 34 - should use {/* */} comments if syntax=mdx # time=1.693ms
+    ok 34 - should use {/* */} comments if syntax=mdx # time=1.693ms
+    
+    
+    duplicate titles but with different symbols
+    duplicate titles but with different symbols
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates a correct toc when readme includes duplicate headings with different symbols
+        ok 1 - generates a correct toc when readme includes duplicate headings with different symbols
+        1..1
+        1..1
+    ok 35 - duplicate titles but with different symbols # time=8.238ms
+    ok 35 - duplicate titles but with different symbols # time=8.238ms
+    
+    
+    ignores the hX which is in the content on or a different line
+    ignores the hX which is in the content on or a different line
+    # Subtest: 
+    # Subtest: 
+        ok 1 - generates correct toc for non html and html headers
+        ok 1 - generates correct toc for non html and html headers
+        1..1
+        1..1
+    ok 36 - ignores the hX which is in the content on or a different line # time=12.964ms
+    ok 36 - ignores the hX which is in the content on or a different line # time=12.964ms
+    
+    
+    1..36
+    1..36
+ok 9 - test/transform.js # time=19950.991ms
+ok 9 - test/transform.js # time=19950.991ms
+
+
+----------------------|---------|----------|---------|---------|-----------------------
+File                  | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s     
+----------------------|---------|----------|---------|---------|-----------------------
+All files             |   95.69 |    90.56 |   96.42 |   95.69 |                       
+ testbed              |   93.75 |    81.17 |     100 |   93.75 |                       
+  doctoc.js           |   93.75 |    81.17 |     100 |   93.75 | 63-66,108-113,175-176 
+ testbed/lib          |    96.6 |    96.85 |   95.83 |    96.6 |                       
+  file.js             |     100 |    93.75 |     100 |     100 | 17                    
+  get-html-headers.js |   94.73 |    97.05 |     100 |   94.73 | 19-24                 
+  transform.js        |   96.63 |     97.4 |    92.3 |   96.63 | 56-58,62-64,185-186   
+----------------------|---------|----------|---------|---------|-----------------------
+# { total: 134, pass: 130, fail: 4 }
+# { total: 134, pass: 130, fail: 4 }
+# time=35728.301ms
+# time=35728.301ms

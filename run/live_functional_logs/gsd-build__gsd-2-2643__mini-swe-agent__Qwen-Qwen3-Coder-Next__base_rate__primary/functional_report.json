@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 146.216,
+  "error": "error: patch failed: src/resources/extensions/gsd/tests/model-router.test.ts:165\nerror: src/resources/extensions/gsd/tests/model-router.test.ts: patch does not apply\n",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "fresh_workspace_per_patch": true,
+    "runtime": "apptainer"
+  },
+  "functional": false,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/npm-base-20261203/live_functional_logs/gsd-build__gsd-2-2643__mini-swe-agent__Qwen-Qwen3-Coder-Next__base_rate__primary",
+  "functional_protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+  "functional_report": null,
+  "status": "patch_apply_failed"
+}

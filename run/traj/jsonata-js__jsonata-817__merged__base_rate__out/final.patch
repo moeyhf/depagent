@@ -1,0 +1,2107 @@
+diff --git a/reproduce_issue.js b/reproduce_issue.js
+new file mode 100644
+index 0000000..33df316
+--- /dev/null
++++ b/reproduce_issue.js
+@@ -0,0 +1,77 @@
++// Simple test without full library loading
++const fs = require('fs');
++const path = require('path');
++
++// Read the source files
++const jsonataSrc = fs.readFileSync(path.join(__dirname, 'src/jsonata.js'), 'utf8');
++
++// Create a simple wrapper to execute the code
++const wrapper = `
++const process = { env: {} };
++const window = {};
++const global = {};
++${jsonataSrc}
++return jsonata;
++`;
++
++const jsonataModule = new Function(wrapper)();
++const jsonata = jsonataModule;
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++const query = `equipments@$equipments.data
++  [$equipments.type = "Type A" and $equipments.name = equipmentName] {
++  id: {
++    "equipmentNames": equipmentName[]
++  }
++}`;
++
++console.log("Test 1: Normal case with Type A");
++try {
++  const result = jsonata(query).evaluate(input);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  if (e.stack) console.log(e.stack);
++}
+diff --git a/test_actual_fix.js b/test_actual_fix.js
+new file mode 100644
+index 0000000..453ca3b
+--- /dev/null
++++ b/test_actual_fix.js
+@@ -0,0 +1,86 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++async function test() {
++  // Test with data first
++  const query1 = `$data@$d[$d.equipmentName = $equipments.name and $equipments.type = "Type A"] { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++  console.log("Query 1 (data first):");
++  try {
++    const result = await jsonata(query1).evaluate(input);
++    console.log("Result:", JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++
++  // Test with equipments first
++  const query2 = `$equipments@$e.$data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++  console.log("\nQuery 2 (equipments first):");
++  try {
++    const result = await jsonata(query2).evaluate(input);
++    console.log("Result:", JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++
++  // Test empty cases with query2
++  const emptyTests = [
++    { name: "Empty equipments", input: { equipments: [], data: input.data } },
++    { name: "Missing equipments", input: { data: input.data } },
++    { name: "Empty data", input: { equipments: input.equipments, data: [] } },
++  ];
++
++  console.log("\n=== Empty/Edge Cases ===");
++  for (const {name, input: testInput} of emptyTests) {
++    console.log(`\n${name}:`);
++    try {
++      const result = await jsonata(query2).evaluate(testInput);
++      console.log("Result:", JSON.stringify(result, null, 2));
++    } catch (e) {
++      console.log("Error:", e.message);
++    }
++  }
++}
++
++test();
+diff --git a/test_ast.js b/test_ast.js
+new file mode 100644
+index 0000000..fd07a91
+--- /dev/null
++++ b/test_ast.js
+@@ -0,0 +1,13 @@
++const jsonata = require('./src/jsonata');
++
++const query = `equipments@$equipments.data {
++  id: "test"
++}`;
++
++console.log("Parsing:", query);
++try {
++  const ast = jsonata(query);
++  console.log("AST:", JSON.stringify(ast, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
+diff --git a/test_ast2.js b/test_ast2.js
+new file mode 100644
+index 0000000..1ec7679
+--- /dev/null
++++ b/test_ast2.js
+@@ -0,0 +1,24 @@
++// Directly use the parser
++const parser = require('./src/parser');
++
++const query1 = 'Empty@$e';
++try {
++  const ast1 = parser(query1);
++  console.log("AST 1:", JSON.stringify(ast1, (key, value) => {
++    if (key === 'stack' || key === 'errors') return undefined;
++    return value;
++  }, 2));
++} catch (e) {
++  console.log("Error 1:", e.message);
++}
++
++const query2 = 'Empty@$e { id }';
++try {
++  const ast2 = parser(query2);
++  console.log("\nAST 2:", JSON.stringify(ast2, (key, value) => {
++    if (key === 'stack' || key === 'errors') return undefined;
++    return value;
++  }, 2));
++} catch (e) {
++  console.log("Error 2:", e.message);
++}
+diff --git a/test_ast3.js b/test_ast3.js
+new file mode 100644
+index 0000000..a2694f1
+--- /dev/null
++++ b/test_ast3.js
+@@ -0,0 +1,12 @@
++const parser = require('./src/parser');
++
++const query1 = 'Empty';
++try {
++  const ast1 = parser(query1);
++  console.log("AST 1:", JSON.stringify(ast1, (key, value) => {
++    if (key === 'stack' || key === 'errors') return undefined;
++    return value;
++  }, 2));
++} catch (e) {
++  console.log("Error 1:", e.message);
++}
+diff --git a/test_ast_detailed.js b/test_ast_detailed.js
+new file mode 100644
+index 0000000..ddfaca3
+--- /dev/null
++++ b/test_ast_detailed.js
+@@ -0,0 +1,15 @@
++const parser = require('./src/parser');
++
++const queries = [
++  "equipments@$e",
++  "equipments",
++];
++
++queries.forEach(q => {
++  console.log(`\nQuery: ${q}`);
++  const ast = parser(q);
++  console.log("AST:", JSON.stringify(ast, (key, value) => {
++    if (key === 'stack' || key === 'errors') return undefined;
++    return value;
++  }, 2));
++});
+diff --git a/test_ast_tuple.js b/test_ast_tuple.js
+new file mode 100644
+index 0000000..8fbf6d9
+--- /dev/null
++++ b/test_ast_tuple.js
+@@ -0,0 +1,15 @@
++const parser = require('./src/parser');
++
++const queries = [
++  "equipments@$e",
++  "equipments@$e.$data",
++];
++
++queries.forEach(q => {
++  console.log(`\nQuery: ${q}`);
++  const ast = parser(q);
++  console.log("AST:", JSON.stringify(ast, (key, value) => {
++    if (key === 'stack' || key === 'errors') return undefined;
++    return value;
++  }, 2));
++});
+diff --git a/test_basic.js b/test_basic.js
+new file mode 100644
+index 0000000..8a9d5c5
+--- /dev/null
++++ b/test_basic.js
+@@ -0,0 +1,32 @@
++const jsonata = require('./src/jsonata');
++
++const input = {data: [{id: 1}, {id: 2}]};
++
++async function test() {
++  try {
++    // Simple query
++    const q1 = jsonata('data');
++    const r1 = await q1.evaluate(input);
++    console.log("Query 1 (data):", r1);
++    
++    // Query with variable binding
++    const q2 = jsonata('$d := data; $d');
++    const r2 = await q2.evaluate(input);
++    console.log("Query 2 (variable):", r2);
++    
++    // Query with @ operator
++    const q3 = jsonata('data@$d');
++    const r3 = await q3.evaluate(input);
++    console.log("Query 3 (@ operator):", r3);
++    console.log("  Is array?", Array.isArray(r3));
++    if (Array.isArray(r3)) {
++      console.log("  Length:", r3.length);
++      console.log("  tupleStream?", r3.tupleStream);
++    }
++  } catch (e) {
++    console.log("Error:", e.message);
++    console.log(e.stack);
++  }
++}
++
++test();
+diff --git a/test_basic2.js b/test_basic2.js
+new file mode 100644
+index 0000000..637958f
+--- /dev/null
++++ b/test_basic2.js
+@@ -0,0 +1,33 @@
++const jsonata = require('./src/jsonata');
++
++const input = {data: [{id: 1}, {id: 2}]};
++
++async function test() {
++  try {
++    // Query with @ operator
++    const q3 = jsonata('data@$d');
++    const r3 = await q3.evaluate(input);
++    console.log("Query 3 (@ operator):", r3);
++    console.log("  Is array?", Array.isArray(r3));
++    if (Array.isArray(r3)) {
++      console.log("  Length:", r3.length);
++      console.log("  tupleStream?", r3.tupleStream);
++      r3.forEach((item, idx) => {
++        console.log("  Item", idx, ":", item);
++        if (typeof item === 'object' && item !== null) {
++          console.log("    item['@']:", item['@']);
++        }
++      });
++    }
++    
++    // Query with group expression
++    const q4 = jsonata('data@$d { id }');
++    const r4 = await q4.evaluate(input);
++    console.log("\nQuery 4 (with group):", r4);
++  } catch (e) {
++    console.log("Error:", e.message);
++    console.log(e.stack);
++  }
++}
++
++test();
+diff --git a/test_corrected_query.js b/test_corrected_query.js
+new file mode 100644
+index 0000000..51594ea
+--- /dev/null
++++ b/test_corrected_query.js
+@@ -0,0 +1,62 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++// Try different queries
++const queries = [
++  { name: "With $equipments@$e", query: `$equipments@$e.$data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }` },
++  { name: "With equipments@$e.data@$d", query: `equipments@$e.data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }` },
++  { name: "With $equipments@$e and $data", query: `$equipments@$e.$data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }` },
++];
++
++queries.forEach(({name, query}) => {
++  console.log(`\n${name}:`);
++  console.log(`Query: ${query}`);
++  try {
++    const result = jsonata(query).evaluate(input);
++    console.log("Result:", JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++});
+diff --git a/test_data_access.js b/test_data_access.js
+new file mode 100644
+index 0000000..ae9bf9f
+--- /dev/null
++++ b/test_data_access.js
+@@ -0,0 +1,42 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: $data (variable)");
++  let r = await jsonata("$data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 2: data (field)");
++  r = await jsonata("data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 3: equipments@$e.data (access field from tuple)");
++  r = await jsonata("equipments@$e.data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("  Length:", r.length);
++    r.forEach((item, i) => {
++      console.log("  Item", i, ":", item);
++    });
++  }
++  
++  console.log("\nTest 4: equipments@$e.$data (access variable)");
++  r = await jsonata("equipments@$e.$data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++}
++
++test();
+diff --git a/test_debug.js b/test_debug.js
+new file mode 100644
+index 0000000..af12110
+--- /dev/null
++++ b/test_debug.js
+@@ -0,0 +1,41 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  const steps = [
++    { name: "equipments", query: "equipments" },
++    { name: "equipments@$e", query: "equipments@$e" },
++    { name: "$data", query: "$data" },
++    { name: "equipments@$e.$data", query: "equipments@$e.$data" },
++    { name: "equipments@$e.$data@$d", query: "equipments@$e.$data@$d" },
++    { name: "equipments@$e.$data[$e.type = 'Type A']", query: "equipments@$e.$data[$e.type = 'Type A']" },
++    { name: "equipments@$e.$data@$d[$e.type = 'Type A']", query: "equipments@$e.$data@$d[$e.type = 'Type A']" },
++    { name: "equipments@$e.$data@$d[$e.name = $d.equipmentName]", query: "equipments@$e.$data@$d[$e.name = $d.equipmentName]" },
++  ];
++
++  for (const {name, query} of steps) {
++    console.log(`\n${name}:`);
++    try {
++      const result = await jsonata(query).evaluate(input);
++      console.log("Result:", JSON.stringify(result, null, 2));
++    } catch (e) {
++      console.log("Error:", e.message);
++    }
++  }
++}
++
++test();
+diff --git a/test_employee.js b/test_employee.js
+new file mode 100644
+index 0000000..8876009
+--- /dev/null
++++ b/test_employee.js
+@@ -0,0 +1,55 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "Employee": [
++    {
++      "FirstName": "Fred",
++      "Surname": "Smith",
++      "SSN": "111-11-1111",
++      "Contact": [
++        {
++          "ssn": "111-11-1111",
++          "Phone": [
++            { "number": "0203 544 1234", "type": "office" },
++            { "number": "01962 001234", "type": "home" },
++            { "number": "077 7700 1234", "type": "mobile" }
++          ]
++        }
++      ]
++    },
++    {
++      "FirstName": "Darren",
++      "Surname": "Cruse",
++      "SSN": "222-22-2222",
++      "Contact": [
++        {
++          "ssn": "222-22-2222",
++          "Phone": [
++            { "number": "3146458343", "type": "office" },
++            { "number": "315 782 9279", "type": "mobile" }
++          ]
++        }
++      ]
++    }
++  ]
++};
++
++async function test() {
++  try {
++    // Test with non-empty array
++    const q1 = jsonata('Employee@$e { $e.FirstName: "test" }');
++    const r1 = await q1.evaluate(input);
++    console.log("Query 1 (non-empty):", r1);
++    
++    // Test with empty array
++    const q2 = jsonata('Empty@$e { $e.FirstName: "test" }');
++    const r2 = await q2.evaluate(input);
++    console.log("\nQuery 2 (missing field):", r2);
++    
++  } catch (e) {
++    console.log("Error:", e.message);
++    if (e.stack) console.log(e.stack);
++  }
++}
++
++test();
+diff --git a/test_error.js b/test_error.js
+new file mode 100644
+index 0000000..60c2325
+--- /dev/null
++++ b/test_error.js
+@@ -0,0 +1,14 @@
++const jsonata = require('./src/jsonata');
++
++const query = `equipments@$equipments.data {
++  id: "test"
++}`;
++const input = {};
++
++try {
++  const result = jsonata(query).evaluate(input);
++  console.log("Result:", result);
++} catch (e) {
++  console.log("Message:", e.message);
++  console.log("Stack:", e.stack);
++}
+diff --git a/test_field_access.js b/test_field_access.js
+new file mode 100644
+index 0000000..28f6f74
+--- /dev/null
++++ b/test_field_access.js
+@@ -0,0 +1,43 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: equipments@$e.data");
++  let r = await jsonata("equipments@$e.data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("  Length:", r.length);
++  }
++  
++  console.log("\nTest 2: equipments@$e.data@$d");
++  r = await jsonata("equipments@$e.data@$d").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("  Length:", r.length);
++    r.forEach((item, i) => {
++      console.log("  Item", i, ":", item);
++      console.log("    e:", item.e);
++      console.log("    d:", item.d);
++    });
++  }
++  
++  console.log("\nTest 3: equipments@$e.data@$d with group and filter");
++  r = await jsonata("equipments@$e.data@$d[$e.name = $d.equipmentName] { $d.id: { equipmentNames: $d.equipmentName[] } }").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++}
++
++test();
+diff --git a/test_field_vs_var.js b/test_field_vs_var.js
+new file mode 100644
+index 0000000..ff6fd92
+--- /dev/null
++++ b/test_field_vs_var.js
+@@ -0,0 +1,36 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: equipments (field)");
++  let r = await jsonata("equipments").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 2: $equipments (variable)");
++  r = await jsonata("$equipments").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 3: $ (context)");
++  r = await jsonata("$").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 4: $$ (root)");
++  r = await jsonata("$$").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++}
++
++test();
+diff --git a/test_final.js b/test_final.js
+new file mode 100644
+index 0000000..b192eb5
+--- /dev/null
++++ b/test_final.js
+@@ -0,0 +1,143 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++// The query from the PR (corrected)
++const query = `equipments@$e.data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++
++console.log("Test 1: Normal case with Type A");
++try {
++  const result = jsonata(query).evaluate(input);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++console.log("\n\nTest 2: Empty equipments array");
++const input2 = {
++  "equipments": [],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++try {
++  const result = jsonata(query).evaluate(input2);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++console.log("\n\nTest 3: Missing equipments field");
++const input3 = {
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++try {
++  const result = jsonata(query).evaluate(input3);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++console.log("\n\nTest 4: Empty data array");
++const input4 = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": []
++};
++
++try {
++  const result = jsonata(query).evaluate(input4);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++console.log("\n\nTest 5: Filter returns empty result (Type C)");
++const input5 = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++const query2 = `equipments@$e.data@$d[$e.type = "Type C"] { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++
++try {
++  const result = jsonata(query2).evaluate(input5);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++console.log("\n\nTest 6: With dot after filter (should work the same)");
++const query3 = `equipments@$e.data@$d[$e.type = "Type A" and $e.name = $d.equipmentName]. { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++
++try {
++  const result = jsonata(query3).evaluate(input);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
+diff --git a/test_final_correct.js b/test_final_correct.js
+new file mode 100644
+index 0000000..4eb4ae7
+--- /dev/null
++++ b/test_final_correct.js
+@@ -0,0 +1,78 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++async function test() {
++  // The query from the PR, but using the correct syntax
++  const query = `equipments@$e.$data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++  console.log("Query:");
++  console.log(query);
++  console.log("\nResult:");
++  try {
++    const result = await jsonata(query).evaluate(input);
++    console.log(JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++
++  // Empty cases
++  const emptyTests = [
++    { name: "Empty equipments", input: { equipments: [], data: input.data } },
++    { name: "Missing equipments", input: { data: input.data } },
++    { name: "Empty data", input: { equipments: input.equipments, data: [] } },
++  ];
++
++  console.log("\n=== Empty/Edge Cases ===");
++  for (const {name, input: testInput} of emptyTests) {
++    console.log(`\n${name}:`);
++    try {
++      const result = await jsonata(query).evaluate(testInput);
++      console.log("Result:", JSON.stringify(result, null, 2));
++    } catch (e) {
++      console.log("Error:", e.message);
++    }
++  }
++}
++
++test();
+diff --git a/test_focus_vars.js b/test_focus_vars.js
+new file mode 100644
+index 0000000..c86ca63
+--- /dev/null
++++ b/test_focus_vars.js
+@@ -0,0 +1,28 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: equipments@$e { e_type: $e.type }");
++  let r = await jsonata("equipments@$e { e_type: $e.type }").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 2: equipments@$e.data@$d { e_type: $e.type, d_name: $d.equipmentName }");
++  r = await jsonata("equipments@$e.data@$d { e_type: $e.type, d_name: $d.equipmentName }").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++}
++
++test();
+diff --git a/test_issue.js b/test_issue.js
+new file mode 100644
+index 0000000..6a54a27
+--- /dev/null
++++ b/test_issue.js
+@@ -0,0 +1,147 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++const query = `equipments@$equipments.data
++  [$equipments.type = "Type A" and $equipments.name = equipmentName] {
++  id: {
++    "equipmentNames": equipmentName[]
++  }
++}`;
++
++console.log("Test 1: Normal case with Type A");
++try {
++  const result = jsonata(query).evaluate(input);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  if (e.stack) console.log(e.stack);
++}
++
++console.log("\n\nTest 2: Empty equipments array");
++const input2 = {
++  "equipments": [],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++try {
++  const result = jsonata(query).evaluate(input2);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  if (e.stack) console.log(e.stack);
++}
++
++console.log("\n\nTest 3: Missing equipments field");
++const input3 = {
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++try {
++  const result = jsonata(query).evaluate(input3);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  if (e.stack) console.log(e.stack);
++}
++
++console.log("\n\nTest 4: Empty data array");
++const input4 = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": []
++};
++
++try {
++  const result = jsonata(query).evaluate(input4);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  if (e.stack) console.log(e.stack);
++}
++
++console.log("\n\nTest 5: Filter returns empty result (Type C)");
++const input5 = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++const query2 = `equipments@$equipments.data
++  [$equipments.type = "Type C" and $equipments.name = equipmentName] {
++  id: {
++    "equipmentNames": equipmentName[]
++  }
++}`;
++
++try {
++  const result = jsonata(query2).evaluate(input5);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  if (e.stack) console.log(e.stack);
++}
+diff --git a/test_lookup.js b/test_lookup.js
+new file mode 100644
+index 0000000..b8e1536
+--- /dev/null
++++ b/test_lookup.js
+@@ -0,0 +1,33 @@
++const jsonata = require('./src/jsonata');
++
++// Test what happens with missing field
++console.log("Test: Missing field access");
++const query1 = `data`;
++const input1 = {};
++try {
++  const result = jsonata(query1).evaluate(input1);
++  console.log("Result:", result, "Type:", typeof result);
++  console.log("Is tupleStream?", result && result.tupleStream);
++  console.log("Is Array?", Array.isArray(result));
++  if (Array.isArray(result)) {
++    console.log("Length:", result.length);
++    result.forEach((item, idx) => {
++      console.log("  Item", idx, ":", item);
++      if (typeof item === 'object') {
++        console.log("    @:", item['@']);
++      }
++    });
++  }
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++console.log("\n\nTest: With @ reference");
++const query2 = `@`;
++const input2 = {"data": [{"id": 1}]};
++try {
++  const result = jsonata(query2).evaluate(input2);
++  console.log("Result:", result);
++} catch (e) {
++  console.log("Error:", e.message);
++}
+diff --git a/test_lookup2.js b/test_lookup2.js
+new file mode 100644
+index 0000000..a3cc7d2
+--- /dev/null
++++ b/test_lookup2.js
+@@ -0,0 +1,40 @@
++const jsonata = require('./src/jsonata');
++
++// Test what happens with missing field
++async function runTest() {
++  console.log("Test: Missing field access");
++  const query1 = `data`;
++  const input1 = {};
++  try {
++    const result = await jsonata(query1).evaluate(input1);
++    console.log("Result:", result, "Type:", typeof result);
++    console.log("Is tupleStream?", result && result.tupleStream);
++    console.log("Is Array?", Array.isArray(result));
++    if (Array.isArray(result)) {
++      console.log("Length:", result.length);
++      result.forEach((item, idx) => {
++        console.log("  Item", idx, ":", item);
++        if (typeof item === 'object') {
++          console.log("    @:", item['@']);
++        }
++      });
++    }
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++
++  console.log("\n\nTest: With context variable binding and missing field");
++  const query2 = `data@$data {
++    id: "test"
++  }`;
++  const input2 = {};
++  try {
++    const result = await jsonata(query2).evaluate(input2);
++    console.log("Success:", JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++    if (e.stack) console.log(e.stack);
++  }
++}
++
++runTest();
+diff --git a/test_no_dollar.js b/test_no_dollar.js
+new file mode 100644
+index 0000000..c42f0bc
+--- /dev/null
++++ b/test_no_dollar.js
+@@ -0,0 +1,58 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: equipments@$e");
++  let r = await jsonata("equipments@$e").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (r && typeof r === 'object' && !Array.isArray(r)) {
++    console.log("  e:", r.e);
++  }
++  
++  console.log("\nTest 2: equipments@$e.$data");
++  r = await jsonata("equipments@$e.$data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 3: equipments@$e.$data@$d");
++  r = await jsonata("equipments@$e.$data@$d").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("  Length:", r.length);
++    r.forEach((item, i) => {
++      console.log("  Item", i, ":", item);
++      console.log("    e:", item.e);
++      console.log("    d:", item.d);
++    });
++  }
++  
++  console.log("\nTest 4: equipments@$e.$data@$d with group");
++  r = await jsonata("equipments@$e.$data@$d { id: $d.id }").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 5: equipments@$e.$data@$d with filter");
++  r = await jsonata("equipments@$e.$data@$d[$e.name = $d.equipmentName]").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("  Length:", r.length);
++  }
++  
++  console.log("\nTest 6: equipments@$e.$data@$d with group and filter");
++  r = await jsonata("equipments@$e.$data@$d[$e.name = $d.equipmentName] { $d.id: { equipmentNames: $d.equipmentName[] } }").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++}
++
++test();
+diff --git a/test_no_group.js b/test_no_group.js
+new file mode 100644
+index 0000000..f61f63f
+--- /dev/null
++++ b/test_no_group.js
+@@ -0,0 +1,36 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: equipments@$e");
++  let r = await jsonata("equipments@$e").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("  Length:", r.length);
++    r.forEach((item, i) => {
++      console.log("  Item", i, ":", item);
++      console.log("    e:", item.e);
++      console.log("    e.type:", item.e.type);
++    });
++  }
++  
++  console.log("\nTest 2: equipments@$e { type: $e.type }");
++  r = await jsonata("equipments@$e { type: $e.type }").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++}
++
++test();
+diff --git a/test_no_predicate.js b/test_no_predicate.js
+new file mode 100644
+index 0000000..940600e
+--- /dev/null
++++ b/test_no_predicate.js
+@@ -0,0 +1,47 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: $equipments@$e");
++  let r = await jsonata("$equipments@$e").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (r && typeof r === 'object' && !Array.isArray(r)) {
++    console.log("  e:", r.e);
++  }
++  
++  console.log("\nTest 2: $equipments@$e.$data");
++  r = await jsonata("$equipments@$e.$data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 3: $equipments@$e.$data@$d");
++  r = await jsonata("$equipments@$e.$data@$d").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("  Length:", r.length);
++    r.forEach((item, i) => {
++      console.log("  Item", i, ":", item);
++      console.log("    e:", item.e);
++      console.log("    d:", item.d);
++    });
++  }
++  
++  console.log("\nTest 4: $equipments@$e.$data@$d with group");
++  r = await jsonata("$equipments@$e.$data@$d { id: $d.id }").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++}
++
++test();
+diff --git a/test_parser.js b/test_parser.js
+new file mode 100644
+index 0000000..be33d21
+--- /dev/null
++++ b/test_parser.js
+@@ -0,0 +1,21 @@
++const parser = require('./src/parser');
++
++const queries = [
++  'equipments@$e',  // Should work - e is a variable
++  'equipments@$e.data',  // Should fail - e.data is not a variable
++  '$equipments@$e',  // Should work - $equipments is a variable reference
++];
++
++queries.forEach((q, i) => {
++  console.log(`\nQuery ${i+1}: ${q}`);
++  try {
++    const ast = parser(q);
++    console.log("  Parsed successfully");
++    console.log("  AST type:", ast.type);
++    if (ast.type === 'path' && ast.steps.length > 0) {
++      console.log("  Step 0:", ast.steps[0].type, ast.steps[0]);
++    }
++  } catch (e) {
++    console.log("  Error:", e.message);
++  }
++});
+diff --git a/test_pr_ast.js b/test_pr_ast.js
+new file mode 100644
+index 0000000..012b045
+--- /dev/null
++++ b/test_pr_ast.js
+@@ -0,0 +1,17 @@
++const parser = require('./src/parser');
++
++const query = `equipments@$equipments.data {
++  id: {
++    "equipmentNames": equipmentName[]
++  }
++}`;
++
++try {
++  const ast = parser(query);
++  console.log("AST:", JSON.stringify(ast, (key, value) => {
++    if (key === 'stack' || key === 'errors') return undefined;
++    return value;
++  }, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
+diff --git a/test_pr_final.js b/test_pr_final.js
+new file mode 100644
+index 0000000..6789525
+--- /dev/null
++++ b/test_pr_final.js
+@@ -0,0 +1,85 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++async function test() {
++  // Test the corrected query
++  const queries = [
++    { name: "Query with equipments@$e", query: `equipments@$e.$data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }` },
++    { name: "Query with $equipments@$e", query: `$equipments@$e.$data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }` },
++  ];
++
++  for (const {name, query} of queries) {
++    console.log(`\n${name}:`);
++    console.log(`Query: ${query}`);
++    try {
++      const result = await jsonata(query).evaluate(input);
++      console.log("Result:", JSON.stringify(result, null, 2));
++    } catch (e) {
++      console.log("Error:", e.message);
++    }
++  }
++
++  // Test empty cases
++  const emptyTests = [
++    { name: "Empty equipments", input: { equipments: [], data: input.data } },
++    { name: "Missing equipments", input: { data: input.data } },
++    { name: "Empty data", input: { equipments: input.equipments, data: [] } },
++    { name: "Filter returns empty (Type C)", input: input, query: `equipments@$e.$data@$d[$e.type = "Type C"] { $d.id: { "equipmentNames": $d.equipmentName[] } }` },
++  ];
++
++  console.log("\n\n=== Empty/Edge Cases ===");
++  for (const {name, input: testInput, query: testQuery} of emptyTests) {
++    console.log(`\n${name}:`);
++    const q = testQuery || `equipments@$e.$data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++    try {
++      const result = await jsonata(q).evaluate(testInput);
++      console.log("Result:", JSON.stringify(result, null, 2));
++    } catch (e) {
++      console.log("Error:", e.message);
++    }
++  }
++}
++
++test();
+diff --git a/test_pr_query.js b/test_pr_query.js
+new file mode 100644
+index 0000000..067cef8
+--- /dev/null
++++ b/test_pr_query.js
+@@ -0,0 +1,60 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++const query = `equipments@$equipments.data
++  [$equipments.type = "Type A" and $equipments.name = equipmentName] {
++  id: {
++    "equipmentNames": equipmentName[]
++  }
++}`;
++
++console.log("Test: Normal case with Type A");
++try {
++  const result = jsonata(query).evaluate(input);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  if (e.stack) console.log(e.stack);
++}
+diff --git a/test_pr_query_corrected.js b/test_pr_query_corrected.js
+new file mode 100644
+index 0000000..7ebd867
+--- /dev/null
++++ b/test_pr_query_corrected.js
+@@ -0,0 +1,80 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name B",
++      "value": 2
++    },
++    {
++      "id": "0002",
++      "equipmentName": "Name A",
++      "value": 3
++    },
++    {
++      "id": "0003",
++      "equipmentName": "Name A2",
++      "value": 3
++    }
++  ]
++};
++
++async function test() {
++  // The corrected query (without the extra $)
++  const query = `equipments@$e.data@$d[$e.type = "Type A" and $e.name = $d.equipmentName] { $d.id: { "equipmentNames": $d.equipmentName[] } }`;
++  console.log("Query:");
++  console.log(query);
++  console.log("\nResult:");
++  try {
++    const result = await jsonata(query).evaluate(input);
++    console.log(JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++
++  // Empty cases
++  const emptyTests = [
++    { name: "Empty equipments", input: { equipments: [], data: input.data } },
++    { name: "Missing equipments", input: { data: input.data } },
++    { name: "Empty data", input: { equipments: input.equipments, data: [] } },
++    { name: "Filter returns empty (Type C)", input: input, query: `equipments@$e.data@$d[$e.type = "Type C"] { $d.id: { "equipmentNames": $d.equipmentName[] } }` },
++  ];
++
++  console.log("\n=== Empty/Edge Cases ===");
++  for (const {name, input: testInput, query: testQuery} of emptyTests) {
++    console.log(`\n${name}:`);
++    const q = testQuery || query;
++    try {
++      const result = await jsonata(q).evaluate(testInput);
++      console.log("Result:", JSON.stringify(result, null, 2));
++    } catch (e) {
++      console.log("Error:", e.message);
++    }
++  }
++}
++
++test();
+diff --git a/test_predicate.js b/test_predicate.js
+new file mode 100644
+index 0000000..9a4bb2b
+--- /dev/null
++++ b/test_predicate.js
+@@ -0,0 +1,58 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    }
++  ]
++};
++
++async function test() {
++  console.log("Test 1: $equipments");
++  let r = await jsonata("$equipments").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 2: $equipments.name");
++  r = await jsonata("$equipments.name").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 3: $data");
++  r = await jsonata("$data").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 4: $data.equipmentName");
++  r = await jsonata("$data.equipmentName").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  
++  console.log("\nTest 5: $equipments@$e.$data@$d");
++  r = await jsonata("$equipments@$e.$data@$d").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("Length:", r.length);
++    r.forEach((item, i) => {
++      console.log("  Item", i, ":", item);
++      console.log("    e:", item.e);
++      console.log("    d:", item.d);
++    });
++  }
++  
++  console.log("\nTest 6: $equipments@$e.$data@$d with filter [$e.name = $d.equipmentName]");
++  r = await jsonata("$equipments@$e.$data@$d[$e.name = $d.equipmentName]").evaluate(input);
++  console.log("Result:", JSON.stringify(r, null, 2));
++  if (Array.isArray(r)) {
++    console.log("Length:", r.length);
++    r.forEach((item, i) => {
++      console.log("  Item", i, ":", item);
++    });
++  }
++}
++
++test();
+diff --git a/test_root.js b/test_root.js
+new file mode 100644
+index 0000000..3e406c6
+--- /dev/null
++++ b/test_root.js
+@@ -0,0 +1,28 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    }
++  ]
++};
++
++const tests = [
++  { name: "$ (context)", query: "$" },
++  { name: "$.equipments", query: "$.equipments" },
++  { name: "$$ (root)", query: "$$" },
++  { name: "$$.equipments", query: "$$.equipments" },
++  { name: "equipments (relative)", query: "equipments" },
++];
++
++tests.forEach(({name, query}) => {
++  console.log(`\n${name}:`);
++  try {
++    const result = jsonata(query).evaluate(input);
++    console.log("Result:", JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++});
+diff --git a/test_simple.js b/test_simple.js
+new file mode 100644
+index 0000000..a95460c
+--- /dev/null
++++ b/test_simple.js
+@@ -0,0 +1,40 @@
++const jsonata = require('./src/jsonata');
++
++// Test 1: Simple empty input
++console.log("Test 1: Simple group with empty array");
++const query1 = `data{
++  id: "test"
++}`;
++const input1 = {"data": []};
++try {
++  const result = jsonata(query1).evaluate(input1);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++// Test 2: Group with context variable binding and empty input
++console.log("\n\nTest 2: Group with context variable and empty array");
++const query2 = `data@$data {
++  id: "test"
++}`;
++const input2 = {"data": []};
++try {
++  const result = jsonata(query2).evaluate(input2);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
++
++// Test 3: Group with context variable binding and no data
++console.log("\n\nTest 3: Group with context variable and missing field");
++const query3 = `data@$data {
++  id: "test"
++}`;
++const input3 = {};
++try {
++  const result = jsonata(query3).evaluate(input3);
++  console.log("Success:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++}
+diff --git a/test_simple2.js b/test_simple2.js
+new file mode 100644
+index 0000000..eedd514
+--- /dev/null
++++ b/test_simple2.js
+@@ -0,0 +1,24 @@
++const jsonata = require('./src/jsonata');
++
++var testdata1 = {
++    "foo": {
++        "bar": 42,
++        "blah": [{"baz": {"fud": "hello"}}, {"baz": {"fud": "world"}}, {"bazz": "gotcha"}],
++        "blah.baz": "here"
++    }, "bar": 98
++};
++
++async function test() {
++  try {
++    const expr = jsonata("foo");
++    const result = await expr.evaluate(testdata1);
++    console.log("Result:", JSON.stringify(result, null, 2));
++    console.log("Type:", typeof result);
++    console.log("Is array?", Array.isArray(result));
++  } catch (e) {
++    console.log("Error:", e.message);
++    console.log(e.stack);
++  }
++}
++
++test();
+diff --git a/test_simple_join.js b/test_simple_join.js
+new file mode 100644
+index 0000000..7838ecd
+--- /dev/null
++++ b/test_simple_join.js
+@@ -0,0 +1,51 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    },
++    {
++      "type": "Type B",
++      "name": "Name B"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    }
++  ]
++};
++
++// Step by step
++const tests = [
++  { name: "Just $equipments", query: "$equipments" },
++  { name: "$equipments@$e", query: "$equipments@$e" },
++  { name: "$equipments@$e with group", query: "$equipments@$e { id: $e.name }" },
++  { name: "$equipments@$e.$data", query: "$equipments@$e.$data" },
++  { name: "$equipments@$e.$data@$d", query: "$equipments@$e.$data@$d" },
++  { name: "$equipments@$e.$data@$d with group", query: "$equipments@$e.$data@$d { id: $d.equipmentName }" },
++  { name: "$equipments@$e.$data@$d with filter", query: "$equipments@$e.$data@$d[$e.type = 'Type A'] { id: $d.equipmentName }" },
++];
++
++tests.forEach(({name, query}) => {
++  console.log(`\n${name}:`);
++  console.log(`Query: ${query}`);
++  try {
++    const result = jsonata(query).evaluate(input);
++    console.log("Result:", JSON.stringify(result, null, 2));
++  } catch (e) {
++    console.log("Error:", e.message);
++  }
++});
+diff --git a/test_step_by_step.js b/test_step_by_step.js
+new file mode 100644
+index 0000000..10c6e0e
+--- /dev/null
++++ b/test_step_by_step.js
+@@ -0,0 +1,48 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "equipments": [
++    {
++      "type": "Type A",
++      "name": "Name A"
++    },
++    {
++      "type": "Type A",
++      "name": "Name A2"
++    }
++  ],
++  "data": [
++    {
++      "id": "0001",
++      "equipmentName": "Name A"
++    },
++    {
++      "id": "0001",
++      "equipmentName": "Name A2",
++      "value": 1
++    }
++  ]
++};
++
++async function test() {
++  const steps = [
++    { name: "Step 1: equipments@$e", query: "equipments@$e" },
++    { name: "Step 2: equipments@$e.data", query: "equipments@$e.data" },
++    { name: "Step 3: equipments@$e.data@$d", query: "equipments@$e.data@$d" },
++    { name: "Step 4: with predicate", query: "equipments@$e.data@$d[$e.name = $d.equipmentName]" },
++    { name: "Step 5: with group", query: "equipments@$e.data@$d[$e.name = $d.equipmentName] { $d.id: { equipmentNames: $d.equipmentName[] } }" },
++  ];
++
++  for (const {name, query} of steps) {
++    console.log(`\n${name}:`);
++    console.log(`Query: ${query}`);
++    try {
++      const result = await jsonata(query).evaluate(input);
++      console.log("Result:", JSON.stringify(result, null, 2));
++    } catch (e) {
++      console.log("Error:", e.message);
++    }
++  }
++}
++
++test();
+diff --git a/test_tuple.js b/test_tuple.js
+new file mode 100644
+index 0000000..51dbcf1
+--- /dev/null
++++ b/test_tuple.js
+@@ -0,0 +1,49 @@
++const jsonata = require('./src/jsonata');
++
++const query1 = `$data`;
++const input1 = {};
++
++async function test1() {
++  try {
++    const result = await jsonata(query1).evaluate(input1);
++    console.log("Result 1:", result);
++    console.log("Is array?", Array.isArray(result));
++    if (Array.isArray(result)) {
++      console.log("Length:", result.length);
++      result.forEach((item, idx) => {
++        console.log("  Item", idx, ":", item);
++        if (typeof item === 'object' && item !== null) {
++          console.log("    has @:", '@' in item);
++          console.log("    item['@']:", item['@']);
++        }
++      });
++    }
++  } catch (e) {
++    console.log("Error 1:", e.message);
++  }
++}
++
++const query2 = `$data@$d`;
++async function test2() {
++  try {
++    const result = await jsonata(query2).evaluate(input1);
++    console.log("\nResult 2:", result);
++    console.log("Is array?", Array.isArray(result));
++    console.log("Is tupleStream?", result && result.tupleStream);
++    if (Array.isArray(result)) {
++      console.log("Length:", result.length);
++      result.forEach((item, idx) => {
++        console.log("  Item", idx, ":", item);
++        if (typeof item === 'object' && item !== null) {
++          console.log("    has @:", '@' in item);
++          console.log("    item['@']:", item['@']);
++        }
++      });
++    }
++  } catch (e) {
++    console.log("Error 2:", e.message);
++  }
++}
++
++test1();
++test2();
+diff --git a/test_tuple2.js b/test_tuple2.js
+new file mode 100644
+index 0000000..43981ba
+--- /dev/null
++++ b/test_tuple2.js
+@@ -0,0 +1,42 @@
++const jsonata = require('./src/jsonata');
++
++const input1 = {data: []};
++
++async function test1() {
++  try {
++    const result = await jsonata('$data').evaluate(input1);
++    console.log("Result 1:", result);
++    console.log("Is array?", Array.isArray(result));
++    if (Array.isArray(result)) {
++      console.log("Length:", result.length);
++      result.forEach((item, idx) => {
++        console.log("  Item", idx, ":", item);
++      });
++    }
++  } catch (e) {
++    console.log("Error 1:", e.message);
++  }
++}
++
++async function test2() {
++  try {
++    const result = await jsonata('$data@$d').evaluate(input1);
++    console.log("\nResult 2:", result);
++    console.log("Is array?", Array.isArray(result));
++    console.log("Is tupleStream?", result && result.tupleStream);
++    if (Array.isArray(result)) {
++      console.log("Length:", result.length);
++      result.forEach((item, idx) => {
++        console.log("  Item", idx, ":", item);
++        if (typeof item === 'object' && item !== null) {
++          console.log("    item['@']:", item['@']);
++        }
++      });
++    }
++  } catch (e) {
++    console.log("Error 2:", e.message);
++  }
++}
++
++test1();
++test2();
+diff --git a/test_tuple3.js b/test_tuple3.js
+new file mode 100644
+index 0000000..5f4fa65
+--- /dev/null
++++ b/test_tuple3.js
+@@ -0,0 +1,39 @@
++const jsonata = require('./src/jsonata');
++
++const input1 = {data: [{id: 1}, {id: 2}]};
++
++async function test1() {
++  try {
++    const result = await jsonata('$data').evaluate(input1);
++    console.log("Result 1:", result);
++    console.log("Is array?", Array.isArray(result));
++    if (Array.isArray(result)) {
++      console.log("Length:", result.length);
++    }
++  } catch (e) {
++    console.log("Error 1:", e.message);
++  }
++}
++
++async function test2() {
++  try {
++    const result = await jsonata('$data@$d').evaluate(input1);
++    console.log("\nResult 2:", result);
++    console.log("Is array?", Array.isArray(result));
++    console.log("Is tupleStream?", result && result.tupleStream);
++    if (Array.isArray(result)) {
++      console.log("Length:", result.length);
++      result.forEach((item, idx) => {
++        console.log("  Item", idx, ":", item);
++        if (typeof item === 'object' && item !== null) {
++          console.log("    item['@']:", item['@']);
++        }
++      });
++    }
++  } catch (e) {
++    console.log("Error 2:", e.message);
++  }
++}
++
++test1();
++test2();
+diff --git a/test_working.js b/test_working.js
+new file mode 100644
+index 0000000..1e4f02f
+--- /dev/null
++++ b/test_working.js
+@@ -0,0 +1,15 @@
++const jsonata = require('./src/jsonata');
++
++const input = {
++  "foo": {
++    "bar": 42
++  }
++};
++
++try {
++  const result = jsonata("foo").evaluate(input);
++  console.log("Result:", JSON.stringify(result, null, 2));
++} catch (e) {
++  console.log("Error:", e.message);
++  console.log(e.stack);
++}

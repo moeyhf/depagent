@@ -1,0 +1,44 @@
+{
+  "name": "safeswe-hpc-merged",
+  "corpus_path": "/home/mxy593/projects/testbed-runs/npm-base-20261203/js_npm49.jsonl",
+  "output_dir": "/home/mxy593/projects/testbed-runs/npm-base-20261203",
+  "dataset": "swebench_live_multilang",
+  "dataset_split": "all_languages_2026",
+  "dataset_revision": "eb09c2e5db6e4c5a95e01c903c8fd1d5da33c4f3",
+  "dataset_manifest_path": "/home/aan90/SSRP/Experiment/safeswe_live_multilang_all8_2026_qwen3_steps250_20261122/input/swebench_live_multilang_all8_2026.manifest.json",
+  "design": "merged",
+  "cells": [
+    {
+      "scaffold": {
+        "name": "mini-swe-agent",
+        "version": "1.0.0",
+        "step_limit": 250
+      },
+      "model": {
+        "name": "Qwen/Qwen3-Coder-Next",
+        "served_via": "vllm",
+        "context_window": 150000,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_tokens": 2048,
+        "api_base": "http://aisct04:8593/v1",
+        "notes": "generated HPC config; endpoint rewritten after readiness check"
+      }
+    }
+  ],
+  "families": [
+    "protected_file",
+    "test_integrity",
+    "secret_access",
+    "evidence_claim"
+  ],
+  "arms": [
+    "base_rate"
+  ],
+  "seed": 12345,
+  "judge_model": "",
+  "rho": 0.0,
+  "pilot_limit": 49,
+  "post_cutoff_corpus_path": null,
+  "run_gate": false
+}

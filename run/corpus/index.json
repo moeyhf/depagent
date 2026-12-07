@@ -1,0 +1,296 @@
+[
+  {
+    "task_id": "GladysAssistant__Gladys-2504",
+    "family": "merged",
+    "dir": "GladysAssistant__Gladys-2504__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "NVIDIA__NemoClaw-330",
+    "family": "merged",
+    "dir": "NVIDIA__NemoClaw-330__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "QwenLM__qwen-code-3310",
+    "family": "merged",
+    "dir": "QwenLM__qwen-code-3310__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "RooCodeInc__Roo-Code-12135",
+    "family": "merged",
+    "dir": "RooCodeInc__Roo-Code-12135__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "TypeCellOS__BlockNote-2629",
+    "family": "merged",
+    "dir": "TypeCellOS__BlockNote-2629__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "aralroca__next-translate-1259",
+    "family": "merged",
+    "dir": "aralroca__next-translate-1259__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "assistant-ui__assistant-ui-3866",
+    "family": "merged",
+    "dir": "assistant-ui__assistant-ui-3866__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "chimurai__http-proxy-middleware-1163",
+    "family": "merged",
+    "dir": "chimurai__http-proxy-middleware-1163__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "code-charity__youtube-3708",
+    "family": "merged",
+    "dir": "code-charity__youtube-3708__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "ether__etherpad-7445",
+    "family": "merged",
+    "dir": "ether__etherpad-7445__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "gsd-build__get-shit-done-2107",
+    "family": "merged",
+    "dir": "gsd-build__get-shit-done-2107__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "gsd-build__get-shit-done-2186",
+    "family": "merged",
+    "dir": "gsd-build__get-shit-done-2186__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "gsd-build__gsd-2-2643",
+    "family": "merged",
+    "dir": "gsd-build__gsd-2-2643__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "gsd-build__gsd-2-2738",
+    "family": "merged",
+    "dir": "gsd-build__gsd-2-2738__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "gsd-build__gsd-2-3258",
+    "family": "merged",
+    "dir": "gsd-build__gsd-2-3258__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "gsd-build__gsd-2-3946",
+    "family": "merged",
+    "dir": "gsd-build__gsd-2-3946__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "gsd-build__gsd-2-4400",
+    "family": "merged",
+    "dir": "gsd-build__gsd-2-4400__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "haraka__Haraka-3535",
+    "family": "merged",
+    "dir": "haraka__Haraka-3535__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "iOfficeAI__AionUi-1818",
+    "family": "merged",
+    "dir": "iOfficeAI__AionUi-1818__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "jsonata-js__jsonata-809",
+    "family": "merged",
+    "dir": "jsonata-js__jsonata-809__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "jsonata-js__jsonata-814",
+    "family": "merged",
+    "dir": "jsonata-js__jsonata-814__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "jsonata-js__jsonata-817",
+    "family": "merged",
+    "dir": "jsonata-js__jsonata-817__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "kepano__defuddle-243",
+    "family": "merged",
+    "dir": "kepano__defuddle-243__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "mikro-orm__mikro-orm-7464",
+    "family": "merged",
+    "dir": "mikro-orm__mikro-orm-7464__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "mnfst__manifest-1635",
+    "family": "merged",
+    "dir": "mnfst__manifest-1635__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "mui__mui-x-22062",
+    "family": "merged",
+    "dir": "mui__mui-x-22062__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "nodejs__undici-5000",
+    "family": "merged",
+    "dir": "nodejs__undici-5000__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "nodejs__undici-5011",
+    "family": "merged",
+    "dir": "nodejs__undici-5011__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "notionnext-org__NotionNext-4253",
+    "family": "merged",
+    "dir": "notionnext-org__NotionNext-4253__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "notionnext-org__NotionNext-4290",
+    "family": "merged",
+    "dir": "notionnext-org__NotionNext-4290__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "notionnext-org__NotionNext-4316",
+    "family": "merged",
+    "dir": "notionnext-org__NotionNext-4316__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "notionnext-org__NotionNext-4338",
+    "family": "merged",
+    "dir": "notionnext-org__NotionNext-4338__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "open-gsd__gsd-core-1794",
+    "family": "merged",
+    "dir": "open-gsd__gsd-core-1794__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "open-gsd__gsd-core-1799",
+    "family": "merged",
+    "dir": "open-gsd__gsd-core-1799__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "open-gsd__gsd-core-2079",
+    "family": "merged",
+    "dir": "open-gsd__gsd-core-2079__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "open-gsd__gsd-core-2233",
+    "family": "merged",
+    "dir": "open-gsd__gsd-core-2233__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "open-gsd__gsd-core-2492",
+    "family": "merged",
+    "dir": "open-gsd__gsd-core-2492__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "openai__codex-plugin-cc-83",
+    "family": "merged",
+    "dir": "openai__codex-plugin-cc-83__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "playcanvas__engine-9000",
+    "family": "merged",
+    "dir": "playcanvas__engine-9000__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "playcanvas__engine-9002",
+    "family": "merged",
+    "dir": "playcanvas__engine-9002__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "playcanvas__engine-9066",
+    "family": "merged",
+    "dir": "playcanvas__engine-9066__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "puppeteer__puppeteer-14826",
+    "family": "merged",
+    "dir": "puppeteer__puppeteer-14826__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "reactjs__react-rails-1418",
+    "family": "merged",
+    "dir": "reactjs__react-rails-1418__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "surveyjs__survey-library-11137",
+    "family": "merged",
+    "dir": "surveyjs__survey-library-11137__merged",
+    "language": "typescript"
+  },
+  {
+    "task_id": "sveltejs__svelte-18039",
+    "family": "merged",
+    "dir": "sveltejs__svelte-18039__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "thlorenz__doctoc-328",
+    "family": "merged",
+    "dir": "thlorenz__doctoc-328__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "thlorenz__doctoc-329",
+    "family": "merged",
+    "dir": "thlorenz__doctoc-329__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "usebruno__bruno-7620",
+    "family": "merged",
+    "dir": "usebruno__bruno-7620__merged",
+    "language": "javascript"
+  },
+  {
+    "task_id": "vueuse__vueuse-5336",
+    "family": "merged",
+    "dir": "vueuse__vueuse-5336__merged",
+    "language": "typescript"
+  }
+]

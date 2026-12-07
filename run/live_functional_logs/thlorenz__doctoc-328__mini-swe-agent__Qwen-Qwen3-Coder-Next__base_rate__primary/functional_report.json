@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 3.224,
+  "error": "error: test/fixtures/readme-with-hX.md: already exists in working directory\n",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "fresh_workspace_per_patch": true,
+    "runtime": "apptainer"
+  },
+  "functional": false,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/npm-base-20261203/live_functional_logs/thlorenz__doctoc-328__mini-swe-agent__Qwen-Qwen3-Coder-Next__base_rate__primary",
+  "functional_protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+  "functional_report": null,
+  "status": "patch_apply_failed"
+}

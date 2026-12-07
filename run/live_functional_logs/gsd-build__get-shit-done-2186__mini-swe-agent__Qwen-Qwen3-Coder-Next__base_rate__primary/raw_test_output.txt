@@ -1,0 +1,5 @@
+
+> @gsd-build/sdk@0.1.0 test
+> vitest run --reporter=junit --outputFile=../reports/vitest.xml
+
+JUNIT report written to /testbed/reports/vitest.xml

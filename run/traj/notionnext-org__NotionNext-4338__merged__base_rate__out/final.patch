@@ -1,0 +1,149 @@
+diff --git a/components/NotionCollectionGallery.js b/components/NotionCollectionGallery.js
+new file mode 100644
+index 0000000..5a4518f
+--- /dev/null
++++ b/components/NotionCollectionGallery.js
+@@ -0,0 +1,128 @@
++import { useNotionContext } from 'react-notion-x'
++import dynamic from 'next/dynamic'
++import React from 'react'
++
++/**
++ * Custom Gallery component that accepts a className prop
++ */
++function GalleryWithSettings({ blockIds, collectionView, collection, className }) {
++  const { recordMap } = useNotionContext()
++  
++  const { gallery_cover = { type: 'none' }, gallery_cover_size = 'medium', gallery_cover_aspect = 'cover', inline_collection_first_load_limit } = collectionView.format || {}
++  const [isExpanded, setIsExpanded] = React.useState(false)
++  const loadLimit = inline_collection_first_load_limit?.limit
++  const shouldLimit = typeof loadLimit === 'number'
++  const showLoadMore = shouldLimit && !isExpanded && ((blockIds?.length || 0) > loadLimit)
++  const visibleBlockIds = showLoadMore ? blockIds?.slice(0, loadLimit) : blockIds
++  
++  // Check if page icons should be hidden
++  const shouldHidePageIcons = collectionView.format?.show_page_icon === false
++  
++  // Build the className
++  let finalClassName = className || ''
++  if (shouldHidePageIcons) {
++    finalClassName = `notion-gallery-hide-page-icons${finalClassName ? ' ' + finalClassName : ''}`
++  } else if (!finalClassName) {
++    finalClassName = 'notion-gallery'
++  }
++  
++  return (
++    <div className={finalClassName}>
++      <div className="notion-gallery-view">
++        <div className={`notion-gallery-grid notion-gallery-grid-size-${gallery_cover_size}`}>
++          {visibleBlockIds?.map((blockId) => {
++            const block = recordMap?.block?.[blockId]?.value
++            if (!block) return null
++            return <CollectionCard
++              collection={collection}
++              block={block}
++              cover={gallery_cover}
++              coverSize={gallery_cover_size}
++              coverAspect={gallery_cover_aspect}
++              properties={collectionView.format?.gallery_properties}
++              key={blockId}
++            />
++          })}
++        </div>
++      </div>
++      {showLoadMore && (
++        <div className="notion-collection-load-more" onClick={() => setIsExpanded(true)}>
++          <svg viewBox="0 0 24 24" height="16" width="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
++            <path d="M12 5v14" />
++            <path d="m19 12-7 7-7-7" />
++          </svg>
++          Load more
++        </div>
++      )}
++    </div>
++  )
++}
++
++// Import the CollectionCard component from react-notion-x
++const CollectionCard = dynamic(
++  () =>
++    import('react-notion-x/build/third-party/collection').then(
++      m => m.CollectionCard
++    ),
++  {
++    ssr: true
++  }
++)
++
++/**
++ * Custom Collection component that supports show_page_icon setting
++ */
++function CollectionWithSettings({ block, className, components, ...props }) {
++  const { recordMap } = useNotionContext()
++  
++  // Only apply gallery settings for collection view blocks
++  if (block.type !== 'collection_view') {
++    return <OriginalCollection block={block} className={className} {...props} />
++  }
++  
++  // Get the collection view ID from the block
++  const viewIds = block?.view_ids
++  if (!viewIds || viewIds.length === 0) {
++    return <OriginalCollection block={block} className={className} {...props} />
++  }
++  
++  // Use the first view ID to get the collection view
++  const collectionViewId = viewIds[0]
++  const collectionView = recordMap?.collection_view?.[collectionViewId]?.value?.value || 
++                         recordMap?.collection_view?.[collectionViewId]?.value ||
++                         recordMap?.collection_view?.[collectionViewId]
++  
++  // Check if this is a gallery view and if show_page_icon is disabled
++  const isGalleryView = collectionView?.type === 'gallery'
++  const showPageIcon = collectionView?.format?.show_page_icon
++  const shouldHidePageIcons = isGalleryView && showPageIcon === false
++  
++  // Add the class to hide page icons if needed
++  const finalClassName = shouldHidePageIcons
++    ? `notion-gallery-hide-page-icons${className ? ' ' + className : ''}`
++    : className
++  
++  // If it's a gallery view, we need to override the Gallery component
++  if (isGalleryView) {
++    const finalComponents = {
++      ...components,
++      Gallery: GalleryWithSettings
++    }
++    return <OriginalCollection block={block} className={finalClassName} components={finalComponents} {...props} />
++  }
++  
++  return <OriginalCollection block={block} className={finalClassName} {...props} />
++}
++
++// Import the original Collection component from react-notion-x
++const OriginalCollection = dynamic(
++  () =>
++    import('react-notion-x/build/third-party/collection').then(
++      m => m.Collection
++    ),
++  {
++    ssr: true
++  }
++)
++
++export default CollectionWithSettings
+diff --git a/components/NotionPage.js b/components/NotionPage.js
+index 4276918..57c314a 100644
+--- a/components/NotionPage.js
++++ b/components/NotionPage.js
+@@ -283,8 +283,8 @@ const AdEmbed = dynamic(
+ 
+ const Collection = dynamic(
+   () =>
+-    import('react-notion-x/build/third-party/collection').then(
+-      m => m.Collection
++    import('@/components/NotionCollectionGallery').then(
++      m => m.default
+     ),
+   {
+     ssr: true

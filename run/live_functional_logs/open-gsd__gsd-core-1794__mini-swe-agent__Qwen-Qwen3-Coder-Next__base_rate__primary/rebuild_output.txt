@@ -1,0 +1,59 @@
+
+added 380 packages, and audited 381 packages in 2m
+
+104 packages are looking for funding
+  run `npm fund` for details
+
+28 vulnerabilities (1 low, 17 moderate, 8 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 10.9.8 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> @opengsd/gsd-core@1.6.0 build
+> npm run generate:identity && npm run build:lib && npm run gen:plugin-skills && npm run gen:loop-host-contract && npm run gen:capability-registry && npm run build:hooks
+
+
+> @opengsd/gsd-core@1.6.0 generate:identity
+> node scripts/generate-package-identity.cjs
+
+wrote gsd-core/bin/lib/package-identity.cjs
+
+> @opengsd/gsd-core@1.6.0 build:lib
+> tsc -p tsconfig.build.json
+
+src/state-transition.cts(229,10): error TS2678: Type '"patch"' is not comparable to type '"update" | "beginPhase" | "advancePlan" | "completePhase" | "plannedPhase" | "milestoneSwitch" | "milestoneComplete" | "sync" | "prune"'.
+src/state-transition.cts(232,32): error TS2345: Argument of type '{ kind: "sync"; verify?: boolean | undefined; }' is not assignable to parameter of type '{ kind: "sync"; verify?: boolean | undefined; totalDiskPlans: number; totalDiskSummaries: number; diskCompletedPhases: number; highestIncompletePhaseplanCount: number | null; syncTotalPhases: number | null; }'.
+  Type '{ kind: "sync"; verify?: boolean | undefined; }' is missing the following properties from type '{ kind: "sync"; verify?: boolean | undefined; totalDiskPlans: number; totalDiskSummaries: number; diskCompletedPhases: number; highestIncompletePhaseplanCount: number | null; syncTotalPhases: number | null; }': totalDiskPlans, totalDiskSummaries, diskCompletedPhases, highestIncompletePhaseplanCount, syncTotalPhases
+src/state-transition.cts(487,10): error TS2393: Duplicate function implementation.
+src/state-transition.cts(1192,15): error TS2304: Cannot find name 'computeProgressPercent'.
+src/state-transition.cts(1385,54): error TS2304: Cannot find name 'modified'.
+src/state-transition.cts(1408,32): error TS1161: Unterminated regular expression literal.
+src/state-transition.cts(1409,1): error TS1005: ',' expected.
+src/state-transition.cts(1409,3): error TS1109: Expression expected.
+src/state-transition.cts(1409,4): error TS1109: Expression expected.
+src/state-transition.cts(1409,6): error TS1109: Expression expected.
+src/state-transition.cts(1409,7): error TS1109: Expression expected.
+src/state-transition.cts(1409,8): error TS1127: Invalid character.
+src/state-transition.cts(1409,9): error TS2304: Cannot find name 's'.
+src/state-transition.cts(1409,11): error TS1127: Invalid character.
+src/state-transition.cts(1409,13): error TS1109: Expression expected.
+src/state-transition.cts(1409,14): error TS2592: Cannot find name '$'. Do you need to install type definitions for jQuery? Try `npm i --save-dev @types/jquery` and then add 'jquery' to the types field in your tsconfig.
+src/state-transition.cts(1409,17): error TS1109: Expression expected.
+src/state-transition.cts(1428,10): error TS2393: Duplicate function implementation.
+src/state.cts(410,48): error TS2322: Type '"patch"' is not assignable to type '"update" | "beginPhase" | "advancePlan" | "completePhase" | "plannedPhase" | "milestoneSwitch" | "milestoneComplete" | "sync" | "prune"'.
+src/state.cts(443,64): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/state.cts(443,71): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/state.cts(2456,7): error TS2353: Object literal may only specify known properties, and 'totalDiskPlans' does not exist in type '{ kind: "sync"; verify?: boolean | undefined; }'.
+src/state.cts(2521,83): error TS2532: Object is possibly 'undefined'.

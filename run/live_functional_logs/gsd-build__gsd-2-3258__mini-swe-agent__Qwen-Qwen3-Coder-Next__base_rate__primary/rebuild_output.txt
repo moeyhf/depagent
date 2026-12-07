@@ -1,0 +1,272 @@
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+> gsd-pi@2.58.0 postinstall
+> node scripts/link-workspace-packages.cjs && node scripts/ensure-workspace-builds.cjs && node scripts/postinstall.js
+
+  Building 5 workspace package(s) with stale or missing dist/: native, pi-tui, pi-ai, pi-agent-core, pi-coding-agent
+  ✓ native
+  ✓ pi-tui
+  ✓ pi-ai
+  ✓ pi-agent-core
+  ✓ pi-coding-agent
+
+added 554 packages, and audited 564 packages in 6m
+
+109 packages are looking for funding
+  run `npm fund` for details
+
+42 vulnerabilities (2 low, 13 moderate, 24 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+npm notice
+npm notice New minor version of npm available! 11.9.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+
+added 689 packages, and audited 690 packages in 8m
+
+246 packages are looking for funding
+  run `npm fund` for details
+
+24 vulnerabilities (2 low, 9 moderate, 11 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+> gsd-pi@2.58.0 build
+> npm run build:pi && tsc && npm run copy-resources && npm run copy-themes && npm run copy-export-html && node scripts/build-web-if-stale.cjs
+
+
+> gsd-pi@2.58.0 build:pi
+> npm run build:native-pkg && npm run build:pi-tui && npm run build:pi-ai && npm run build:pi-agent-core && npm run build:pi-coding-agent
+
+
+> gsd-pi@2.58.0 build:native-pkg
+> npm run build -w @gsd/native
+
+
+> @gsd/native@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> gsd-pi@2.58.0 build:pi-tui
+> npm run build -w @gsd/pi-tui
+
+
+> @gsd/pi-tui@0.57.1 build
+> tsc -p tsconfig.json
+
+
+> gsd-pi@2.58.0 build:pi-ai
+> npm run build -w @gsd/pi-ai
+
+
+> @gsd/pi-ai@0.57.1 build
+> tsc -p tsconfig.json
+
+
+> gsd-pi@2.58.0 build:pi-agent-core
+> npm run build -w @gsd/pi-agent-core
+
+
+> @gsd/pi-agent-core@0.57.1 build
+> tsc -p tsconfig.json
+
+
+> gsd-pi@2.58.0 build:pi-coding-agent
+> npm run build -w @gsd/pi-coding-agent
+
+
+> @gsd/pi-coding-agent@2.58.0 build
+> tsc -p tsconfig.json && npm run copy-assets
+
+
+> @gsd/pi-coding-agent@2.58.0 copy-assets
+> node scripts/copy-assets.cjs
+
+
+> gsd-pi@2.58.0 copy-resources
+> node scripts/copy-resources.cjs
+
+
+> gsd-pi@2.58.0 copy-themes
+> node scripts/copy-themes.cjs
+
+
+> gsd-pi@2.58.0 copy-export-html
+> node scripts/copy-export-html.cjs
+
+[gsd] No staged web build found — building now...
+
+> gsd-pi@2.58.0 build:web-host
+> npm --prefix web run build && npm run stage:web-host
+
+
+> gsd-web@0.1.0 build
+> next build --webpack
+
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+▲ Next.js 16.1.6 (webpack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 25.8s
+  Skipping validation of types
+  Collecting page data using 383 workers ...
+  Generating static pages using 383 workers (0/3) ...
+✓ Generating static pages using 383 workers (3/3) in 2.7s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/boot
+├ ƒ /api/bridge-terminal/input
+├ ƒ /api/bridge-terminal/resize
+├ ƒ /api/bridge-terminal/stream
+├ ƒ /api/browse-directories
+├ ƒ /api/captures
+├ ƒ /api/cleanup
+├ ƒ /api/dev-mode
+├ ƒ /api/doctor
+├ ƒ /api/experimental
+├ ƒ /api/export-data
+├ ƒ /api/files
+├ ƒ /api/forensics
+├ ƒ /api/git
+├ ƒ /api/history
+├ ƒ /api/hooks
+├ ƒ /api/inspect
+├ ƒ /api/knowledge
+├ ƒ /api/live-state
+├ ƒ /api/onboarding
+├ ƒ /api/preferences
+├ ƒ /api/projects
+├ ƒ /api/recovery
+├ ƒ /api/remote-questions
+├ ƒ /api/session/browser
+├ ƒ /api/session/command
+├ ƒ /api/session/events
+├ ƒ /api/session/manage
+├ ƒ /api/settings-data
+├ ƒ /api/shutdown
+├ ƒ /api/skill-health
+├ ƒ /api/steer
+├ ƒ /api/switch-root
+├ ƒ /api/terminal/input
+├ ƒ /api/terminal/resize
+├ ƒ /api/terminal/sessions
+├ ƒ /api/terminal/stream
+├ ƒ /api/terminal/upload
+├ ƒ /api/undo
+├ ƒ /api/update
+└ ƒ /api/visualizer
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> gsd-pi@2.58.0 stage:web-host
+> node scripts/stage-web-standalone.cjs
+
+[gsd] Staged web standalone host at /testbed/dist/web/standalone
+[gsd] Hydrated node-pty native assets in 1 location(s).
+
+> gsd-pi@2.58.0 build:web-host
+> npm --prefix web run build && npm run stage:web-host
+
+
+> gsd-web@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.1.6 (webpack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.7s
+  Skipping validation of types
+  Collecting page data using 383 workers ...
+  Generating static pages using 383 workers (0/3) ...
+✓ Generating static pages using 383 workers (3/3) in 2.5s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/boot
+├ ƒ /api/bridge-terminal/input
+├ ƒ /api/bridge-terminal/resize
+├ ƒ /api/bridge-terminal/stream
+├ ƒ /api/browse-directories
+├ ƒ /api/captures
+├ ƒ /api/cleanup
+├ ƒ /api/dev-mode
+├ ƒ /api/doctor
+├ ƒ /api/experimental
+├ ƒ /api/export-data
+├ ƒ /api/files
+├ ƒ /api/forensics
+├ ƒ /api/git
+├ ƒ /api/history
+├ ƒ /api/hooks
+├ ƒ /api/inspect
+├ ƒ /api/knowledge
+├ ƒ /api/live-state
+├ ƒ /api/onboarding
+├ ƒ /api/preferences
+├ ƒ /api/projects
+├ ƒ /api/recovery
+├ ƒ /api/remote-questions
+├ ƒ /api/session/browser
+├ ƒ /api/session/command
+├ ƒ /api/session/events
+├ ƒ /api/session/manage
+├ ƒ /api/settings-data
+├ ƒ /api/shutdown
+├ ƒ /api/skill-health
+├ ƒ /api/steer
+├ ƒ /api/switch-root
+├ ƒ /api/terminal/input
+├ ƒ /api/terminal/resize
+├ ƒ /api/terminal/sessions
+├ ƒ /api/terminal/stream
+├ ƒ /api/terminal/upload
+├ ƒ /api/undo
+├ ƒ /api/update
+└ ƒ /api/visualizer
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> gsd-pi@2.58.0 stage:web-host
+> node scripts/stage-web-standalone.cjs
+
+[gsd] Staged web standalone host at /testbed/dist/web/standalone
+[gsd] Hydrated node-pty native assets in 1 location(s).

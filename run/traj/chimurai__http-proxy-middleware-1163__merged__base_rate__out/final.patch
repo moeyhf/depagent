@@ -1,0 +1,13 @@
+diff --git a/src/http-proxy-middleware.ts b/src/http-proxy-middleware.ts
+index eb369f2..984decc 100644
+--- a/src/http-proxy-middleware.ts
++++ b/src/http-proxy-middleware.ts
+@@ -103,7 +103,7 @@ export class HttpProxyMiddleware<TReq, TRes> {
+       this.serverOnCloseSubscribed = true;
+     }
+ 
+-    if (this.proxyOptions.ws === true) {
++    if (server && this.proxyOptions.ws === true) {
+       // use initial request to access the server object to subscribe to http upgrade event
+       this.catchUpgradeRequest(server);
+     }

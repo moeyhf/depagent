@@ -1,0 +1,146 @@
+npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+
+added 531 packages, and audited 532 packages in 2m
+
+25 vulnerabilities (1 low, 9 moderate, 14 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn allow-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn allow-scripts   @swc/core@1.15.43 (postinstall: node postinstall.js)
+npm warn allow-scripts   canvas@3.2.3 (install: prebuild-install -r napi || node-gyp rebuild)
+npm warn allow-scripts   esbuild@0.28.1 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> playcanvas@2.21.0-beta.6 build
+> turbo run build:all
+
+
+Attention:
+Turborepo now collects completely anonymous telemetry regarding usage.
+This information is used to shape the Turborepo roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://turborepo.dev/docs/telemetry
+
+• turbo 2.9.18
+
+   • Running build:all
+   • Remote caching disabled
+
+build:min:umd: cache miss, executing 702e9f23896d8e05
+build:min:esm: cache miss, executing a48849addd29435b
+build:prf:umd: cache miss, executing ee3717c047303b6a
+build:rel:esm: cache miss, executing 1e42f86c6caf6c34
+build:rel:umd: cache miss, executing d6e4b4b80d4b523e
+build:dbg:esm: cache miss, executing 1e666c1e0d3e9084
+build:dbg:umd: cache miss, executing f2f08fdbbebf9449
+build:types: cache miss, executing 6edf1905dd2ea34c
+build:prf:esm: cache miss, executing 035da2c29d96951e
+build:rel:esm: 
+build:rel:esm: > playcanvas@2.21.0-beta.6 build:rel:esm
+build:rel:esm: > node build.mjs --type=rel --format=esm
+build:rel:esm: 
+build:rel:umd: 
+build:rel:umd: > playcanvas@2.21.0-beta.6 build:rel:umd
+build:rel:umd: > node build.mjs --type=rel --format=umd
+build:rel:umd: 
+build:dbg:esm: 
+build:dbg:esm: > playcanvas@2.21.0-beta.6 build:dbg:esm
+build:dbg:esm: > node build.mjs --type=dbg --format=esm
+build:dbg:esm: 
+build:prf:umd: 
+build:prf:umd: > playcanvas@2.21.0-beta.6 build:prf:umd
+build:prf:umd: > node build.mjs --type=prf --format=umd
+build:prf:umd: 
+build:dbg:umd: 
+build:dbg:umd: > playcanvas@2.21.0-beta.6 build:dbg:umd
+build:dbg:umd: > node build.mjs --type=dbg --format=umd
+build:dbg:umd: 
+build:types: 
+build:types: > playcanvas@2.21.0-beta.6 build:types
+build:types: > node build.mjs --type=types
+build:types: 
+build:min:umd: 
+build:min:umd: > playcanvas@2.21.0-beta.6 build:min:umd
+build:min:umd: > node build.mjs --type=min --format=umd
+build:min:umd: 
+build:min:esm: 
+build:min:esm: > playcanvas@2.21.0-beta.6 build:min:esm
+build:min:esm: > node build.mjs --type=min --format=esm
+build:min:esm: 
+build:prf:esm: 
+build:prf:esm: > playcanvas@2.21.0-beta.6 build:prf:esm
+build:prf:esm: > node build.mjs --type=prf --format=esm
+build:prf:esm: 
+build:prf:umd: fatal: not a git repository (or any parent up to mount point /)
+build:prf:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:umd: fatal: not a git repository (or any parent up to mount point /)
+build:prf:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.prf.js[22m...[39m
+build:dbg:umd: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:umd: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:types: fatal: not a git repository (or any parent up to mount point /)
+build:types: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:types: fatal: not a git repository (or any parent up to mount point /)
+build:types: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.dbg.js[22m...[39m
+build:rel:esm: fatal: not a git repository (or any parent up to mount point /)
+build:rel:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:types: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.d.ts[22m...[39m
+build:min:esm: fatal: not a git repository (or any parent up to mount point /)
+build:min:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:esm: fatal: not a git repository (or any parent up to mount point /)
+build:min:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.min.mjs[22m...[39m
+build:rel:umd: fatal: not a git repository (or any parent up to mount point /)
+build:rel:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:umd: fatal: not a git repository (or any parent up to mount point /)
+build:min:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:umd: fatal: not a git repository (or any parent up to mount point /)
+build:min:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.min.js[22m...[39m
+build:rel:esm: fatal: not a git repository (or any parent up to mount point /)
+build:rel:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:rel:umd: fatal: not a git repository (or any parent up to mount point /)
+build:rel:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:rel:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.js[22m...[39m
+build:prf:esm: fatal: not a git repository (or any parent up to mount point /)
+build:prf:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:esm: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:esm: fatal: not a git repository (or any parent up to mount point /)
+build:prf:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:esm: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.prf.mjs, build/playcanvas.prf/[22m...[39m
+build:dbg:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.dbg.mjs, build/playcanvas.dbg/[22m...[39m
+build:rel:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.mjs, build/playcanvas/[22m...[39m
+build:dbg:umd: [32mcreated [1mbuild/playcanvas.dbg.js[22m in [1m11.7s[22m[39m
+build:prf:umd: [32mcreated [1mbuild/playcanvas.prf.js[22m in [1m11.9s[22m[39m
+build:min:esm: [32mcreated [1mbuild/playcanvas.min.mjs[22m in [1m12.0s[22m[39m
+build:min:umd: [32mcreated [1mbuild/playcanvas.min.js[22m in [1m13.1s[22m[39m
+build:rel:umd: [32mcreated [1mbuild/playcanvas.js[22m in [1m15.6s[22m[39m
+build:dbg:esm: [32mcreated [1mbuild/playcanvas.dbg.mjs, build/playcanvas.dbg/[22m in [1m44.8s[22m[39m
+build:rel:esm: [32mcreated [1mbuild/playcanvas.mjs, build/playcanvas/[22m in [1m48.4s[22m[39m
+build:prf:esm: [32mcreated [1mbuild/playcanvas.prf.mjs, build/playcanvas.prf/[22m in [1m49.6s[22m[39m
+build:types: [32mtype fixed [1m./build/playcanvas/src/scene/materials/standard-material.d.ts[22m
+build:types: [32mtype fixed [1m./build/playcanvas/src/framework/script/script-type.d.ts[22m
+build:types: [32mcreated [1mbuild/playcanvas.d.ts[22m in [1m108.8s[22m[39m
+
+ Tasks:    9 successful, 9 total
+Cached:    0 cached, 9 total
+  Time:    2m54.478s 
+

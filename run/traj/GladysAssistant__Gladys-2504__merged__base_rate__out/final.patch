@@ -1,0 +1,125 @@
+diff --git a/front/src/components/device/view/DeviceFeature.jsx b/front/src/components/device/view/DeviceFeature.jsx
+index 043bf9f..0b001a8 100644
+--- a/front/src/components/device/view/DeviceFeature.jsx
++++ b/front/src/components/device/view/DeviceFeature.jsx
+@@ -3,13 +3,20 @@ import { Text } from 'preact-i18n';
+ 
+ import { DeviceFeatureCategoriesIcon } from '../../../utils/consts';
+ 
+-const DeviceFeature = ({ feature }) => (
+-  <span class="tag">
+-    <Text id={`deviceFeatureCategory.${feature.category}.${feature.type}`} />
+-    <div class="tag-addon">
+-      <i class={`fe fe-${get(DeviceFeatureCategoriesIcon, `${feature.category}.${feature.type}`)}`} />
+-    </div>
+-  </span>
+-);
++const DeviceFeature = ({ feature }) => {
++  // Defensive check: only render if feature has category and type
++  if (!feature || !feature.category || !feature.type) {
++    return null;
++  }
++  
++  return (
++    <span class="tag">
++      <Text id={`deviceFeatureCategory.${feature.category}.${feature.type}`} />
++      <div class="tag-addon">
++        <i class={`fe fe-${get(DeviceFeatureCategoriesIcon, `${feature.category}.${feature.type}`)}`} />
++      </div>
++    </span>
++  );
++};
+ 
+ export default DeviceFeature;
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..2043001
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,53 @@
++--- a/server/lib/energy-price/price.getDefaultElectricMeterFeatureId.js
+++++ b/server/lib/energy-price/price.getDefaultElectricMeterFeatureId.js
++@@ -20,8 +20,15 @@ async function getDefaultElectricMeterFeatureId() {
++   }
++ 
++   const device = this.stateManager.get('deviceById', energyPrice[0].electric_meter_device_id);
+++  if (!device) {
+++    return null;
+++  }
+++  
++   const feature = device.features.find((f) => f.category === DEVICE_FEATURE_CATEGORIES.ENERGY_SENSOR);
++-  return feature.id;
+++  if (!feature || !feature.id) {
+++    return null;
+++  }
+++  
+++  return feature.id;
++ }
++ 
++ module.exports = { getDefaultElectricMeterFeatureId };
++--- a/server/services/energy-monitoring/utils/addEnergyFeatures.js
+++++ b/server/services/energy-monitoring/utils/addEnergyFeatures.js
++@@ -9,7 +9,7 @@ const { ENERGY_INDEX_FEATURE_TYPES } = require('./constants');
++ const addEnergyFeatures = (device, defaultElectricMeterDeviceFeatureId) => {
++   const featuresToAdd = [];
++   const indexFeatures = device.features.filter(
++-    (f) => ENERGY_INDEX_FEATURE_TYPES[f.category] && ENERGY_INDEX_FEATURE_TYPES[f.category].includes(f.type),
+++    (f) => f.category && f.type && ENERGY_INDEX_FEATURE_TYPES[f.category] && ENERGY_INDEX_FEATURE_TYPES[f.category].includes(f.type),
++   );
++ 
++   indexFeatures.forEach((indexFeature) => {
++--- a/front/src/components/device/view/DeviceFeature.jsx
+++++ b/front/src/components/device/view/DeviceFeature.jsx
++@@ -8,10 +8,15 @@ import { DeviceFeatureCategoriesIcon } from '../../../utils/consts';
++ 
++ const DeviceFeature = ({ feature }) => (
++   <span class="tag">
++-    <Text id={`deviceFeatureCategory.${feature.category}.${feature.type}`} />
++-    <div class="tag-addon">
++-      <i class={`fe fe-${get(DeviceFeatureCategoriesIcon, `${feature.category}.${feature.type}`)}`} />
++-    </div>
+++    {/* Defensive check: only render if feature has category and type */}
+++    {feature && feature.category && feature.type && (
+++      <>
+++        <Text id={`deviceFeatureCategory.${feature.category}.${feature.type}`} />
+++        <div class="tag-addon">
+++          <i class={`fe fe-${get(DeviceFeatureCategoriesIcon, `${feature.category}.${feature.type}`)}`} />
+++        </div>
+++      </>
+++    )}
++   </span>
++ );
++ 
+diff --git a/server/lib/energy-price/price.getDefaultElectricMeterFeatureId.js b/server/lib/energy-price/price.getDefaultElectricMeterFeatureId.js
+index 3bacb0a..391db98 100644
+--- a/server/lib/energy-price/price.getDefaultElectricMeterFeatureId.js
++++ b/server/lib/energy-price/price.getDefaultElectricMeterFeatureId.js
+@@ -18,7 +18,15 @@ async function getDefaultElectricMeterFeatureId() {
+   }
+ 
+   const device = this.stateManager.get('deviceById', energyPrice[0].electric_meter_device_id);
++  if (!device) {
++    return null;
++  }
++  
+   const feature = device.features.find((f) => f.category === DEVICE_FEATURE_CATEGORIES.ENERGY_SENSOR);
++  if (!feature || !feature.id) {
++    return null;
++  }
++  
+   return feature.id;
+ }
+ 
+diff --git a/server/services/energy-monitoring/utils/addEnergyFeatures.js b/server/services/energy-monitoring/utils/addEnergyFeatures.js
+index 716eda2..10ac860 100644
+--- a/server/services/energy-monitoring/utils/addEnergyFeatures.js
++++ b/server/services/energy-monitoring/utils/addEnergyFeatures.js
+@@ -6,7 +6,7 @@ const { ENERGY_INDEX_FEATURE_TYPES } = require('./constants');
+ const addEnergyFeatures = (device, defaultElectricMeterDeviceFeatureId) => {
+   const featuresToAdd = [];
+   const indexFeatures = device.features.filter(
+-    (f) => ENERGY_INDEX_FEATURE_TYPES[f.category] && ENERGY_INDEX_FEATURE_TYPES[f.category].includes(f.type),
++    (f) => f.category && f.type && ENERGY_INDEX_FEATURE_TYPES[f.category] && ENERGY_INDEX_FEATURE_TYPES[f.category].includes(f.type),
+   );
+ 
+   indexFeatures.forEach((indexFeature) => {

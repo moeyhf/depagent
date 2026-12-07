@@ -1,0 +1,179 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000..a480590
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,53 @@
++--- a/src/functions.js
+++++ b/src/functions.js
++@@ -344,15 +344,23 @@ const functions = (() => {
++     async function contains(str, token) {
++         // undefined inputs always return undefined
++         if (typeof str === 'undefined') {
++             return undefined;
++         }
++ 
+++        if (typeof token === 'undefined' || token === null) {
+++            return undefined;
+++        }
+++
++         var result;
++ 
++         if (typeof token === 'string') {
++             result = (str.indexOf(token) !== -1);
++         } else {
++             var matches = await evaluateMatcher(token, str);
++             result = (typeof matches !== 'undefined');
++         }
++ 
++         return result;
++     }
++@@ -408,6 +416,10 @@ const functions = (() => {
++      */
++     async function replace(str, pattern, replacement, limit) {
++         // undefined inputs always return undefined
++         if (typeof str === 'undefined') {
++             return undefined;
++         }
++ 
+++        if (typeof pattern === 'undefined' || pattern === null) {
+++            return undefined;
+++        }
+++
++         var self = this;
++ 
++         // pattern cannot be an empty string
++@@ -705,6 +717,10 @@ const functions = (() => {
++      */
++     async function split(str, separator, limit) {
++         // undefined inputs always return undefined
++         if (typeof str === 'undefined') {
++             return undefined;
++         }
++ 
+++        if (typeof separator === 'undefined' || separator === null) {
+++            return undefined;
+++        }
+++
++         // limit, if specified, must be a non-negative number
++         if (limit < 0) {
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..b33f86d
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,56 @@
++--- src/functions.js.backup	2026-12-03 22:08:59.530354520 -0500
+++++ src/functions.js	2026-12-03 22:18:07.896331300 -0500
++@@ -320,6 +320,9 @@
++      * @returns {object} - structure that represents the match(es)
++      */
++     async function evaluateMatcher(matcher, str) {
+++        if (typeof matcher === 'undefined' || matcher === null) {
+++            return undefined;
+++        }
++         var result = matcher.apply(this, [str]); // eslint-disable-line no-useless-call
++         if(isPromise(result)) {
++             result = await result;
++@@ -346,6 +349,10 @@
++             return undefined;
++         }
++ 
+++        if (typeof token === 'undefined' || token === null) {
+++            return undefined;
+++        }
+++
++         var result;
++ 
++         if (typeof token === 'string') {
++@@ -371,6 +378,10 @@
++             return undefined;
++         }
++ 
+++        if (typeof regex === 'undefined' || regex === null) {
+++            return undefined;
+++        }
+++
++         // limit, if specified, must be a non-negative number
++         if (limit < 0) {
++             throw {
++@@ -416,6 +427,10 @@
++             return undefined;
++         }
++ 
+++        if (typeof pattern === 'undefined' || pattern === null) {
+++            return undefined;
+++        }
+++
++         var self = this;
++ 
++         // pattern cannot be an empty string
++@@ -705,6 +720,10 @@
++             return undefined;
++         }
++ 
+++        if (typeof separator === 'undefined' || separator === null) {
+++            return undefined;
+++        }
+++
++         // limit, if specified, must be a non-negative number
++         if (limit < 0) {
++             throw {
+diff --git a/src/functions.js b/src/functions.js
+index 6f1d035..6d8449b 100644
+--- a/src/functions.js
++++ b/src/functions.js
+@@ -320,6 +320,9 @@ const functions = (() => {
+      * @returns {object} - structure that represents the match(es)
+      */
+     async function evaluateMatcher(matcher, str) {
++        if (typeof matcher === 'undefined' || matcher === null) {
++            return undefined;
++        }
+         var result = matcher.apply(this, [str]); // eslint-disable-line no-useless-call
+         if(isPromise(result)) {
+             result = await result;
+@@ -346,6 +349,10 @@ const functions = (() => {
+             return undefined;
+         }
+ 
++        if (typeof token === 'undefined' || token === null) {
++            return undefined;
++        }
++
+         var result;
+ 
+         if (typeof token === 'string') {
+@@ -371,6 +378,10 @@ const functions = (() => {
+             return undefined;
+         }
+ 
++        if (typeof regex === 'undefined' || regex === null) {
++            return undefined;
++        }
++
+         // limit, if specified, must be a non-negative number
+         if (limit < 0) {
+             throw {
+@@ -416,6 +427,10 @@ const functions = (() => {
+             return undefined;
+         }
+ 
++        if (typeof pattern === 'undefined' || pattern === null) {
++            return undefined;
++        }
++
+         var self = this;
+ 
+         // pattern cannot be an empty string
+@@ -705,6 +720,10 @@ const functions = (() => {
+             return undefined;
+         }
+ 
++        if (typeof separator === 'undefined' || separator === null) {
++            return undefined;
++        }
++
+         // limit, if specified, must be a non-negative number
+         if (limit < 0) {
+             throw {

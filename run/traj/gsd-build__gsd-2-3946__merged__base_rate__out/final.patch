@@ -1,0 +1,249 @@
+diff --git a/packages/mcp-server/README.md b/packages/mcp-server/README.md
+index dcc32aa..705f057 100644
+--- a/packages/mcp-server/README.md
++++ b/packages/mcp-server/README.md
+@@ -95,6 +95,7 @@ The workflow MCP surface includes:
+ - `gsd_save_gate_result`
+ - `gsd_summary_save`
+ - `gsd_milestone_status`
++- `gsd_ask_user_questions`
+ 
+ These mutation tools use the same GSD workflow handlers as the native in-process tool path.
+ 
+diff --git a/packages/mcp-server/src/server.ts b/packages/mcp-server/src/server.ts
+index f4f5fe2..01710da 100644
+--- a/packages/mcp-server/src/server.ts
++++ b/packages/mcp-server/src/server.ts
+@@ -20,6 +20,7 @@ import { readHistory } from './readers/metrics.js';
+ import { readCaptures } from './readers/captures.js';
+ import { readKnowledge } from './readers/knowledge.js';
+ import { runDoctorLite } from './readers/doctor-lite.js';
++import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+ import { registerWorkflowTools } from './workflow-tools.js';
+ 
+ // ---------------------------------------------------------------------------
+@@ -129,9 +130,17 @@ export async function createMcpServer(sessionManager: SessionManager): Promise<{
+   const mcpMod = await import(`${MCP_PKG}/server/mcp.js`);
+   const McpServer = mcpMod.McpServer;
+ 
+-  const server: McpServerInstance = new McpServer(
++  const server: McpServer = new McpServer(
+     { name: SERVER_NAME, version: SERVER_VERSION },
+-    { capabilities: { tools: {} } },
++    { 
++      capabilities: { 
++        tools: {},
++        elicitation: {
++          form: {},
++          url: {},
++        },
++      },
++    },
+   );
+ 
+   // -----------------------------------------------------------------------
+diff --git a/packages/mcp-server/src/workflow-tools.test.ts b/packages/mcp-server/src/workflow-tools.test.ts
+index 74ee74a..db58de9 100644
+--- a/packages/mcp-server/src/workflow-tools.test.ts
++++ b/packages/mcp-server/src/workflow-tools.test.ts
+@@ -68,11 +68,11 @@ function makeMockServer() {
+ }
+ 
+ describe("workflow MCP tools", () => {
+-  it("registers the seventeen workflow tools", () => {
++  it("registers the eighteen workflow tools", () => {
+     const server = makeMockServer();
+     registerWorkflowTools(server as any);
+ 
+-    assert.equal(server.tools.length, 17);
++    assert.equal(server.tools.length, 18);
+     assert.deepEqual(
+       server.tools.map((t) => t.name),
+       [
+@@ -93,6 +93,7 @@ describe("workflow MCP tools", () => {
+         "gsd_task_complete",
+         "gsd_complete_task",
+         "gsd_milestone_status",
++        "gsd_ask_user_questions",
+       ],
+     );
+   });
+diff --git a/packages/mcp-server/src/workflow-tools.ts b/packages/mcp-server/src/workflow-tools.ts
+index 1f3b3af..f41d990 100644
+--- a/packages/mcp-server/src/workflow-tools.ts
++++ b/packages/mcp-server/src/workflow-tools.ts
+@@ -6,6 +6,20 @@ import { isAbsolute, relative, resolve } from "node:path";
+ import { pathToFileURL } from "node:url";
+ import { z } from "zod";
+ 
++// Dynamic import for McpServer to avoid static module resolution issues
++const MCP_PKG = '@modelcontextprotocol/sdk';
++
++/** Get the McpServer class dynamically. */
++async function getMcpServerClass(): Promise<any> {
++  const mcpMod = await import(`${MCP_PKG}/server/mcp.js`);
++  return mcpMod.McpServer;
++}
++
++/** Wrap a JSON-serializable value as MCP tool content. */
++function jsonContent(data: unknown): { content: Array<{ type: 'text'; text: string }> } {
++  return { content: [{ type: 'text' as const, text: JSON.stringify(data, null, 2) }] };
++}
++
+ type WorkflowToolExecutors = {
+   SUPPORTED_SUMMARY_ARTIFACT_TYPES: readonly string[];
+   executeMilestoneStatus: (params: { milestoneId: string }, basePath?: string) => Promise<unknown>;
+@@ -216,6 +230,9 @@ type WorkflowToolExecutors = {
+   ) => Promise<unknown>;
+ };
+ 
++// Store the server instance for use in handlers that need form elicitation
++let serverInstanceForElicit: McpServer | null = null;
++
+ type WorkflowWriteGateModule = {
+   loadWriteGateSnapshot: (basePath?: string) => {
+     verifiedDepthMilestones: string[];
+@@ -420,6 +437,15 @@ interface McpToolServer {
+   ): unknown;
+ }
+ 
++type ServerWithTool = {
++  tool(
++    name: string,
++    description: string,
++    params: Record<string, unknown>,
++    handler: (args: Record<string, unknown>) => Promise<unknown>,
++  ): unknown;
++};
++
+ async function runSerializedWorkflowOperation<T>(fn: () => Promise<T>): Promise<T> {
+   // The shared DB adapter and workflow log base path are process-global, so
+   // workflow MCP mutations must not overlap within a single server process.
+@@ -803,7 +829,12 @@ const milestoneStatusParams = {
+ };
+ const milestoneStatusSchema = z.object(milestoneStatusParams);
+ 
+-export function registerWorkflowTools(server: McpToolServer): void {
++export function registerWorkflowTools(server: unknown): void {
++  // Import McpServer type dynamically to avoid static module resolution issues
++  const MCP_PKG = '@modelcontextprotocol/sdk';
++  
++  // Store server instance for form elicitation
++  serverInstanceForElicit = server as any;
+   server.tool(
+     "gsd_plan_milestone",
+     "Write milestone planning state to the GSD database and render ROADMAP.md from DB.",
+@@ -994,4 +1025,113 @@ export function registerWorkflowTools(server: McpToolServer): void {
+       return runSerializedWorkflowOperation(() => executeMilestoneStatus({ milestoneId }, projectDir));
+     },
+   );
++
++  // ─── gsd_ask_user_questions ────────────────────────────────────────────
++  server.tool(
++    "gsd_ask_user_questions",
++    "Ask the user questions through a form UI and wait for responses. Supports single-select and multi-select questions. Use this when you need structured user input before proceeding with workflow operations.",
++    {
++      projectDir: projectDirParam,
++      questions: z.array(
++        z.object({
++          id: z.string().describe("Stable identifier for mapping answers (snake_case)"),
++          header: z.string().describe("Short header label shown in the UI (12 or fewer chars)"),
++          question: z.string().describe("Single-sentence prompt shown to the user"),
++          options: z.array(
++            z.object({
++              label: z.string().describe("User-facing label (1-5 words)"),
++              description: z.string().describe("One short sentence explaining impact/tradeoff if selected"),
++            })
++          ).describe("2-3 mutually exclusive choices for single-select, or any number for multi-select. Put the recommended option first and suffix its label with '(Recommended)'"),
++          allowMultiple: z.boolean().optional().describe("If true, the user can select multiple options using SPACE to toggle and ENTER to confirm. No 'None of the above' option is added. Default: false"),
++        })
++      ).describe("Questions to ask the user. Prefer 1 and do not exceed 3."),
++    },
++    async (args: Record<string, unknown>) => {
++      const parsed = parseWorkflowArgs(
++        z.object({
++          projectDir: projectDirParam,
++          questions: z.array(
++            z.object({
++              id: z.string(),
++              header: z.string(),
++              question: z.string(),
++              options: z.array(z.object({ label: z.string(), description: z.string() })),
++              allowMultiple: z.boolean().optional(),
++            })
++          ),
++        }),
++        args
++      );
++      const { projectDir, questions } = parsed;
++      
++      // Import McpServer dynamically
++      const MCP_PKG = '@modelcontextprotocol/sdk';
++      const mcpMod = await import(`${MCP_PKG}/server/mcp.js`);
++      
++      // Get the underlying server for elicitation
++      const serverForElicit = serverInstanceForElicit as any;
++      if (!serverForElicit) {
++        throw new Error('Server instance not available for form elicitation');
++      }
++      
++      // Build the JSON Schema for the form
++      const properties: Record<string, unknown> = {};
++      const required: string[] = [];
++      
++      for (const q of questions) {
++        required.push(q.id);
++        
++        const schema: Record<string, unknown> = {
++          type: q.allowMultiple ? 'array' : 'string',
++          title: q.header,
++          description: q.question,
++        };
++        
++        if (q.allowMultiple) {
++          schema.items = {
++            type: 'string',
++            enum: q.options.map(o => o.label),
++          };
++          schema.minItems = 1;
++        } else {
++          schema.enum = q.options.map(o => o.label);
++        }
++        
++        properties[q.id] = schema;
++      }
++      
++      const requestedSchema = {
++        type: 'object' as const,
++        properties,
++        required,
++      };
++      
++      // Call elicitInput with form mode
++      const result = await serverForElicit.server.elicitInput({
++        mode: 'form' as const,
++        message: 'Please answer the following questions:',
++        requestedSchema,
++      });
++      
++      // Format the answer to match GSD's expected JSON shape
++      const answers: Record<string, { answers: string[] }> = {};
++      
++      if (result.action === 'accept' && result.content) {
++        for (const [id, value] of Object.entries(result.content)) {
++          if (Array.isArray(value)) {
++            answers[id] = { answers: value as string[] };
++          } else if (value !== undefined && value !== null) {
++            answers[id] = { answers: [String(value)] };
++          } else {
++            answers[id] = { answers: [] };
++          }
++        }
++      } else if (result.action === 'decline' || result.action === 'cancel') {
++        return jsonContent({ answers: {}, cancelled: true });
++      }
++      
++      return jsonContent({ answers });
++    },
++  );
+ }

@@ -1,0 +1,295 @@
+yarn run v1.22.22
+$ jest --runInBand --verbose --passWithNoTests --json --outputFile=jest-results.json
+PASS __tests__/lib/notion-data-format.test.js (6.174 s)
+  Notion data format compatibility
+    ✓ unwraps nested block values returned by newer Notion payloads (5 ms)
+    ✓ extracts page ids from collection view page_sort in newer payloads (2 ms)
+    ✓ supplements truncated page_sort from the selected view query only (2 ms)
+    ✓ extracts page ids from reducerResults collection group data (1 ms)
+    ✓ does not merge reducerResults when collection group results are explicitly empty (1 ms)
+    ✓ does not fall back to page_sort when the selected view query is empty
+    ✓ matches selected view query when collection ids use different uuid formats
+    ✓ matches selected view data when view ids use different uuid formats (1 ms)
+    ✓ falls back to all query blocks when no selected view is available (1 ms)
+    ✓ filters embedded collection query results by selected view filters (1 ms)
+    ✓ matches multi-select contains filters when values are comma-separated (1 ms)
+    ✓ matches multi-select does-not-contain filters when values are comma-separated (1 ms)
+    ✓ normalizes reducerResults collection group data for gallery rendering
+    ✓ does not replace existing collection group results with reducerResults (1 ms)
+    ✓ matches localized Notion status values through status groups (1 ms)
+    ✓ filters embedded collection results from query2 compound filters
+    ✓ sorts embedded collection results from query2 text sorts (8 ms)
+    ✓ sorts embedded collection results from query2 number sorts (1 ms)
+    ✓ sorts embedded collection results from query2 date sorts (1 ms)
+    ✓ sorts embedded collection date results by time on the same day
+    ✓ sorts embedded collection results from query2 select sorts by option order (1 ms)
+    ✓ inherits sibling filters for embedded collection views without filters (1 ms)
+    ✓ normalizes nested blocks and strips crdt fields before rendering (1 ms)
+    ✓ downgrades newer heading block types for older renderers
+    ✓ keeps header_4 blocks as renderable fourth-level headings
+    ✓ builds a stable toc for newer heading block types
+  normalizeExternalMediaBlock — Apple Music song embeds
+    isAppleMusicEmbedUrl
+      ✓ "https://embed.music.apple.com/us/song/neon-blue/324357768" → true
+      ✓ "https://embed.music.apple.com/cn/song/test-song/123456" → true (1 ms)
+      ✓ "https://embed.music.apple.com/us/album/girls-come-too/324357208?i=324357768" → false
+      ✓ "https://embed.music.apple.com/us/album/test/123456" → false
+      ✓ "https://www.youtube.com/watch?v=abc" → false (3 ms)
+      ✓ "" → false
+    normalizeExternalMediaBlock
+      ✓ converts video → embed for Apple Music song URLs (1 ms)
+      ✓ leaves video type unchanged for Apple Music album URLs (1 ms)
+      ✓ leaves video type unchanged for non–Apple Music URLs (1 ms)
+      ✓ does nothing for non-video block types
+      ✓ handles null / undefined / missing properties gracefully (1 ms)
+
+PASS __tests__/lib/utils/validation.test.js
+  Validator
+    isValidEmail
+      ✓ validates correct email addresses (1 ms)
+      ✓ rejects invalid email addresses
+    isValidUrl
+      ✓ validates correct URLs (1 ms)
+      ✓ rejects invalid URLs
+    isValidSlug
+      ✓ validates correct slugs (1 ms)
+      ✓ rejects invalid slugs
+    isValidNotionId
+      ✓ validates correct Notion IDs
+      ✓ rejects invalid Notion IDs (2 ms)
+    isValidLength
+      ✓ validates string length correctly (1 ms)
+      ✓ rejects strings outside length range
+    isValidNumber
+      ✓ validates numbers in range
+      ✓ rejects numbers outside range
+  Sanitizer
+    stripHtml
+      ✓ removes HTML tags
+      ✓ handles empty or null input
+    sanitizeXss
+      ✓ removes XSS patterns (1 ms)
+      ✓ preserves safe content
+    sanitizeFilename
+      ✓ removes illegal characters (1 ms)
+      ✓ replaces spaces with underscores
+      ✓ removes leading and trailing dots
+    escapeHtml
+      ✓ escapes HTML entities (1 ms)
+  RateLimiter
+    ✓ allows requests within limit (1 ms)
+    ✓ blocks requests over limit (1 ms)
+    ✓ resets after time window
+    ✓ handles different users separately (1 ms)
+
+PASS __tests__/lib/db/notion/getPostBlocks.test.js
+  formatNotionBlock
+    ✓ detects Apple Music single-track embed URLs (1 ms)
+    ✓ rewrites Apple Music song video blocks to embeds directly
+    ✓ rewrites external video player pages to embeds directly (1 ms)
+    ✓ leaves non-matching video blocks unchanged during direct normalization (1 ms)
+    ✓ normalizes Apple Music song embeds from video blocks to embed blocks
+    ✓ normalizes external video player pages from video blocks to embed blocks (1 ms)
+    ✓ relinks synced block content children to the original parent (1 ms)
+    ✓ relinks synced block inline children to the original parent
+    ✓ keeps regular hosted videos as video blocks (1 ms)
+    ✓ rewrites newer Notion pdf file URLs to signed URLs (1 ms)
+    ✓ does not rewrite lookalike Notion file URLs
+    ✓ detects expired cached Notion signed URLs (1 ms)
+    ✓ uses stable Notion signed entry for pdf preview URLs
+
+PASS __tests__/components/NotionEmbed.test.js (5.84 s)
+  NotionEmbed HTML artifact auto height
+    ✓ injects the resize bridge and applies reported content height (49 ms)
+    ✓ requests a fresh measurement when the iframe loads (9 ms)
+    ✓ ignores resize messages from other windows or with the wrong type (10 ms)
+    ✓ keeps ordinary iframe embeds unchanged (8 ms)
+  HTML artifact resize helpers
+    ✓ normalizes and clamps reported heights (1 ms)
+    ✓ injects a valid bridge before the closing body tag (1 ms)
+    ✓ falls back to the closing html tag or the end of a fragment
+
+PASS __tests__/lib/staticPaths.test.js
+  staticPaths build helpers
+    ✓ shares allPages lookups within a process (136 ms)
+    ✓ does not keep a rejected allPages lookup pinned in process memory (42 ms)
+    ✓ prefetches once per route call in export mode and returns all matching paths (5 ms)
+    ✓ uses priority pages in ISR mode (4 ms)
+
+  console.error
+    Warning: An update to LazyImage inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+        at priority (/testbed/components/LazyImage.js:24:3)
+
+      116 |       return
+      117 |     }
+    > 118 |     originalError.call(console, ...args)
+          |                   ^
+      119 |   }
+      120 | })
+      121 |
+
+      at console.call [as error] (jest.setup.js:118:19)
+      at printWarning (node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at setImageLoaded (components/LazyImage.js:69:7)
+      at HTMLUnknownElement.callCallback (node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+      at HTMLUnknownElement.callTheUserObjectsOperation (node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+      at innerInvokeEventListeners (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+      at invokeEventListeners (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+      at HTMLUnknownElementImpl._dispatch (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+      at HTMLUnknownElementImpl.dispatchEvent (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+      at HTMLUnknownElement.dispatchEvent (node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+      at Object.invokeGuardedCallbackDev (node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+      at invokeGuardedCallback (node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+      at invokeGuardedCallbackAndCatchFirstError (node_modules/react-dom/cjs/react-dom.development.js:4291:25)
+      at executeDispatch (node_modules/react-dom/cjs/react-dom.development.js:9041:3)
+      at processDispatchQueueItemsInOrder (node_modules/react-dom/cjs/react-dom.development.js:9073:7)
+      at processDispatchQueue (node_modules/react-dom/cjs/react-dom.development.js:9086:5)
+      at dispatchEventsForPlugins (node_modules/react-dom/cjs/react-dom.development.js:9097:3)
+      at node_modules/react-dom/cjs/react-dom.development.js:9288:12
+      at batchedUpdates$1 (node_modules/react-dom/cjs/react-dom.development.js:26179:12)
+      at batchedUpdates (node_modules/react-dom/cjs/react-dom.development.js:3991:12)
+      at dispatchEventForPluginEventSystem (node_modules/react-dom/cjs/react-dom.development.js:9287:3)
+      at dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay (node_modules/react-dom/cjs/react-dom.development.js:6465:5)
+      at dispatchEvent (node_modules/react-dom/cjs/react-dom.development.js:6457:5)
+      at HTMLImageElement.callTheUserObjectsOperation (node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+      at innerInvokeEventListeners (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+      at invokeEventListeners (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+      at HTMLImageElementImpl._dispatch (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+      at HTMLImageElementImpl.dispatchEvent (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+      at HTMLImageElement.dispatchEvent (node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+      at Object.dispatchEvent (__tests__/components/LazyImage.test.js:122:11)
+
+PASS __tests__/components/LazyImage.test.js
+  LazyImage Component
+    ✓ renders with required props (16 ms)
+    ✓ applies custom className (4 ms)
+    ✓ sets width and height attributes (5 ms)
+    ✓ handles priority loading (7 ms)
+    ✓ uses lazy loading by default (6 ms)
+    ✓ handles click events (7 ms)
+    ✓ sets up IntersectionObserver when not priority (6 ms)
+    ✓ does not set up IntersectionObserver for priority images (6 ms)
+    ✓ handles load event (16 ms)
+    ✓ handles error gracefully (103 ms)
+    ✓ applies correct decoding attribute (2 ms)
+    ✓ handles missing src gracefully (1 ms)
+    ✓ applies custom styles (9 ms)
+
+PASS __tests__/lib/sitemap-utils.test.js
+  sitemap-utils
+    normalizeSitemapBaseUrl
+      ✓ trims and removes trailing slashes (1 ms)
+      ✓ returns empty string for non-string values (1 ms)
+    normalizeSiteUrl
+      ✓ shares the same base URL normalization for non-sitemap callers
+    normalizeSitemapLocale
+      ✓ normalizes locale prefix with leading slash (1 ms)
+      ✓ returns empty string for empty values
+    buildSitemapLoc
+      ✓ builds locale home URL when slug is empty
+      ✓ builds URL for relative slug (1 ms)
+      ✓ returns null for external absolute URL (1 ms)
+      ✓ keeps absolute URL when it points to the same host
+      ✓ returns null for invalid absolute URL (1 ms)
+    createSiteUrl
+      ✓ builds a site URL with exactly one slash
+      ✓ returns the normalized site URL when slug is empty
+      ✓ returns null for anchor-only slugs (1 ms)
+      ✓ keeps same-host absolute URLs
+      ✓ drops cross-host absolute URLs (1 ms)
+    toSitemapDateString
+      ✓ formats valid date to YYYY-MM-DD (1 ms)
+      ✓ falls back when date is invalid
+
+FAIL __tests__/components/NotionCollectionGallery.test.js
+  Notion Gallery visibility settings
+    ✕ hides omitted page icons and an explicitly hidden title (1 ms)
+    ✕ keeps a visible title while the omitted page-icon setting stays hidden (1 ms)
+    ✓ keeps page icons visible when Notion explicitly enables them (1 ms)
+    ✓ preserves legacy Gallery data without the page-icon setting
+
+  ● Notion Gallery visibility settings › hides omitted page icons and an explicitly hidden title
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "notion-gallery notion-gallery-hide-page-icons notion-gallery-hide-titles"
+    Received string:    "<main class=\"notion light-mode notion-page notion-block-collection_view\"><div class=\"notion-viewport\"></div><div><div></div><div class=\"notion-collection-header\"><div class=\"notion-collection-header-title\">Gallery</div></div></div><div class=\"notion-collection\"><div class=\"notion-gallery\"><div class=\"notion-gallery-view\"><div class=\"notion-gallery-grid notion-gallery-grid-size-medium\"><a class=\"notion-collection-card notion-collection-card-size-medium\" href=\"/page\"><div class=\"notion-collection-card-body\"><div class=\"notion-collection-card-property\"><span class=\"notion-property notion-property-title\"><span class=\"notion-page-link\"><span class=\"notion-page-title\"><div class=\"notion-page-icon-inline notion-page-icon-span\"><span class=\"notion-page-title-icon notion-page-icon\" role=\"img\" aria-label=\"📄\">📄</span></div><span class=\"notion-page-title-text\">Gallery item</span></span></span></span></div></div></a></div></div></div></div></main>"
+
+      79 |
+      80 |   it('hides omitted page icons and an explicitly hidden title', () => {
+    > 81 |     expect(result.hidden).toContain(
+         |                           ^
+      82 |       'notion-gallery notion-gallery-hide-page-icons notion-gallery-hide-titles'
+      83 |     )
+      84 |   })
+
+      at Object.toContain (__tests__/components/NotionCollectionGallery.test.js:81:27)
+
+  ● Notion Gallery visibility settings › keeps a visible title while the omitted page-icon setting stays hidden
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "notion-gallery notion-gallery-hide-page-icons"
+    Received string:    "<main class=\"notion light-mode notion-page notion-block-collection_view\"><div class=\"notion-viewport\"></div><div><div></div><div class=\"notion-collection-header\"><div class=\"notion-collection-header-title\">Gallery</div></div></div><div class=\"notion-collection\"><div class=\"notion-gallery\"><div class=\"notion-gallery-view\"><div class=\"notion-gallery-grid notion-gallery-grid-size-medium\"><a class=\"notion-collection-card notion-collection-card-size-medium\" href=\"/page\"><div class=\"notion-collection-card-body\"><div class=\"notion-collection-card-property\"><span class=\"notion-property notion-property-title\"><span class=\"notion-page-link\"><span class=\"notion-page-title\"><div class=\"notion-page-icon-inline notion-page-icon-span\"><span class=\"notion-page-title-icon notion-page-icon\" role=\"img\" aria-label=\"📄\">📄</span></div><span class=\"notion-page-title-text\">Gallery item</span></span></span></span></div></div></a></div></div></div></div></main>"
+
+      85 |
+      86 |   it('keeps a visible title while the omitted page-icon setting stays hidden', () => {
+    > 87 |     expect(result.titleVisible).toContain(
+         |                                 ^
+      88 |       'notion-gallery notion-gallery-hide-page-icons'
+      89 |     )
+      90 |     expect(result.titleVisible).not.toContain('notion-gallery-hide-titles')
+
+      at Object.toContain (__tests__/components/NotionCollectionGallery.test.js:87:33)
+
+  console.log
+    [RSS订阅] 生成/rss/feed.xml
+
+      at log (lib/utils/rss.js:66:11)
+
+PASS __tests__/lib/utils/rss.test.js
+  generateRss
+    ✓ adapts and formats blockMap before rendering RSS content (19 ms)
+    ✓ generates RSS only for the default locale during multi-locale builds
+
+PASS __tests__/components/NotionLink.test.js
+  NotionLink
+    ✓ opens external http links in a new tab (11 ms)
+    ✓ keeps same-origin absolute links in current tab (1 ms)
+    ✓ preserves existing rel tokens when forcing a new tab (3 ms)
+    ✓ keeps mailto links in current tab by default (3 ms)
+    ✓ keeps explicit blank targets and adds safe rel tokens (2 ms)
+  shouldOpenNotionLinkInNewTab
+    ✓ returns true for explicit blank targets and cross-origin http links (1 ms)
+    ✓ returns false for non-http links and same-origin http links
+
+PASS __tests__/lib/plugins/notionComments.test.js
+  notionComments helpers
+    ✓ validates comment input (3 ms)
+    ✓ formats Notion database pages
+    ✓ filters non-public comments
+    ✓ builds nested comment trees (1 ms)
+
+PASS __tests__/scripts/translate/block-mapper.test.js
+  translate/block-mapper
+    ✓ paragraph rich_text gets translated (2 ms)
+    ✓ non-mermaid code blocks are preserved verbatim
+    ✓ mermaid code blocks translate labels with a hint (1 ms)
+    ✓ column_list returns null (skipped)
+    ✓ image blocks pass through without translation
+    ✓ rebuildRichText preserves single-segment annotations
+    ✓ richTextToString concatenates all segments (1 ms)
+

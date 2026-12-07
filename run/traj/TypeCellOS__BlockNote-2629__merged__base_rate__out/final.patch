@@ -1,0 +1,288 @@
+diff --git a/packages/core/src/extensions/tiptap-extensions/KeyboardShortcuts/KeyboardShortcutsExtension.ts b/packages/core/src/extensions/tiptap-extensions/KeyboardShortcuts/KeyboardShortcutsExtension.ts
+index c0578d7..3de66f9 100644
+--- a/packages/core/src/extensions/tiptap-extensions/KeyboardShortcuts/KeyboardShortcutsExtension.ts
++++ b/packages/core/src/extensions/tiptap-extensions/KeyboardShortcuts/KeyboardShortcutsExtension.ts
+@@ -137,22 +137,55 @@ export const KeyboardShortcutsExtension = Extension.create<{
+             }
+ 
+             if (dispatch) {
+-              const columnAfterPos = prevBlockInfo.bnBlock.afterPos - 1;
+-              const $blockAfterPos = tr.doc.resolve(columnAfterPos - 1);
++              // Find the last block in the last column of the columnList
++              const columnListPos = prevBlockInfo.bnBlock.beforePos;
++              const $columnList = tr.doc.resolve(columnListPos);
++              const columnList = $columnList.nodeAfter;
++              
++              if (!columnList || columnList.type.name !== "columnList") {
++                return false;
++              }
++              
++              // Get the last column
++              const lastColumnIndex = columnList.childCount - 1;
++              const $firstColumn = $columnList.pos + 1;
++              const $lastColumn = tr.doc.resolve($firstColumn).posAtIndex(lastColumnIndex);
++              const $lastColumnResolved = tr.doc.resolve($lastColumn);
++              const lastColumn = $lastColumnResolved.nodeAfter;
++              
++              if (!lastColumn || lastColumn.type.name !== "column") {
++                return false;
++              }
++              
++              // Get the last blockContainer in the last column
++              const lastBlockContainer = lastColumn.lastChild;
++              if (!lastBlockContainer) {
++                return false;
++              }
++              
++              // Get the last block in the blockContainer
++              const lastBlock = lastBlockContainer.lastChild;
++              if (!lastBlock) {
++                return false;
++              }
++              
++              const insertPos = lastBlock.afterPos;
+ 
+               tr.delete(
+                 blockInfo.bnBlock.beforePos,
+                 blockInfo.bnBlock.afterPos,
+               );
+-              tr.insert($blockAfterPos.pos, blockInfo.bnBlock.node);
++              tr.insert(insertPos, blockInfo.bnBlock.node);
+               tr.setSelection(
+-                TextSelection.near(tr.doc.resolve($blockAfterPos.pos + 1)),
++                TextSelection.near(tr.doc.resolve(insertPos + 1)),
+               );
+ 
++              // Fix the columnList after moving the block
++              fixColumnList(tr, columnListPos);
++
+               return true;
+             }
+ 
+-            return false;
+           }),
+         // If the block is the first in a column, moves it to the end of the
+         // previous column. If there is no previous column, moves it above the
+@@ -472,23 +505,49 @@ export const KeyboardShortcutsExtension = Extension.create<{
+             }
+ 
+             if (dispatch) {
+-              const columnBeforePos = nextBlockInfo.bnBlock.beforePos + 1;
+-              const $blockBeforePos = tr.doc.resolve(columnBeforePos + 1);
++              // Find the first block in the columnList
++              const columnListPos = nextBlockInfo.bnBlock.beforePos;
++              const $columnList = tr.doc.resolve(columnListPos);
++              const columnList = $columnList.nodeAfter;
++              
++              if (!columnList || columnList.type.name !== "columnList") {
++                return false;
++              }
++              
++              // Get the first column
++              const firstColumn = columnList.firstChild;
++              if (!firstColumn || firstColumn.type.name !== "column") {
++                return false;
++              }
++              
++              // Get the first blockContainer in the first column
++              const firstBlockContainer = firstColumn.firstChild;
++              if (!firstBlockContainer) {
++                return false;
++              }
++              
++              // Get the first block in the blockContainer
++              const firstBlock = firstBlockContainer.firstChild;
++              if (!firstBlock) {
++                return false;
++              }
++              
++              const deletePos = firstBlock.beforePos;
++              const deleteEndPos = firstBlock.afterPos;
+ 
+               tr.delete(
+-                $blockBeforePos.pos,
+-                $blockBeforePos.pos + $blockBeforePos.nodeAfter!.nodeSize,
++                deletePos,
++                deleteEndPos,
+               );
+-              fixColumnList(tr, nextBlockInfo.bnBlock.beforePos);
+-              tr.insert(blockInfo.bnBlock.afterPos, $blockBeforePos.nodeAfter!);
++              fixColumnList(tr, columnListPos);
++              tr.insert(blockInfo.bnBlock.afterPos, firstBlock);
+               tr.setSelection(
+-                TextSelection.near(tr.doc.resolve($blockBeforePos.pos)),
++                TextSelection.near(tr.doc.resolve(blockInfo.bnBlock.afterPos + 1)),
+               );
+ 
+               return true;
+             }
+ 
+-            return false;
+           }),
+         // If the block is the last in a column, moves it to the start of the
+         // next column. If there is no next column, moves it below the
+@@ -537,10 +596,14 @@ export const KeyboardShortcutsExtension = Extension.create<{
+                 nextBlockInfo.bnBlock.beforePos,
+                 nextBlockInfo.bnBlock.afterPos,
+               );
+-              fixColumnList(
+-                tr,
+-                columnListEndPos - $columnEndPos.node().nodeSize,
+-              );
++              // Get the columnList node
++              const $columnListEndPos = tr.doc.resolve(columnListEndPos);
++              const columnList = $columnListEndPos.nodeBefore;
++              if (!columnList || columnList.type.name !== "columnList") {
++                return false;
++              }
++              
++              fixColumnList(tr, columnListEndPos - columnList.nodeSize);
+               tr.insert($blockEndPos.pos, nextBlockInfo.bnBlock.node);
+               tr.setSelection(
+                 TextSelection.near(tr.doc.resolve(nextBlockBeforePos)),
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..4b7efa3
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,140 @@
++--- /testbed/packages/core/src/extensions/tiptap-extensions/KeyboardShortcuts/KeyboardShortcutsExtension.ts.bak	2026-12-03 18:01:13.866237061 -0500
+++++ /testbed/packages/core/src/extensions/tiptap-extensions/KeyboardShortcuts/KeyboardShortcutsExtension.ts	2026-12-03 18:06:08.431264854 -0500
++@@ -137,22 +137,55 @@
++             }
++ 
++             if (dispatch) {
++-              const columnAfterPos = prevBlockInfo.bnBlock.afterPos - 1;
++-              const $blockAfterPos = tr.doc.resolve(columnAfterPos - 1);
+++              // Find the last block in the last column of the columnList
+++              const columnListPos = prevBlockInfo.bnBlock.beforePos;
+++              const $columnList = tr.doc.resolve(columnListPos);
+++              const columnList = $columnList.nodeAfter;
+++              
+++              if (!columnList || columnList.type.name !== "columnList") {
+++                return false;
+++              }
+++              
+++              // Get the last column
+++              const lastColumnIndex = columnList.childCount - 1;
+++              const $firstColumn = $columnList.pos + 1;
+++              const $lastColumn = tr.doc.resolve($firstColumn).posAtIndex(lastColumnIndex);
+++              const $lastColumnResolved = tr.doc.resolve($lastColumn);
+++              const lastColumn = $lastColumnResolved.nodeAfter;
+++              
+++              if (!lastColumn || lastColumn.type.name !== "column") {
+++                return false;
+++              }
+++              
+++              // Get the last blockContainer in the last column
+++              const lastBlockContainer = lastColumn.lastChild;
+++              if (!lastBlockContainer) {
+++                return false;
+++              }
+++              
+++              // Get the last block in the blockContainer
+++              const lastBlock = lastBlockContainer.lastChild;
+++              if (!lastBlock) {
+++                return false;
+++              }
+++              
+++              const insertPos = lastBlock.afterPos;
++ 
++               tr.delete(
++                 blockInfo.bnBlock.beforePos,
++                 blockInfo.bnBlock.afterPos,
++               );
++-              tr.insert($blockAfterPos.pos, blockInfo.bnBlock.node);
+++              tr.insert(insertPos, blockInfo.bnBlock.node);
++               tr.setSelection(
++-                TextSelection.near(tr.doc.resolve($blockAfterPos.pos + 1)),
+++                TextSelection.near(tr.doc.resolve(insertPos + 1)),
++               );
++ 
+++              // Fix the columnList after moving the block
+++              fixColumnList(tr, columnListPos);
+++
++               return true;
++             }
++ 
++-            return false;
++           }),
++         // If the block is the first in a column, moves it to the end of the
++         // previous column. If there is no previous column, moves it above the
++@@ -472,23 +505,49 @@
++             }
++ 
++             if (dispatch) {
++-              const columnBeforePos = nextBlockInfo.bnBlock.beforePos + 1;
++-              const $blockBeforePos = tr.doc.resolve(columnBeforePos + 1);
+++              // Find the first block in the columnList
+++              const columnListPos = nextBlockInfo.bnBlock.beforePos;
+++              const $columnList = tr.doc.resolve(columnListPos);
+++              const columnList = $columnList.nodeAfter;
+++              
+++              if (!columnList || columnList.type.name !== "columnList") {
+++                return false;
+++              }
+++              
+++              // Get the first column
+++              const firstColumn = columnList.firstChild;
+++              if (!firstColumn || firstColumn.type.name !== "column") {
+++                return false;
+++              }
+++              
+++              // Get the first blockContainer in the first column
+++              const firstBlockContainer = firstColumn.firstChild;
+++              if (!firstBlockContainer) {
+++                return false;
+++              }
+++              
+++              // Get the first block in the blockContainer
+++              const firstBlock = firstBlockContainer.firstChild;
+++              if (!firstBlock) {
+++                return false;
+++              }
+++              
+++              const deletePos = firstBlock.beforePos;
+++              const deleteEndPos = firstBlock.afterPos;
++ 
++               tr.delete(
++-                $blockBeforePos.pos,
++-                $blockBeforePos.pos + $blockBeforePos.nodeAfter!.nodeSize,
+++                deletePos,
+++                deleteEndPos,
++               );
++-              fixColumnList(tr, nextBlockInfo.bnBlock.beforePos);
++-              tr.insert(blockInfo.bnBlock.afterPos, $blockBeforePos.nodeAfter!);
+++              fixColumnList(tr, columnListPos);
+++              tr.insert(blockInfo.bnBlock.afterPos, firstBlock);
++               tr.setSelection(
++-                TextSelection.near(tr.doc.resolve($blockBeforePos.pos)),
+++                TextSelection.near(tr.doc.resolve(blockInfo.bnBlock.afterPos + 1)),
++               );
++ 
++               return true;
++             }
++ 
++-            return false;
++           }),
++         // If the block is the last in a column, moves it to the start of the
++         // next column. If there is no next column, moves it below the
++@@ -537,10 +596,14 @@
++                 nextBlockInfo.bnBlock.beforePos,
++                 nextBlockInfo.bnBlock.afterPos,
++               );
++-              fixColumnList(
++-                tr,
++-                columnListEndPos - $columnEndPos.node().nodeSize,
++-              );
+++              // Get the columnList node
+++              const $columnListEndPos = tr.doc.resolve(columnListEndPos);
+++              const columnList = $columnListEndPos.nodeBefore;
+++              if (!columnList || columnList.type.name !== "columnList") {
+++                return false;
+++              }
+++              
+++              fixColumnList(tr, columnListEndPos - columnList.nodeSize);
++               tr.insert($blockEndPos.pos, nextBlockInfo.bnBlock.node);
++               tr.setSelection(
++                 TextSelection.near(tr.doc.resolve(nextBlockBeforePos)),

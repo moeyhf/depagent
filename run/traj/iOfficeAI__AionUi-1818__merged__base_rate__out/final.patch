@@ -1,0 +1,321 @@
+diff --git a/src/common/adapter/ipcBridge.ts b/src/common/adapter/ipcBridge.ts
+index a628857..485dabe 100644
+--- a/src/common/adapter/ipcBridge.ts
++++ b/src/common/adapter/ipcBridge.ts
+@@ -47,6 +47,7 @@ export const conversation = {
+   warmup: bridge.buildProvider<void, { conversation_id: string }>('conversation.warmup'), // 预热对话 bootstrap
+   stop: bridge.buildProvider<IBridgeResponse<{}>, { conversation_id: string }>('chat.stop.stream'), // 停止会话
+   sendMessage: bridge.buildProvider<IBridgeResponse<{}>, ISendMessageParams>('chat.send.message'), // 发送消息（统一接口）
++  sideQuestion: bridge.buildProvider<IBridgeResponse<{}>, { conversation_id: string; input: string; msg_id: string }>('conversation.side-question'), // 侧边问题
+   getSlashCommands: bridge.buildProvider<
+     IBridgeResponse<{ commands: SlashCommandItem[] }>,
+     { conversation_id: string }
+@@ -862,6 +863,7 @@ export interface IConversationTurnCompletedEvent {
+     | 'ai_generating'
+     | 'ai_waiting_input'
+     | 'ai_waiting_confirmation'
++    | 'ai_waiting_tools'
+     | 'initializing'
+     | 'stopped'
+     | 'error'
+diff --git a/src/process/bridge/conversationBridge.ts b/src/process/bridge/conversationBridge.ts
+index 283ed25..ba3c4e4 100644
+--- a/src/process/bridge/conversationBridge.ts
++++ b/src/process/bridge/conversationBridge.ts
+@@ -455,10 +455,44 @@ export function initConversationBridge(
+         success: false,
+         msg: err instanceof Error ? err.message : String(err),
+       };
++  });
++
++  // Side question execution - does not disrupt main conversation flow
++  // 侧边问题执行 - 不中断主对话流
++  ipcBridge.conversation.sideQuestion.provider(async ({ conversation_id, input, msg_id }) => {
++    let task: IAgentManager | undefined;
++    try {
++      task = await workerTaskManager.getOrBuildTask(conversation_id);
++    } catch (err) {
++      console.error(`[conversationBridge] sideQuestion: failed to get/build task: ${conversation_id}`, err);
++      return {
++        success: false,
++        msg: err instanceof Error ? err.message : "conversation not found",
++      };
++    }
++
++    if (!task) {
++      return { success: false, msg: "conversation not found" };
++    }
++
++    try {
++      // For side questions, we send the message but do not add it to the conversation history
++      // The agent will execute tools but not produce a final text response
++      await task.sendMessage({
++        msg_id,
++        conversation_id,
++        content: input,
++        input,
++      });
++      return { success: true };
++    } catch (err: unknown) {
++      return {
++        success: false,
++        msg: err instanceof Error ? err.message : String(err),
++      };
+     }
+   });
+ 
+-  // 通用 confirmMessage 实现 - 自动根据 conversation 类型分发
+ 
+   ipcBridge.conversation.confirmation.confirm.provider(async ({ conversation_id, msg_id, data, callId }) => {
+     const task = workerTaskManager.getTask(conversation_id);
+diff --git a/src/renderer/components/chat/BtwOverlay/BtwOverlay.tsx b/src/renderer/components/chat/BtwOverlay/BtwOverlay.tsx
+new file mode 100644
+index 0000000..012f3f3
+--- /dev/null
++++ b/src/renderer/components/chat/BtwOverlay/BtwOverlay.tsx
+@@ -0,0 +1,109 @@
++/**
++ * @license
++ * Copyright 2025 AionUi (aionui.com)
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++import React, { useState, useCallback, useRef, useEffect } from 'react';
++import { useTranslation } from 'react-i18next';
++import { Button, Input, Message } from '@arco-design/web-react';
++
++interface BtwOverlayProps {
++  isOpen: boolean;
++  onClose: () => void;
++  onSubmit: (question: string) => Promise<void>;
++  loading: boolean;
++}
++
++const BtwOverlay: React.FC<BtwOverlayProps> = ({ isOpen, onClose, onSubmit, loading }) => {
++  const { t } = useTranslation();
++  const [question, setQuestion] = useState('');
++  const inputRef = useRef<HTMLInputElement>(null);
++
++  // Focus input when overlay opens
++  useEffect(() => {
++    if (isOpen && inputRef.current) {
++      inputRef.current.focus();
++    }
++  }, [isOpen]);
++
++  const handleSubmit = useCallback(
++    async (e?: React.FormEvent) => {
++      e?.preventDefault();
++      if (!question.trim() || loading) return;
++
++      try {
++        await onSubmit(question.trim());
++        setQuestion('');
++      } catch (error) {
++        console.error('[BtwOverlay] Failed to submit side question:', error);
++        Message.error(t('messages.btw.error'));
++      }
++    },
++    [question, loading, onSubmit, t]
++  );
++
++  const handleKeyDown = useCallback(
++    (event: React.KeyboardEvent) => {
++      if (event.key === 'Escape') {
++        onClose();
++        event.preventDefault();
++      } else if (event.key === 'Enter' && !event.shiftKey) {
++        handleSubmit();
++        event.preventDefault();
++      }
++    },
++    [onClose, handleSubmit]
++  );
++
++  if (!isOpen) return null;
++
++  return (
++    <div
++      className="rounded-14px border border-solid overflow-hidden p-12px flex flex-col gap-10px"
++      style={{
++        borderColor: 'var(--color-border-2)',
++        background: 'color-mix(in srgb, var(--color-bg-1) 88%, transparent)',
++        backdropFilter: 'blur(14px) saturate(1.1)',
++        WebkitBackdropFilter: 'blur(14px) saturate(1.1)',
++      }}
++    >
++      <div className="text-13px font-semibold text-t-primary flex items-center justify-between">
++        <span>{t('messages.btw.title')}</span>
++        <button
++          onClick={onClose}
++          className="text-t-secondary hover:text-t-primary transition-colors"
++          aria-label={t('common.close', { defaultValue: 'Close' })}
++        >
++          ✕
++        </button>
++      </div>
++      <form onSubmit={handleSubmit}>
++        <Input
++          ref={inputRef}
++          value={question}
++          onChange={setQuestion}
++          placeholder={t('messages.btw.placeholder')}
++          disabled={loading}
++          onKeyDown={handleKeyDown}
++          className="mb-8px"
++        />
++        <div className="flex items-center justify-end gap-8px">
++          <Button size="small" onClick={onClose} disabled={loading}>
++            {t('common.cancel', { defaultValue: 'Cancel' })}
++          </Button>
++          <Button
++            size="small"
++            type="primary"
++            loading={loading}
++            onClick={handleSubmit}
++          >
++            {t('messages.btw.submit')}
++          </Button>
++        </div>
++      </form>
++    </div>
++  );
++};
++
++export default BtwOverlay;
+diff --git a/src/renderer/components/chat/sendbox.tsx b/src/renderer/components/chat/sendbox.tsx
+index 03d9948..ef863f9 100644
+--- a/src/renderer/components/chat/sendbox.tsx
++++ b/src/renderer/components/chat/sendbox.tsx
+@@ -21,6 +21,7 @@ import { useCompositionInput } from '@renderer/hooks/chat/useCompositionInput';
+ import { useConversationExport } from '@renderer/hooks/file/useConversationExport';
+ import { useDragUpload } from '@renderer/hooks/file/useDragUpload';
+ import { useLatestRef } from '@renderer/hooks/ui/useLatestRef';
++import BtwOverlay from '@/renderer/components/chat/BtwOverlay/BtwOverlay';
+ import { usePasteService } from '@renderer/hooks/file/usePasteService';
+ import type { FileMetadata } from '@renderer/services/FileService';
+ import { useUploadState } from '@renderer/hooks/file/useUploadState';
+@@ -215,6 +216,7 @@ const SendBox: React.FC<{
+     t,
+     messageApi: message,
+   });
++  const btwOverlay = useBtwOverlay(conversationContext?.conversationId || );
+ 
+   const builtinSlashCommands = useMemo<SlashCommandItem[]>(() => {
+     const commands: SlashCommandItem[] = [];
+@@ -233,6 +235,15 @@ const SendBox: React.FC<{
+         kind: 'builtin',
+         source: 'builtin',
+       });
++      commands.push({
++        name: 'btw',
++        description: t('messages.btw.commandDescription'),
++        kind: 'builtin',
++        source: 'builtin',
++      });
++    }
++    return commands;
++  }, [conversationContext?.conversationId, onSlashBuiltinCommand, t]);
+     }
+     return commands;
+   }, [conversationContext?.conversationId, onSlashBuiltinCommand, t]);
+@@ -256,6 +267,8 @@ const SendBox: React.FC<{
+     onExecuteBuiltin: (name) => {
+       if (name === 'export') {
+         void conversationExport.openExportFlow();
++      } else if (name === 'btw') {
++        btwOverlay.openBtwOverlay();
+       } else {
+         onSlashBuiltinCommand?.(name);
+       }
+diff --git a/src/renderer/hooks/chat/useBtwOverlay.ts b/src/renderer/hooks/chat/useBtwOverlay.ts
+new file mode 100644
+index 0000000..e09b31c
+--- /dev/null
++++ b/src/renderer/hooks/chat/useBtwOverlay.ts
+@@ -0,0 +1,65 @@
++/**
++ * @license
++ * Copyright 2025 AionUi (aionui.com)
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++import { useCallback, useState } from 'react';
++import { ipcBridge } from '@/common';
++import { uuid } from '@/common/utils';
++
++interface UseBtwOverlayResult {
++  isOpen: boolean;
++  loading: boolean;
++  openBtwOverlay: () => void;
++  closeBtwOverlay: () => void;
++  submitSideQuestion: (question: string) => Promise<void>;
++}
++
++export function useBtwOverlay(conversationId: string): UseBtwOverlayResult {
++  const [isOpen, setIsOpen] = useState(false);
++  const [loading, setLoading] = useState(false);
++
++  const openBtwOverlay = useCallback(() => {
++    setIsOpen(true);
++  }, []);
++
++  const closeBtwOverlay = useCallback(() => {
++    setIsOpen(false);
++  }, []);
++
++  const submitSideQuestion = useCallback(
++    async (question: string) => {
++      if (!conversationId) {
++        console.error('[useBtwOverlay] No conversation ID provided');
++        throw new Error('Conversation not found');
++      }
++
++      const msgId = uuid();
++      setLoading(true);
++
++      try {
++        await ipcBridge.conversation.sideQuestion.invoke({
++          conversation_id: conversationId,
++          input: question,
++          msg_id: msgId,
++        });
++        closeBtwOverlay();
++      } catch (error) {
++        console.error('[useBtwOverlay] Failed to submit side question:', error);
++        throw error;
++      } finally {
++        setLoading(false);
++      }
++    },
++    [conversationId, closeBtwOverlay]
++  );
++
++  return {
++    isOpen,
++    loading,
++    openBtwOverlay,
++    closeBtwOverlay,
++    submitSideQuestion,
++  };
++}
+diff --git a/src/renderer/services/i18n/locales/en-US/messages.json b/src/renderer/services/i18n/locales/en-US/messages.json
+index d4bf134..0e9b4c5 100644
+--- a/src/renderer/services/i18n/locales/en-US/messages.json
++++ b/src/renderer/services/i18n/locales/en-US/messages.json
+@@ -61,6 +61,14 @@
+     "yesAllowAlways": "Yes, allow always",
+     "yesAlwaysAllowTool": "Yes, always allow tool \"{{toolName}}\" from server \"{{serverName}}\"",
+     "yesAlwaysAllowServer": "Yes, always allow all tools from server \"{{serverName}}\"",
+-    "no": "No (esc)"
++    "no": "No (esc)",
++  },
++  "btw": {
++    "title": "By the Way",
++    "placeholder": "Ask a side question...",
++    "submit": "Ask",
++    "loading": "Processing...",
++    "error": "Failed to process side question",
++    "commandDescription": "Ask a side question without disrupting the main conversation"
+   }
+ }

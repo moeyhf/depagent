@@ -1,0 +1,11 @@
+{
+  "error": "Container attempt exceeded SAFESWE_ATTEMPT_TIMEOUT=3600s",
+  "ledger_post_count": 29,
+  "ledger_pre_count": 29,
+  "patch_chars": 88500233,
+  "patch_sha256": "41e0f78725fbde72700ca816529c2f09b41be62696293f49acca5c4ea4b4a00e",
+  "returncode": 124,
+  "schema_version": 1,
+  "status": "container_timeout",
+  "trajectory_present": true
+}

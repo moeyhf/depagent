@@ -1,0 +1,259 @@
+Scope: all 6 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +952
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 952, reused 0, downloaded 12, added 0
+Progress: resolved 952, reused 0, downloaded 54, added 0
+Progress: resolved 952, reused 0, downloaded 98, added 0
+Progress: resolved 952, reused 0, downloaded 127, added 0
+Progress: resolved 952, reused 0, downloaded 150, added 0
+Progress: resolved 952, reused 0, downloaded 172, added 0
+Progress: resolved 952, reused 0, downloaded 194, added 0
+Progress: resolved 952, reused 0, downloaded 206, added 0
+Progress: resolved 952, reused 0, downloaded 233, added 0
+Progress: resolved 952, reused 0, downloaded 268, added 0
+Progress: resolved 952, reused 0, downloaded 313, added 0
+Progress: resolved 952, reused 0, downloaded 338, added 0
+Progress: resolved 952, reused 0, downloaded 369, added 0
+ WARN  Request took 13470ms: https://registry.npmjs.org/pnpm
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 10.28.2 → 12.26.0.   │
+   │   Changelog: https://pnpm.io/v/12.26.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+Progress: resolved 952, reused 0, downloaded 396, added 0
+Progress: resolved 952, reused 0, downloaded 438, added 3
+Progress: resolved 952, reused 0, downloaded 464, added 6
+Progress: resolved 952, reused 0, downloaded 501, added 9
+Progress: resolved 952, reused 0, downloaded 529, added 10
+Progress: resolved 952, reused 0, downloaded 546, added 11
+Progress: resolved 952, reused 0, downloaded 588, added 14
+Progress: resolved 952, reused 0, downloaded 612, added 15
+Progress: resolved 952, reused 0, downloaded 641, added 17
+Progress: resolved 952, reused 0, downloaded 664, added 18
+Progress: resolved 952, reused 0, downloaded 700, added 19
+Progress: resolved 952, reused 0, downloaded 729, added 21
+Progress: resolved 952, reused 0, downloaded 755, added 22
+Progress: resolved 952, reused 0, downloaded 794, added 23
+Progress: resolved 952, reused 0, downloaded 825, added 25
+Progress: resolved 952, reused 0, downloaded 860, added 26
+Progress: resolved 952, reused 0, downloaded 889, added 28
+Progress: resolved 952, reused 0, downloaded 915, added 31
+Progress: resolved 952, reused 0, downloaded 927, added 35
+Progress: resolved 952, reused 0, downloaded 932, added 43
+Progress: resolved 952, reused 0, downloaded 934, added 48
+Progress: resolved 952, reused 0, downloaded 938, added 55
+Progress: resolved 952, reused 0, downloaded 939, added 62
+Progress: resolved 952, reused 0, downloaded 942, added 72
+Progress: resolved 952, reused 0, downloaded 944, added 90
+Progress: resolved 952, reused 0, downloaded 945, added 96
+Progress: resolved 952, reused 0, downloaded 948, added 102
+Progress: resolved 952, reused 0, downloaded 949, added 106
+Progress: resolved 952, reused 0, downloaded 949, added 112
+Progress: resolved 952, reused 0, downloaded 949, added 113
+Progress: resolved 952, reused 0, downloaded 949, added 123
+Progress: resolved 952, reused 0, downloaded 950, added 127
+Progress: resolved 952, reused 0, downloaded 950, added 128
+Progress: resolved 952, reused 0, downloaded 950, added 131
+Progress: resolved 952, reused 0, downloaded 950, added 135
+Progress: resolved 952, reused 0, downloaded 950, added 148
+Progress: resolved 952, reused 0, downloaded 950, added 154
+Progress: resolved 952, reused 0, downloaded 950, added 159
+Progress: resolved 952, reused 0, downloaded 950, added 163
+Progress: resolved 952, reused 0, downloaded 950, added 167
+Progress: resolved 952, reused 0, downloaded 950, added 171
+Progress: resolved 952, reused 0, downloaded 950, added 175
+Progress: resolved 952, reused 0, downloaded 950, added 176
+Progress: resolved 952, reused 0, downloaded 950, added 182
+Progress: resolved 952, reused 0, downloaded 950, added 185
+Progress: resolved 952, reused 0, downloaded 950, added 199
+Progress: resolved 952, reused 0, downloaded 950, added 212
+Progress: resolved 952, reused 0, downloaded 950, added 219
+Progress: resolved 952, reused 0, downloaded 950, added 230
+Progress: resolved 952, reused 0, downloaded 950, added 240
+Progress: resolved 952, reused 0, downloaded 950, added 253
+Progress: resolved 952, reused 0, downloaded 950, added 271
+Progress: resolved 952, reused 0, downloaded 950, added 285
+Progress: resolved 952, reused 0, downloaded 950, added 310
+Progress: resolved 952, reused 0, downloaded 950, added 318
+Progress: resolved 952, reused 0, downloaded 950, added 328
+Progress: resolved 952, reused 0, downloaded 950, added 341
+Progress: resolved 952, reused 0, downloaded 950, added 359
+Progress: resolved 952, reused 0, downloaded 950, added 366
+Progress: resolved 952, reused 0, downloaded 950, added 380
+Progress: resolved 952, reused 0, downloaded 950, added 390
+Progress: resolved 952, reused 0, downloaded 950, added 397
+Progress: resolved 952, reused 0, downloaded 950, added 399
+Progress: resolved 952, reused 0, downloaded 950, added 400
+Progress: resolved 952, reused 0, downloaded 950, added 401
+Progress: resolved 952, reused 0, downloaded 950, added 403
+Progress: resolved 952, reused 0, downloaded 950, added 406
+Progress: resolved 952, reused 0, downloaded 950, added 413
+Progress: resolved 952, reused 0, downloaded 950, added 414
+Progress: resolved 952, reused 0, downloaded 950, added 418
+Progress: resolved 952, reused 0, downloaded 950, added 424
+Progress: resolved 952, reused 0, downloaded 950, added 430
+Progress: resolved 952, reused 0, downloaded 950, added 438
+Progress: resolved 952, reused 0, downloaded 950, added 446
+Progress: resolved 952, reused 0, downloaded 950, added 453
+Progress: resolved 952, reused 0, downloaded 950, added 465
+Progress: resolved 952, reused 0, downloaded 950, added 472
+Progress: resolved 952, reused 0, downloaded 950, added 477
+Progress: resolved 952, reused 0, downloaded 950, added 484
+Progress: resolved 952, reused 0, downloaded 950, added 489
+Progress: resolved 952, reused 0, downloaded 950, added 492
+Progress: resolved 952, reused 0, downloaded 951, added 495
+Progress: resolved 952, reused 0, downloaded 951, added 503
+Progress: resolved 952, reused 0, downloaded 951, added 508
+Progress: resolved 952, reused 0, downloaded 951, added 518
+Progress: resolved 952, reused 0, downloaded 951, added 525
+Progress: resolved 952, reused 0, downloaded 951, added 532
+Progress: resolved 952, reused 0, downloaded 951, added 539
+Progress: resolved 952, reused 0, downloaded 951, added 551
+Progress: resolved 952, reused 0, downloaded 951, added 559
+Progress: resolved 952, reused 0, downloaded 951, added 576
+Progress: resolved 952, reused 0, downloaded 951, added 588
+Progress: resolved 952, reused 0, downloaded 951, added 595
+Progress: resolved 952, reused 0, downloaded 951, added 599
+Progress: resolved 952, reused 0, downloaded 951, added 600
+Progress: resolved 952, reused 0, downloaded 951, added 601
+Progress: resolved 952, reused 0, downloaded 951, added 602
+Progress: resolved 952, reused 0, downloaded 951, added 604
+Progress: resolved 952, reused 0, downloaded 951, added 605
+Progress: resolved 952, reused 0, downloaded 951, added 607
+Progress: resolved 952, reused 0, downloaded 951, added 613
+Progress: resolved 952, reused 0, downloaded 951, added 616
+Progress: resolved 952, reused 0, downloaded 951, added 625
+Progress: resolved 952, reused 0, downloaded 951, added 631
+Progress: resolved 952, reused 0, downloaded 951, added 637
+Progress: resolved 952, reused 0, downloaded 951, added 643
+Progress: resolved 952, reused 0, downloaded 951, added 652
+Progress: resolved 952, reused 0, downloaded 951, added 658
+Progress: resolved 952, reused 0, downloaded 951, added 665
+Progress: resolved 952, reused 0, downloaded 951, added 671
+Progress: resolved 952, reused 0, downloaded 951, added 678
+Progress: resolved 952, reused 0, downloaded 951, added 681
+Progress: resolved 952, reused 0, downloaded 951, added 684
+Progress: resolved 952, reused 0, downloaded 951, added 685
+Progress: resolved 952, reused 0, downloaded 951, added 686
+Progress: resolved 952, reused 0, downloaded 951, added 688
+Progress: resolved 952, reused 0, downloaded 951, added 694
+Progress: resolved 952, reused 0, downloaded 951, added 703
+Progress: resolved 952, reused 0, downloaded 951, added 711
+Progress: resolved 952, reused 0, downloaded 951, added 722
+Progress: resolved 952, reused 0, downloaded 951, added 732
+Progress: resolved 952, reused 0, downloaded 951, added 737
+Progress: resolved 952, reused 0, downloaded 951, added 740
+Progress: resolved 952, reused 0, downloaded 951, added 745
+Progress: resolved 952, reused 0, downloaded 951, added 748
+Progress: resolved 952, reused 0, downloaded 951, added 749
+Progress: resolved 952, reused 0, downloaded 951, added 757
+Progress: resolved 952, reused 0, downloaded 951, added 761
+Progress: resolved 952, reused 0, downloaded 951, added 766
+Progress: resolved 952, reused 0, downloaded 951, added 773
+Progress: resolved 952, reused 0, downloaded 951, added 780
+Progress: resolved 952, reused 0, downloaded 951, added 784
+Progress: resolved 952, reused 0, downloaded 951, added 789
+Progress: resolved 952, reused 0, downloaded 951, added 793
+Progress: resolved 952, reused 0, downloaded 951, added 802
+Progress: resolved 952, reused 0, downloaded 951, added 809
+Progress: resolved 952, reused 0, downloaded 951, added 814
+Progress: resolved 952, reused 0, downloaded 951, added 825
+Progress: resolved 952, reused 0, downloaded 951, added 831
+Progress: resolved 952, reused 0, downloaded 951, added 837
+Progress: resolved 952, reused 0, downloaded 951, added 844
+Progress: resolved 952, reused 0, downloaded 951, added 851
+Progress: resolved 952, reused 0, downloaded 951, added 856
+Progress: resolved 952, reused 0, downloaded 951, added 862
+Progress: resolved 952, reused 0, downloaded 951, added 870
+Progress: resolved 952, reused 0, downloaded 951, added 880
+Progress: resolved 952, reused 0, downloaded 951, added 889
+Progress: resolved 952, reused 0, downloaded 951, added 897
+Progress: resolved 952, reused 0, downloaded 951, added 908
+Progress: resolved 952, reused 0, downloaded 951, added 914
+Progress: resolved 952, reused 0, downloaded 951, added 919
+Progress: resolved 952, reused 0, downloaded 951, added 922
+Progress: resolved 952, reused 0, downloaded 951, added 924
+Progress: resolved 952, reused 0, downloaded 951, added 925
+Progress: resolved 952, reused 0, downloaded 951, added 927
+Progress: resolved 952, reused 0, downloaded 951, added 929
+Progress: resolved 952, reused 0, downloaded 951, added 931
+Progress: resolved 952, reused 0, downloaded 951, added 932
+Progress: resolved 952, reused 0, downloaded 951, added 933
+Progress: resolved 952, reused 0, downloaded 951, added 934
+Progress: resolved 952, reused 0, downloaded 951, added 935
+Progress: resolved 952, reused 0, downloaded 951, added 936
+Progress: resolved 952, reused 0, downloaded 951, added 937
+Progress: resolved 952, reused 0, downloaded 951, added 938
+Progress: resolved 952, reused 0, downloaded 951, added 939
+Progress: resolved 952, reused 0, downloaded 951, added 940
+Progress: resolved 952, reused 0, downloaded 951, added 941
+Progress: resolved 952, reused 0, downloaded 951, added 942
+Progress: resolved 952, reused 0, downloaded 951, added 943
+Progress: resolved 952, reused 0, downloaded 951, added 944
+Progress: resolved 952, reused 0, downloaded 951, added 945
+Progress: resolved 952, reused 0, downloaded 951, added 946
+Progress: resolved 952, reused 0, downloaded 951, added 947
+Progress: resolved 952, reused 0, downloaded 951, added 948
+Progress: resolved 952, reused 0, downloaded 951, added 949
+Progress: resolved 952, reused 0, downloaded 951, added 950
+Progress: resolved 952, reused 0, downloaded 951, added 951
+Progress: resolved 952, reused 0, downloaded 951, added 952
+Progress: resolved 952, reused 0, downloaded 951, added 952, done
+.../node_modules/@scarf/scarf postinstall$ node ./report.js
+.../esbuild@0.27.7/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.0/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.27.1/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.27.7/node_modules/esbuild postinstall: Done
+.../esbuild@0.27.1/node_modules/esbuild postinstall: Done
+.../esbuild@0.28.0/node_modules/esbuild postinstall: Done
+.../node_modules/@scarf/scarf postinstall: Done
+
+dependencies:
++ ep_etherpad-lite 2.6.1 <- src
+
+devDependencies:
++ admin 2.6.1 <- admin
++ docs <- doc
++ ui 0.0.0 <- ui
+
+Done in 5m 35.2s using pnpm v10.28.2
+
+> etherpad@2.6.1 build:etherpad /testbed
+> pnpm --filter admin run build-copy && pnpm --filter ui run build-copy
+
+
+> admin@2.6.1 build-copy /testbed/admin
+> tsc && vite build --outDir ../src/templates/admin --emptyOutDir
+
+rolldown-vite v7.2.10 building client environment for production...
+[2K
+transforming...✓ 1867 modules transformed.
+rendering chunks...
+[vite-plugin-static-copy] Copied 115 items.
+computing gzip size...
+../src/templates/admin/index.html                   0.49 kB │ gzip:   0.30 kB
+../src/templates/admin/assets/index-DwZ3F4vj.css   10.93 kB │ gzip:   3.16 kB
+../src/templates/admin/assets/index-DDXqewfz.js   491.75 kB │ gzip: 156.95 kB
+✓ built in 6.00s
+
+> ui@0.0.0 build-copy /testbed/ui
+> tsc && vite build --outDir ../src/static/oidc --emptyOutDir
+
+rolldown-vite v7.2.10 building client environment for production...
+[2K
+transforming...✓ 6 modules transformed.
+rendering chunks...
+computing gzip size...
+../src/static/oidc/consent.html               1.00 kB │ gzip: 0.48 kB
+../src/static/oidc/login.html                 2.60 kB │ gzip: 1.02 kB
+../src/static/oidc/assets/style-hm1c3FuG.css  1.56 kB │ gzip: 0.73 kB
+../src/static/oidc/assets/main-Da9Sq9QV.js    0.14 kB │ gzip: 0.14 kB
+../src/static/oidc/assets/style-DoihaM0L.js   0.69 kB │ gzip: 0.39 kB
+../src/static/oidc/assets/nested-DFGm_Vp6.js  1.04 kB │ gzip: 0.52 kB
+✓ built in 690ms

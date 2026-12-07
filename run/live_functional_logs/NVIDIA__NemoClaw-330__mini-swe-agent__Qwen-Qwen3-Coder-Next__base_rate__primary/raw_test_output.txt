@@ -1,0 +1,5 @@
+  Unknown command: boguscmd
+
+  Run 'nemoclaw help' for usage.
+  Unknown onboard option(s): --non-interactiv
+  Usage: nemoclaw onboard [--non-interactive]

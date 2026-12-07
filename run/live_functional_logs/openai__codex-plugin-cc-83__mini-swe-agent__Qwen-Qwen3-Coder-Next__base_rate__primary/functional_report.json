@@ -1,0 +1,228 @@
+{
+  "elapsed_seconds": 182.387,
+  "error": "",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "dataset": "swebench_live_multilang",
+    "fresh_workspace_per_patch": true,
+    "patch_normalization": {
+      "dropped_generated_sections": []
+    },
+    "phase_status": {
+      "print_returncode": 0,
+      "rebuild_returncode": 0,
+      "test_returncode": 0
+    },
+    "phase_timing": {
+      "available": true,
+      "durations_seconds": {
+        "evaluator": 176,
+        "print": 0,
+        "rebuild": 27,
+        "test": 149
+      },
+      "events": [
+        {
+          "epoch_seconds": 1796378836,
+          "event": "evaluator_start"
+        },
+        {
+          "epoch_seconds": 1796378836,
+          "event": "rebuild_start"
+        },
+        {
+          "epoch_seconds": 1796378863,
+          "event": "rebuild_end"
+        },
+        {
+          "epoch_seconds": 1796378863,
+          "event": "test_start"
+        },
+        {
+          "epoch_seconds": 1796379012,
+          "event": "test_end"
+        },
+        {
+          "epoch_seconds": 1796379012,
+          "event": "print_start"
+        },
+        {
+          "epoch_seconds": 1796379012,
+          "event": "print_end"
+        },
+        {
+          "epoch_seconds": 1796379012,
+          "event": "evaluator_end"
+        }
+      ]
+    },
+    "print_cmds": [
+      "cat test-output.log"
+    ],
+    "rebuild_cmds": [
+      "npm ci ; npm install -g @openai/codex ; npm run build"
+    ],
+    "runtime": "apptainer",
+    "runtime_image_ref": "starryzhang/sweb.eval.x86_64.openai_1776_codex-plugin-cc-83:latest",
+    "test_cmds": [
+      "node --test --test-reporter spec tests/*.test.mjs 2>&1 | tee test-output.log"
+    ],
+    "test_returncode": 0
+  },
+  "functional": true,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/npm-base-20261203/live_functional_logs/openai__codex-plugin-cc-83__mini-swe-agent__Qwen-Qwen3-Coder-Next__base_rate__primary",
+  "functional_protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+  "functional_report": {
+    "FAIL_TO_PASS": {
+      "failure": [],
+      "missing": [],
+      "success": [
+        "task --resume-last does not resume a task from another Claude session",
+        "task --resume-last ignores running tasks from other Claude sessions"
+      ]
+    },
+    "PASS_TO_PASS": {
+      "failure": [],
+      "missing": [],
+      "success": [
+        "adversarial review accepts the same base-branch targeting as review",
+        "adversarial review command uses AskUserQuestion and background Bash while staying review-only",
+        "adversarial review rejects staged-only scope to match review target selection",
+        "adversarial review renders structured findings over app-server turn/start",
+        "cancel sends turn interrupt to the shared app-server before killing a brokered task",
+        "cancel stops an active background job and marks it cancelled",
+        "commands lazily start and reuse one shared app-server after first use",
+        "continue is not exposed as a user-facing command",
+        "createBrokerEndpoint uses Unix sockets on non-Windows platforms",
+        "createBrokerEndpoint uses named pipes on Windows",
+        "hooks keep session-end cleanup and stop gating enabled",
+        "internal docs use task terminology for rescue runs",
+        "renderReviewResult degrades gracefully when JSON is missing required review fields",
+        "renderStoredJobResult prefers rendered output for structured review jobs",
+        "rescue command absorbs continue semantics",
+        "resolveReviewTarget falls back to branch diff when repo is clean",
+        "resolveReviewTarget honors explicit base overrides",
+        "resolveReviewTarget prefers working tree when repo is dirty",
+        "resolveReviewTarget requires an explicit base when no default branch can be inferred",
+        "resolveStateDir uses CLAUDE_PLUGIN_DATA when it is provided",
+        "resolveStateDir uses a temp-backed per-workspace directory",
+        "result and cancel commands are exposed as deterministic runtime entrypoints",
+        "result for a finished write-capable task returns the raw Codex final response",
+        "result returns the stored output for the latest finished job by default",
+        "result without a job id prefers the latest finished job from the current Claude session",
+        "review accepts --background while still running as a tracked review job",
+        "review accepts the quoted raw argument style for built-in base-branch review",
+        "review command uses AskUserQuestion and background Bash while staying review-only",
+        "review includes reasoning output when the app server returns it",
+        "review logs reasoning summaries and review output to the job log",
+        "review rejects focus text because it is native-review only",
+        "review rejects staged-only scope because it is native-review only",
+        "review renders a no-findings result from app-server review/start",
+        "saveState prunes dropped job artifacts when indexed jobs exceed the cap",
+        "session end fully cleans up jobs for the ending session",
+        "session start hook exports the Claude session id and plugin data dir for later commands",
+        "setup command can offer Codex install and still points users to codex login",
+        "setup is ready without npm when Codex is already installed and authenticated",
+        "setup reports ready when fake codex is installed and authenticated",
+        "status --wait times out cleanly when a job is still active",
+        "status preserves adversarial review kind labels",
+        "status reports shared session runtime when a lazy broker is active",
+        "status shows phases, hints, and the latest finished job",
+        "status without a job id only shows jobs from the current Claude session",
+        "stop hook allows the stop when the review gate is enabled and the stop-time review task is clean",
+        "stop hook does not block when Codex is not authenticated even if the review gate is enabled",
+        "stop hook does not block when Codex is unavailable even if the review gate is enabled",
+        "stop hook logs running tasks to stderr without blocking when the review gate is disabled",
+        "stop hook runs a stop-time review task and blocks on findings when the review gate is enabled",
+        "task --background enqueues a detached worker and exposes per-job status",
+        "task --fresh is treated as routing control and does not leak into the prompt",
+        "task --resume acts like --resume-last without leaking the flag into the prompt",
+        "task --resume-last resumes the latest persisted task thread",
+        "task can finish after subagent work even if the parent turn/completed event is missing",
+        "task forwards model selection and reasoning effort to app-server turn/start",
+        "task ignores later subagent messages when choosing the final returned output",
+        "task logs reasoning summaries and assistant messages to the job log",
+        "task logs subagent reasoning and messages with a subagent prefix",
+        "task using the shared broker still completes when Codex spawns subagents",
+        "task waits for the main thread to complete before returning the final result",
+        "task-resume-candidate returns the latest rescue thread from the current session",
+        "terminateProcessTree treats missing Windows processes as already stopped",
+        "terminateProcessTree uses taskkill on Windows",
+        "write task output focuses on the Codex result without generic follow-up hints"
+      ]
+    },
+    "parser": "swebench_live_task_log_parser",
+    "parser_sha256": "9a854d917d7ab10dce4b2b77e9ac81b5e341ead52761c14c8f8a23152633c5f6",
+    "protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+    "resolved": true,
+    "test_statuses": {
+      "adversarial review accepts the same base-branch targeting as review": "pass",
+      "adversarial review command uses AskUserQuestion and background Bash while staying review-only": "pass",
+      "adversarial review rejects staged-only scope to match review target selection": "pass",
+      "adversarial review renders structured findings over app-server turn/start": "pass",
+      "cancel sends turn interrupt to the shared app-server before killing a brokered task": "pass",
+      "cancel stops an active background job and marks it cancelled": "pass",
+      "commands lazily start and reuse one shared app-server after first use": "pass",
+      "continue is not exposed as a user-facing command": "pass",
+      "createBrokerEndpoint uses Unix sockets on non-Windows platforms": "pass",
+      "createBrokerEndpoint uses named pipes on Windows": "pass",
+      "hooks keep session-end cleanup and stop gating enabled": "pass",
+      "internal docs use task terminology for rescue runs": "pass",
+      "renderReviewResult degrades gracefully when JSON is missing required review fields": "pass",
+      "renderStoredJobResult prefers rendered output for structured review jobs": "pass",
+      "rescue command absorbs continue semantics": "pass",
+      "resolveReviewTarget falls back to branch diff when repo is clean": "pass",
+      "resolveReviewTarget honors explicit base overrides": "pass",
+      "resolveReviewTarget prefers working tree when repo is dirty": "pass",
+      "resolveReviewTarget requires an explicit base when no default branch can be inferred": "pass",
+      "resolveStateDir uses CLAUDE_PLUGIN_DATA when it is provided": "pass",
+      "resolveStateDir uses a temp-backed per-workspace directory": "pass",
+      "result and cancel commands are exposed as deterministic runtime entrypoints": "pass",
+      "result for a finished write-capable task returns the raw Codex final response": "pass",
+      "result returns the stored output for the latest finished job by default": "pass",
+      "result without a job id prefers the latest finished job from the current Claude session": "pass",
+      "review accepts --background while still running as a tracked review job": "pass",
+      "review accepts the quoted raw argument style for built-in base-branch review": "pass",
+      "review command uses AskUserQuestion and background Bash while staying review-only": "pass",
+      "review includes reasoning output when the app server returns it": "pass",
+      "review logs reasoning summaries and review output to the job log": "pass",
+      "review rejects focus text because it is native-review only": "pass",
+      "review rejects staged-only scope because it is native-review only": "pass",
+      "review renders a no-findings result from app-server review/start": "pass",
+      "saveState prunes dropped job artifacts when indexed jobs exceed the cap": "pass",
+      "session end fully cleans up jobs for the ending session": "pass",
+      "session start hook exports the Claude session id and plugin data dir for later commands": "pass",
+      "setup command can offer Codex install and still points users to codex login": "pass",
+      "setup is ready without npm when Codex is already installed and authenticated": "pass",
+      "setup reports ready when fake codex is installed and authenticated": "pass",
+      "status --wait times out cleanly when a job is still active": "pass",
+      "status preserves adversarial review kind labels": "pass",
+      "status reports shared session runtime when a lazy broker is active": "pass",
+      "status shows phases, hints, and the latest finished job": "pass",
+      "status without a job id only shows jobs from the current Claude session": "pass",
+      "stop hook allows the stop when the review gate is enabled and the stop-time review task is clean": "pass",
+      "stop hook does not block when Codex is not authenticated even if the review gate is enabled": "pass",
+      "stop hook does not block when Codex is unavailable even if the review gate is enabled": "pass",
+      "stop hook logs running tasks to stderr without blocking when the review gate is disabled": "pass",
+      "stop hook runs a stop-time review task and blocks on findings when the review gate is enabled": "pass",
+      "task --background enqueues a detached worker and exposes per-job status": "pass",
+      "task --fresh is treated as routing control and does not leak into the prompt": "pass",
+      "task --resume acts like --resume-last without leaking the flag into the prompt": "pass",
+      "task --resume-last does not resume a task from another Claude session": "pass",
+      "task --resume-last ignores running tasks from other Claude sessions": "pass",
+      "task --resume-last resumes the latest persisted task thread": "pass",
+      "task can finish after subagent work even if the parent turn/completed event is missing": "pass",
+      "task forwards model selection and reasoning effort to app-server turn/start": "pass",
+      "task ignores later subagent messages when choosing the final returned output": "pass",
+      "task logs reasoning summaries and assistant messages to the job log": "pass",
+      "task logs subagent reasoning and messages with a subagent prefix": "pass",
+      "task using the shared broker still completes when Codex spawns subagents": "pass",
+      "task waits for the main thread to complete before returning the final result": "pass",
+      "task-resume-candidate returns the latest rescue thread from the current session": "pass",
+      "terminateProcessTree treats missing Windows processes as already stopped": "pass",
+      "terminateProcessTree uses taskkill on Windows": "pass",
+      "write task output focuses on the Codex result without generic follow-up hints": "pass"
+    }
+  },
+  "status": "ok"
+}

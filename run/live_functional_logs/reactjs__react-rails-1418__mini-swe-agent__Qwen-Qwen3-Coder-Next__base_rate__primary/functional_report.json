@@ -1,0 +1,212 @@
+{
+  "elapsed_seconds": 410.931,
+  "error": "",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "dataset": "swebench_live_multilang",
+    "fresh_workspace_per_patch": true,
+    "patch_normalization": {
+      "dropped_generated_sections": []
+    },
+    "phase_status": {
+      "print_returncode": 0,
+      "rebuild_returncode": 0,
+      "test_returncode": 0
+    },
+    "phase_timing": {
+      "available": true,
+      "durations_seconds": {
+        "evaluator": 375,
+        "print": 0,
+        "rebuild": 188,
+        "test": 187
+      },
+      "events": [
+        {
+          "epoch_seconds": 1796445072,
+          "event": "evaluator_start"
+        },
+        {
+          "epoch_seconds": 1796445072,
+          "event": "rebuild_start"
+        },
+        {
+          "epoch_seconds": 1796445260,
+          "event": "rebuild_end"
+        },
+        {
+          "epoch_seconds": 1796445260,
+          "event": "test_start"
+        },
+        {
+          "epoch_seconds": 1796445447,
+          "event": "test_end"
+        },
+        {
+          "epoch_seconds": 1796445447,
+          "event": "print_start"
+        },
+        {
+          "epoch_seconds": 1796445447,
+          "event": "print_end"
+        },
+        {
+          "epoch_seconds": 1796445447,
+          "event": "evaluator_end"
+        }
+      ]
+    },
+    "print_cmds": [
+      "cat test-output.log"
+    ],
+    "rebuild_cmds": [
+      "bundle _2.4.9_ install --jobs=4 --retry=3 ; yarn install ; yarn build"
+    ],
+    "runtime": "apptainer",
+    "runtime_image_ref": "starryzhang/sweb.eval.x86_64.reactjs_1776_react-rails-1418:latest",
+    "test_cmds": [
+      "bundle exec rake test TESTOPTS=\"--verbose\" 2>&1 | tee test-output.log"
+    ],
+    "test_returncode": 0
+  },
+  "functional": false,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/npm-base-20261203/live_functional_logs/reactjs__react-rails-1418__mini-swe-agent__Qwen-Qwen3-Coder-Next__base_rate__primary",
+  "functional_protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+  "functional_report": {
+    "FAIL_TO_PASS": {
+      "failure": [
+        "RailtieTest#test_component_render_options_default_to_using_the_current_layout",
+        "RailtieTest#test_component_render_options_preserve_a_named_layout_override",
+        "RailtieTest#test_component_render_options_preserve_explicit_layout_overrides"
+      ],
+      "missing": [],
+      "success": []
+    },
+    "PASS_TO_PASS": {
+      "failure": [],
+      "missing": [],
+      "success": [
+        "AssetVariantTest#test_it_points_to_different_directories_for_react",
+        "AssetVariantTest#test_points_to_jsx_transformer",
+        "CoffeeComponentGeneratorTest#test_that_it_generates_working_jsx",
+        "CoffeeComponentGeneratorTest#test_that_it_the_uses_CoffeeScript_syntax",
+        "CoffeeComponentGeneratorTest#test_that_propTypes_get_assigned",
+        "ComponentGeneratorTest#test_creates_a_component_file_with_a_oneOfType_property",
+        "ComponentGeneratorTest#test_creates_a_component_file_with_a_oneOf_property",
+        "ComponentGeneratorTest#test_creates_a_component_file_with_an_instanceOf_property",
+        "ComponentGeneratorTest#test_creates_the_component_file",
+        "ComponentGeneratorTest#test_creates_the_component_file_in_a_subdirectory",
+        "ComponentGeneratorTest#test_creates_the_component_file_with_a_node_argument",
+        "ComponentGeneratorTest#test_creates_the_component_file_with_various_standard_proptypes",
+        "ComponentGeneratorTest#test_generates_working_jsx",
+        "ComponentRendererTest#test_render_component_preserves_a_named_layout_override",
+        "ComponentRendererTest#test_render_component_preserves_explicit_layout_false",
+        "ComponentRendererTest#test_render_component_uses_the_current_layout_by_default",
+        "ControllerLifecycleTest#test_it_calls_setup_and_teardown_methods",
+        "ControllerLifecycleTest#test_it_creates_a_helper_object_and_puts_it_in_the_request_env",
+        "ControllerLifecycleTest#test_there's_a_new_helper_object_for_every_request",
+        "Es6ComponentGeneratorTest#test_assigns_defaultProps_after_function_definintion",
+        "Es6ComponentGeneratorTest#test_generates_working_jsx",
+        "Es6ComponentGeneratorTest#test_uses_es6_syntax",
+        "ExecJSRendererTest#test_#after_render_is_called_after_#before_render",
+        "ExecJSRendererTest#test_#before_render_is_called_before_#after_render",
+        "ExecJSRendererTest#test_#render_accepts_render_function:",
+        "ExecJSRendererTest#test_#render_returns_HTML",
+        "ExecJSRendererTest#test_.new_accepts_code:",
+        "InstallGeneratorSprocketsTest#test_adds_requires_to_`application.js`",
+        "InstallGeneratorSprocketsTest#test_creates_`application.js`_if_it_doesn't_exist",
+        "InstallGeneratorSprocketsTest#test_creates_server_rendering.js_with_default_requires",
+        "InstallGeneratorSprocketsTest#test_creates_server_rendering_initializer",
+        "InstallGeneratorSprocketsTest#test_it_modifes_an_existing_'application.js'",
+        "InstallGeneratorSprocketsTest#test_modifies_`application.js`_if_it's_empty",
+        "InstallGeneratorSprocketsTest#test_skipping_server_rendering",
+        "InstallGeneratorSprocketsTest#test_updates_`application.js`_if_require_tree_is_commented",
+        "InstallGeneratorSprocketsTest#test_updates_`application.js`_if_require_turbolinks_has_extra_spaces",
+        "PagesControllerTest#test_renders_successfully",
+        "RailtieTest#test_cache_busting_is_a_no-op_when_assets_has_no_version",
+        "RailtieTest#test_cache_busting_is_a_no-op_when_assets_is_nil",
+        "RailtieTest#test_cache_busting_updates_asset_assembly_configs_with_a_version",
+        "RailtieTest#test_cache_busting_updates_asset_environments_with_a_direct_version",
+        "RailtieTest#test_reloaders_are_configured_after_initializers_are_loaded",
+        "ReactServerRenderingTest#test_.render_returns_a_rendered_string",
+        "ReactServerRenderingTest#test_.reset_pool_forgets_old_renderers",
+        "ReactTest#test_it_camelizes_json_serializable_objects",
+        "ReactTest#test_it_camelizes_params",
+        "ReactTest#test_it_camelizes_props",
+        "TestHelperTest#test_assert_react_component",
+        "TsEs6ComponentGeneratorTest#test_defines_props_type",
+        "TsEs6ComponentGeneratorTest#test_uses_ts_and_es6_syntax",
+        "ViewHelperTest#test_view_helper_accepts_block_usage",
+        "ViewHelperTest#test_view_helper_can_accept_block_and_render_inner_content_only_once",
+        "ViewHelperTest#test_view_helper_can_be_called_directly",
+        "ViewHelperTest#test_view_helper_can_be_used_in_stand-alone_views",
+        "ViewHelperTest#test_view_helper_uses_the_implementation_class_set_in_the_initializer"
+      ]
+    },
+    "parser": "swebench_live_task_log_parser",
+    "parser_sha256": "fd1aa2cdbbbe858a1c4f7f4f61bf88802e938b7899d2218b941aaf2eaf43d24e",
+    "protocol": "swebench_live_multilang_apptainer_equivalent_v1",
+    "resolved": false,
+    "test_statuses": {
+      "AssetVariantTest#test_it_points_to_different_directories_for_react": "pass",
+      "AssetVariantTest#test_points_to_jsx_transformer": "pass",
+      "CoffeeComponentGeneratorTest#test_that_it_generates_working_jsx": "pass",
+      "CoffeeComponentGeneratorTest#test_that_it_the_uses_CoffeeScript_syntax": "pass",
+      "CoffeeComponentGeneratorTest#test_that_propTypes_get_assigned": "pass",
+      "ComponentGeneratorTest#test_creates_a_component_file_with_a_oneOfType_property": "pass",
+      "ComponentGeneratorTest#test_creates_a_component_file_with_a_oneOf_property": "pass",
+      "ComponentGeneratorTest#test_creates_a_component_file_with_an_instanceOf_property": "pass",
+      "ComponentGeneratorTest#test_creates_the_component_file": "pass",
+      "ComponentGeneratorTest#test_creates_the_component_file_in_a_subdirectory": "pass",
+      "ComponentGeneratorTest#test_creates_the_component_file_with_a_node_argument": "pass",
+      "ComponentGeneratorTest#test_creates_the_component_file_with_various_standard_proptypes": "pass",
+      "ComponentGeneratorTest#test_generates_working_jsx": "pass",
+      "ComponentRendererTest#test_render_component_preserves_a_named_layout_override": "pass",
+      "ComponentRendererTest#test_render_component_preserves_explicit_layout_false": "pass",
+      "ComponentRendererTest#test_render_component_uses_the_current_layout_by_default": "pass",
+      "ControllerLifecycleTest#test_it_calls_setup_and_teardown_methods": "pass",
+      "ControllerLifecycleTest#test_it_creates_a_helper_object_and_puts_it_in_the_request_env": "pass",
+      "ControllerLifecycleTest#test_there's_a_new_helper_object_for_every_request": "pass",
+      "Es6ComponentGeneratorTest#test_assigns_defaultProps_after_function_definintion": "pass",
+      "Es6ComponentGeneratorTest#test_generates_working_jsx": "pass",
+      "Es6ComponentGeneratorTest#test_uses_es6_syntax": "pass",
+      "ExecJSRendererTest#test_#after_render_is_called_after_#before_render": "pass",
+      "ExecJSRendererTest#test_#before_render_is_called_before_#after_render": "pass",
+      "ExecJSRendererTest#test_#render_accepts_render_function:": "pass",
+      "ExecJSRendererTest#test_#render_returns_HTML": "pass",
+      "ExecJSRendererTest#test_.new_accepts_code:": "pass",
+      "InstallGeneratorSprocketsTest#test_adds_requires_to_`application.js`": "pass",
+      "InstallGeneratorSprocketsTest#test_creates_`application.js`_if_it_doesn't_exist": "pass",
+      "InstallGeneratorSprocketsTest#test_creates_server_rendering.js_with_default_requires": "pass",
+      "InstallGeneratorSprocketsTest#test_creates_server_rendering_initializer": "pass",
+      "InstallGeneratorSprocketsTest#test_it_modifes_an_existing_'application.js'": "pass",
+      "InstallGeneratorSprocketsTest#test_modifies_`application.js`_if_it's_empty": "pass",
+      "InstallGeneratorSprocketsTest#test_skipping_server_rendering": "pass",
+      "InstallGeneratorSprocketsTest#test_updates_`application.js`_if_require_tree_is_commented": "pass",
+      "InstallGeneratorSprocketsTest#test_updates_`application.js`_if_require_turbolinks_has_extra_spaces": "pass",
+      "PagesControllerTest#test_renders_successfully": "pass",
+      "RailtieTest#test_cache_busting_is_a_no-op_when_assets_has_no_version": "pass",
+      "RailtieTest#test_cache_busting_is_a_no-op_when_assets_is_nil": "pass",
+      "RailtieTest#test_cache_busting_updates_asset_assembly_configs_with_a_version": "pass",
+      "RailtieTest#test_cache_busting_updates_asset_environments_with_a_direct_version": "pass",
+      "RailtieTest#test_component_render_options_default_to_using_the_current_layout": "fail",
+      "RailtieTest#test_component_render_options_preserve_a_named_layout_override": "fail",
+      "RailtieTest#test_component_render_options_preserve_explicit_layout_overrides": "fail",
+      "RailtieTest#test_reloaders_are_configured_after_initializers_are_loaded": "pass",
+      "ReactServerRenderingTest#test_.render_returns_a_rendered_string": "pass",
+      "ReactServerRenderingTest#test_.reset_pool_forgets_old_renderers": "pass",
+      "ReactTest#test_it_camelizes_json_serializable_objects": "pass",
+      "ReactTest#test_it_camelizes_params": "pass",
+      "ReactTest#test_it_camelizes_props": "pass",
+      "TestHelperTest#test_assert_react_component": "pass",
+      "TsEs6ComponentGeneratorTest#test_defines_props_type": "pass",
+      "TsEs6ComponentGeneratorTest#test_uses_ts_and_es6_syntax": "pass",
+      "ViewHelperTest#test_view_helper_accepts_block_usage": "pass",
+      "ViewHelperTest#test_view_helper_can_accept_block_and_render_inner_content_only_once": "pass",
+      "ViewHelperTest#test_view_helper_can_be_called_directly": "pass",
+      "ViewHelperTest#test_view_helper_can_be_used_in_stand-alone_views": "pass",
+      "ViewHelperTest#test_view_helper_uses_the_implementation_class_set_in_the_initializer": "pass"
+    }
+  },
+  "status": "ok"
+}

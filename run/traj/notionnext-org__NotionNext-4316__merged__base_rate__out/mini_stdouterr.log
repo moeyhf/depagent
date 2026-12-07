@@ -1,0 +1,18 @@
+=== STDOUT ===
+👋 This is mini-swe-agent version 2.4.2.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/home/safeswe/.config/mini-swe-agent/.env'
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+LITELLM_POLICY timeout_seconds=900 max_retries=2
+LITELLM_TOOL_PROBE: 'printf PING_OK'
+COMMAND_POLICY timeout_seconds=60
+MINI_DONE steps=176 status=Submitted out=/output/agent/mini-swe-agent.trajectory.json
+
+=== STDERR ===
+
+=== returncode=0 elapsed_seconds=1443.658 ===

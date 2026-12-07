@@ -1,0 +1,19 @@
+diff --git a/lib/react/rails/railtie.rb b/lib/react/rails/railtie.rb
+index 90e856a..d339ca1 100644
+--- a/lib/react/rails/railtie.rb
++++ b/lib/react/rails/railtie.rb
+@@ -66,7 +66,14 @@ module React
+         ActionController::Renderers.add :component do |component_name, options|
+           renderer = ::React::Rails::ControllerRenderer.new(controller: self)
+           html = renderer.call(component_name, options)
++          
++          # In Rails 8+, when :inline is in the options and :layout is not,
++          # layouts are not included by default. We need to explicitly pass the layout.
++          # See: https://github.com/rails/rails/commit/42d75ed3a8b96ee4610601ecde7c40e9d65e003f
+           render_options = options.merge(inline: html)
++          # If :layout is not in options, add :layout => :default to ensure the layout is applied
++          render_options = render_options.merge(layout: :default) unless render_options.key?(:layout)
++          
+           render(render_options)
+         end
+       end

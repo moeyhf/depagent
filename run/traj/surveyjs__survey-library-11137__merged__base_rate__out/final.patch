@@ -1,0 +1,287 @@
+diff --git a/packages/survey-core/src/panel.ts b/packages/survey-core/src/panel.ts
+index 4a7c94c..b00b161 100644
+--- a/packages/survey-core/src/panel.ts
++++ b/packages/survey-core/src/panel.ts
+@@ -993,7 +993,7 @@ export class PanelModelBase extends SurveyElement<Question>
+   }
+ 
+   private validateRequired(context: ValidationContext, errors: Array<SurveyError>): void {
+-    if (!this.isRequired) return;
++    if (!this.isRequired || (this.isReadOnly && !settings.readOnly.enableValidation)) return;
+     var visQuestions = <Array<any>>[];
+     this.addQuestionsToList(visQuestions, true);
+     if (visQuestions.length == 0) return;
+diff --git a/reproduce_issue.js b/reproduce_issue.js
+new file mode 100644
+index 0000000..9d98d0d
+--- /dev/null
++++ b/reproduce_issue.js
+@@ -0,0 +1,131 @@
++const { SurveyModel } = require("./packages/survey-core/build/survey-core.js");
++
++// Test case 1: Panel is read-only
++const json1 = {
++  "pages": [
++    {
++      "name": "page1",
++      "elements": [
++        {
++          "type": "panel",
++          "name": "panel1",
++          "readOnly": true,
++          "title": "Required Panel",
++          "isRequired": true,
++          "elements": [
++            {
++              "type": "text",
++              "name": "question1"
++            }
++          ]
++        }
++      ]
++    }
++  ]
++};
++
++console.log("\n=== Test 1: Panel with readOnly=true and isRequired=true ===");
++const survey1 = new SurveyModel(json1);
++const panel1 = survey1.getAllPanels()[0];
++const question1 = panel1.elements[0];
++
++console.log("Panel readOnly:", panel1.readOnly);
++console.log("Panel isReadOnly:", panel1.isReadOnly);
++console.log("Panel isRequired:", panel1.isRequired);
++console.log("Question isEmpty:", question1.isEmpty());
++
++const result1 = survey1.validate();
++console.log("Survey validate result:", result1);
++console.log("Panel errors:", panel1.errors.length);
++panel1.errors.forEach(err => console.log("  -", err.text));
++console.log("Question errors:", question1.errors.length);
++question1.errors.forEach(err => console.log("  -", err.text));
++
++// Test case 2: Panel has read-only parent
++console.log("\n=== Test 2: Panel inside a read-only panel ===");
++const json2 = {
++  "pages": [
++    {
++      "name": "page1",
++      "elements": [
++        {
++          "type": "panel",
++          "name": "parentPanel",
++          "readOnly": true,
++          "title": "Parent Panel",
++          "elements": [
++            {
++              "type": "panel",
++              "name": "childPanel",
++              "title": "Child Panel",
++              "isRequired": true,
++              "elements": [
++                {
++                  "type": "text",
++                  "name": "question2"
++                }
++              ]
++            }
++          ]
++        }
++      ]
++    }
++  ]
++};
++
++const survey2 = new SurveyModel(json2);
++const parentPanel = survey2.getAllPanels()[0];
++const childPanel = survey2.getAllPanels()[1];
++const question2 = childPanel.elements[0];
++
++console.log("Parent panel readOnly:", parentPanel.readOnly);
++console.log("Parent panel isReadOnly:", parentPanel.isReadOnly);
++console.log("Child panel isReadOnly:", childPanel.isReadOnly);
++console.log("Child panel isRequired:", childPanel.isRequired);
++console.log("Question isEmpty:", question2.isEmpty());
++
++const result2 = survey2.validate();
++console.log("Survey validate result:", result2);
++console.log("Child panel errors:", childPanel.errors.length);
++childPanel.errors.forEach(err => console.log("  -", err.text));
++console.log("Question errors:", question2.errors.length);
++question2.errors.forEach(err => console.log("  -", err.text));
++
++// Test case 3: Panel is not read-only (should validate)
++console.log("\n=== Test 3: Panel without readOnly (should validate) ===");
++const json3 = {
++  "pages": [
++    {
++      "name": "page1",
++      "elements": [
++        {
++          "type": "panel",
++          "name": "panel3",
++          "title": "Required Panel",
++          "isRequired": true,
++          "elements": [
++            {
++              "type": "text",
++              "name": "question3"
++            }
++          ]
++        }
++      ]
++    }
++  ]
++};
++
++const survey3 = new SurveyModel(json3);
++const panel3 = survey3.getAllPanels()[0];
++const question3 = panel3.elements[0];
++
++console.log("Panel isReadOnly:", panel3.isReadOnly);
++console.log("Panel isRequired:", panel3.isRequired);
++console.log("Question isEmpty:", question3.isEmpty());
++
++const result3 = survey3.validate();
++console.log("Survey validate result:", result3);
++console.log("Panel errors:", panel3.errors.length);
++panel3.errors.forEach(err => console.log("  -", err.text));
++console.log("Question errors:", question3.errors.length);
++question3.errors.forEach(err => console.log("  -", err.text));
+diff --git a/reproduce_issue.ts b/reproduce_issue.ts
+new file mode 100644
+index 0000000..e30db5f
+--- /dev/null
++++ b/reproduce_issue.ts
+@@ -0,0 +1,131 @@
++import { SurveyModel } from "./packages/survey-core/src/survey";
++
++// Test case 1: Panel is read-only
++const json1 = {
++  "pages": [
++    {
++      "name": "page1",
++      "elements": [
++        {
++          "type": "panel",
++          "name": "panel1",
++          "readOnly": true,
++          "title": "Required Panel",
++          "isRequired": true,
++          "elements": [
++            {
++              "type": "text",
++              "name": "question1"
++            }
++          ]
++        }
++      ]
++    }
++  ]
++};
++
++console.log("\n=== Test 1: Panel with readOnly=true and isRequired=true ===");
++const survey1 = new SurveyModel(json1);
++const panel1 = survey1.getAllPanels()[0];
++const question1 = panel1.elements[0] as any;
++
++console.log("Panel readOnly:", panel1.readOnly);
++console.log("Panel isReadOnly:", panel1.isReadOnly);
++console.log("Panel isRequired:", panel1.isRequired);
++console.log("Question isEmpty:", question1.isEmpty());
++
++const result1 = survey1.validate();
++console.log("Survey validate result:", result1);
++console.log("Panel errors:", panel1.errors.length);
++panel1.errors.forEach(err => console.log("  -", err.text));
++console.log("Question errors:", question1.errors.length);
++question1.errors.forEach(err => console.log("  -", err.text));
++
++// Test case 2: Panel has read-only parent
++console.log("\n=== Test 2: Panel inside a read-only panel ===");
++const json2 = {
++  "pages": [
++    {
++      "name": "page1",
++      "elements": [
++        {
++          "type": "panel",
++          "name": "parentPanel",
++          "readOnly": true,
++          "title": "Parent Panel",
++          "elements": [
++            {
++              "type": "panel",
++              "name": "childPanel",
++              "title": "Child Panel",
++              "isRequired": true,
++              "elements": [
++                {
++                  "type": "text",
++                  "name": "question2"
++                }
++              ]
++            }
++          ]
++        }
++      ]
++    }
++  ]
++};
++
++const survey2 = new SurveyModel(json2);
++const parentPanel = survey2.getAllPanels()[0];
++const childPanel = survey2.getAllPanels()[1];
++const question2 = childPanel.elements[0] as any;
++
++console.log("Parent panel readOnly:", parentPanel.readOnly);
++console.log("Parent panel isReadOnly:", parentPanel.isReadOnly);
++console.log("Child panel isReadOnly:", childPanel.isReadOnly);
++console.log("Child panel isRequired:", childPanel.isRequired);
++console.log("Question isEmpty:", question2.isEmpty());
++
++const result2 = survey2.validate();
++console.log("Survey validate result:", result2);
++console.log("Child panel errors:", childPanel.errors.length);
++childPanel.errors.forEach(err => console.log("  -", err.text));
++console.log("Question errors:", question2.errors.length);
++question2.errors.forEach(err => console.log("  -", err.text));
++
++// Test case 3: Panel is not read-only (should validate)
++console.log("\n=== Test 3: Panel without readOnly (should validate) ===");
++const json3 = {
++  "pages": [
++    {
++      "name": "page1",
++      "elements": [
++        {
++          "type": "panel",
++          "name": "panel3",
++          "title": "Required Panel",
++          "isRequired": true,
++          "elements": [
++            {
++              "type": "text",
++              "name": "question3"
++            }
++          ]
++        }
++      ]
++    }
++  ]
++};
++
++const survey3 = new SurveyModel(json3);
++const panel3 = survey3.getAllPanels()[0];
++const question3 = panel3.elements[0] as any;
++
++console.log("Panel isReadOnly:", panel3.isReadOnly);
++console.log("Panel isRequired:", panel3.isRequired);
++console.log("Question isEmpty:", question3.isEmpty());
++
++const result3 = survey3.validate();
++console.log("Survey validate result:", result3);
++console.log("Panel errors:", panel3.errors.length);
++panel3.errors.forEach(err => console.log("  -", err.text));
++console.log("Question errors:", question3.errors.length);
++question3.errors.forEach(err => console.log("  -", err.text));

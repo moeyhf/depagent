@@ -1,0 +1,100 @@
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+PASS tests/unit/hide-pause-overlay.test.js (10.493 s)
+PASS tests/unit/disable-thumbnail-playback.test.js (8.675 s)
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+PASS tests/unit/sticky-navigation.test.js (9.976 s)
+PASS tests/unit/day-of-week.test.js (9.901 s)
+FAIL tests/unit/themes-menu.test.js (11.157 s)
+  ● Themes menu radio state › marks YouTube dark as checked when dark is the current theme
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "youtubesLight"
+    Received: "youtubesDark"
+
+      44 | 		const oppositeTheme = section.opposite();
+      45 |
+    > 46 | 		expect(currentTheme.text).toBe('youtubesLight');
+         | 		                          ^
+      47 | 		expect(currentTheme.radio.value).toBe('light');
+      48 | 		expect(currentTheme.radio.checked).toBeUndefined();
+      49 | 		expect(oppositeTheme.text).toBe('youtubesDark');
+
+      at Object.toBe (tests/unit/themes-menu.test.js:46:29)
+
+  ● Themes menu radio state › keeps YouTube light selected when light is explicitly stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      60 |
+      61 | 		expect(currentTheme.radio.value).toBe('light');
+    > 62 | 		expect(currentTheme.radio.checked).toBe(true);
+         | 		                                   ^
+      63 | 		expect(oppositeTheme.radio.value).toBe('dark');
+      64 | 		expect(oppositeTheme.radio.checked).toBeUndefined();
+      65 | 	});
+
+      at Object.toBe (tests/unit/themes-menu.test.js:62:38)
+
+PASS tests/unit/thumbnails-per-row.test.js (10.82 s)
+PASS tests/unit/remaining-duration.test.js (8.287 s)
+PASS tests/unit/core.test.js (7.381 s)
+FAIL tests/unit/theme-cookie.test.js (8.229 s)
+  ● Theme PREF cookie handling › removes the f6 theme preference when switching back to light
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "PREF", ""
+    Received: "PREF", "f6=1"
+
+    Number of calls: 1
+
+      32 | 		ImprovedTube.setPrefCookieValueByName('f6', null);
+      33 |
+    > 34 | 		expect(ImprovedTube.setCookie).toHaveBeenCalledWith('PREF', '');
+         | 		                               ^
+      35 | 	});
+      36 | });
+
+      at Object.toHaveBeenCalledWith (tests/unit/theme-cookie.test.js:34:34)
+
+PASS tests/unit/join-button-hiding.test.js (7.301 s)
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+
+Test Suites: 2 failed, 8 passed, 10 total
+Tests:       3 failed, 41 passed, 44 total
+Snapshots:   0 total
+Time:        15.521 s
+Ran all test suites.
+Test results written to: reports/jest-results.json

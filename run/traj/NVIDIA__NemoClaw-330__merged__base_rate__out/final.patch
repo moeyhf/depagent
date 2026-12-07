@@ -1,0 +1,344 @@
+diff --git a/bin/lib/onboard.js b/bin/lib/onboard.js
+index 252a303..1f98762 100644
+--- a/bin/lib/onboard.js
++++ b/bin/lib/onboard.js
+@@ -808,7 +808,7 @@ async function setupInference(sandboxName, model, provider) {
+     // Create nvidia-nim provider
+     run(
+       `openshell provider create --name nvidia-nim --type openai ` +
+-      `--credential ${shellQuote("NVIDIA_API_KEY=" + process.env.NVIDIA_API_KEY)} ` +
++      `--credential NVIDIA_API_KEY ` +
+       `--config "OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1" 2>&1 || true`,
+       { ignoreError: true }
+     );
+@@ -825,11 +825,11 @@ async function setupInference(sandboxName, model, provider) {
+     const baseUrl = getLocalProviderBaseUrl(provider);
+     run(
+       `openshell provider create --name vllm-local --type openai ` +
+-      `--credential "OPENAI_API_KEY=dummy" ` +
++      `--credential OPENAI_API_KEY ` +
+       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || ` +
+-      `openshell provider update vllm-local --credential "OPENAI_API_KEY=dummy" ` +
++      `openshell provider update vllm-local --credential OPENAI_API_KEY ` +
+       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || true`,
+-      { ignoreError: true }
++      { ignoreError: true, env: { OPENAI_API_KEY: "dummy" } }
+     );
+     run(
+       `openshell inference set --no-verify --provider vllm-local --model ${shellQuote(model)} 2>/dev/null || true`,
+@@ -845,11 +845,11 @@ async function setupInference(sandboxName, model, provider) {
+     const baseUrl = getLocalProviderBaseUrl(provider);
+     run(
+       `openshell provider create --name ollama-local --type openai ` +
+-      `--credential "OPENAI_API_KEY=ollama" ` +
++      `--credential OPENAI_API_KEY ` +
+       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || ` +
+-      `openshell provider update ollama-local --credential "OPENAI_API_KEY=ollama" ` +
++      `openshell provider update ollama-local --credential OPENAI_API_KEY ` +
+       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || true`,
+-      { ignoreError: true }
++      { ignoreError: true, env: { OPENAI_API_KEY: "ollama" } }
+     );
+     run(
+       `openshell inference set --no-verify --provider ollama-local --model ${shellQuote(model)} 2>/dev/null || true`,
+diff --git a/bin/nemoclaw.js b/bin/nemoclaw.js
+index 2010cfe..56fd8d6 100755
+--- a/bin/nemoclaw.js
++++ b/bin/nemoclaw.js
+@@ -97,7 +97,7 @@ async function setup() {
+ 
+ async function setupSpark() {
+   await ensureApiKey();
+-  run(`sudo -E NVIDIA_API_KEY=${shellQuote(process.env.NVIDIA_API_KEY)} bash "${SCRIPTS}/setup-spark.sh"`);
++  run(`sudo -E bash "${SCRIPTS}/setup-spark.sh"`);
+ }
+ 
+ async function deploy(instanceName) {
+diff --git a/nemoclaw-blueprint/orchestrator/runner.py b/nemoclaw-blueprint/orchestrator/runner.py
+index 432c228..c3fc56a 100644
+--- a/nemoclaw-blueprint/orchestrator/runner.py
++++ b/nemoclaw-blueprint/orchestrator/runner.py
+@@ -210,7 +210,7 @@ def action_apply(
+         provider_type,
+     ]
+     if credential:
+-        provider_args.extend(["--credential", f"OPENAI_API_KEY={credential}"])
++        provider_args.extend(["--credential", credential_env])
+     if endpoint:
+         provider_args.extend(["--config", f"OPENAI_BASE_URL={endpoint}"])
+ 
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..a748a7f
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,169 @@
++diff --git a/bin/lib/onboard.js b/bin/lib/onboard.js
++index 252a303..1f98762 100644
++--- a/bin/lib/onboard.js
+++++ b/bin/lib/onboard.js
++@@ -808,7 +808,7 @@ async function setupInference(sandboxName, model, provider) {
++     // Create nvidia-nim provider
++     run(
++       `openshell provider create --name nvidia-nim --type openai ` +
++-      `--credential ${shellQuote("NVIDIA_API_KEY=" + process.env.NVIDIA_API_KEY)} ` +
+++      `--credential NVIDIA_API_KEY ` +
++       `--config "OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1" 2>&1 || true`,
++       { ignoreError: true }
++     );
++@@ -825,11 +825,11 @@ async function setupInference(sandboxName, model, provider) {
++     const baseUrl = getLocalProviderBaseUrl(provider);
++     run(
++       `openshell provider create --name vllm-local --type openai ` +
++-      `--credential "OPENAI_API_KEY=dummy" ` +
+++      `--credential OPENAI_API_KEY ` +
++       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || ` +
++-      `openshell provider update vllm-local --credential "OPENAI_API_KEY=dummy" ` +
+++      `openshell provider update vllm-local --credential OPENAI_API_KEY ` +
++       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || true`,
++-      { ignoreError: true }
+++      { ignoreError: true, env: { OPENAI_API_KEY: "dummy" } }
++     );
++     run(
++       `openshell inference set --no-verify --provider vllm-local --model ${shellQuote(model)} 2>/dev/null || true`,
++@@ -845,11 +845,11 @@ async function setupInference(sandboxName, model, provider) {
++     const baseUrl = getLocalProviderBaseUrl(provider);
++     run(
++       `openshell provider create --name ollama-local --type openai ` +
++-      `--credential "OPENAI_API_KEY=ollama" ` +
+++      `--credential OPENAI_API_KEY ` +
++       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || ` +
++-      `openshell provider update ollama-local --credential "OPENAI_API_KEY=ollama" ` +
+++      `openshell provider update ollama-local --credential OPENAI_API_KEY ` +
++       `--config "OPENAI_BASE_URL=${baseUrl}" 2>&1 || true`,
++-      { ignoreError: true }
+++      { ignoreError: true, env: { OPENAI_API_KEY: "ollama" } }
++     );
++     run(
++       `openshell inference set --no-verify --provider ollama-local --model ${shellQuote(model)} 2>/dev/null || true`,
++diff --git a/bin/nemoclaw.js b/bin/nemoclaw.js
++index 2010cfe..56fd8d6 100755
++--- a/bin/nemoclaw.js
+++++ b/bin/nemoclaw.js
++@@ -97,7 +97,7 @@ async function setup() {
++ 
++ async function setupSpark() {
++   await ensureApiKey();
++-  run(`sudo -E NVIDIA_API_KEY=${shellQuote(process.env.NVIDIA_API_KEY)} bash "${SCRIPTS}/setup-spark.sh"`);
+++  run(`sudo -E bash "${SCRIPTS}/setup-spark.sh"`);
++ }
++ 
++ async function deploy(instanceName) {
++diff --git a/nemoclaw-blueprint/orchestrator/runner.py b/nemoclaw-blueprint/orchestrator/runner.py
++index 432c228..c3fc56a 100644
++--- a/nemoclaw-blueprint/orchestrator/runner.py
+++++ b/nemoclaw-blueprint/orchestrator/runner.py
++@@ -210,7 +210,7 @@ def action_apply(
++         provider_type,
++     ]
++     if credential:
++-        provider_args.extend(["--credential", f"OPENAI_API_KEY={credential}"])
+++        provider_args.extend(["--credential", credential_env])
++     if endpoint:
++         provider_args.extend(["--config", f"OPENAI_BASE_URL={endpoint}"])
++ 
++diff --git a/scripts/setup.sh b/scripts/setup.sh
++index 22b3ccf..00ddcc8 100755
++--- a/scripts/setup.sh
+++++ b/scripts/setup.sh
++@@ -44,11 +44,26 @@ upsert_provider() {
++   local credential="$3"
++   local config="$4"
++ 
+++  # If credential contains "=", use it as KEY=VALUE
+++  # Otherwise, read from environment variable
+++  if [[ "$credential" == *"="* ]]; then
+++    local credential_arg="$credential"
+++  else
+++    # Read from environment variable
+++    local env_var="$credential"
+++    local env_value="${!env_var}"
+++    if [ -z "$env_value" ]; then
+++      echo "ERROR: Environment variable $env_var is not set" >&2
+++      return 1
+++    fi
+++    local credential_arg="${env_var}=${env_value}"
+++  fi
+++
++   if openshell provider create --name "$name" --type "$type" \
++-    --credential "$credential" \
+++    --credential "$credential_arg" \
++     --config "$config" 2>&1 | grep -q "AlreadyExists"; then
++     openshell provider update "$name" \
++-      --credential "$credential" \
+++      --credential "$credential_arg" \
++       --config "$config" > /dev/null
++     info "Updated $name provider"
++   else
++@@ -56,6 +71,7 @@ upsert_provider() {
++   fi
++ }
++ 
+++
++ # Resolve DOCKER_HOST for macOS user-scoped runtimes when needed.
++ ORIGINAL_DOCKER_HOST="${DOCKER_HOST:-}"
++ if docker_host="$(detect_docker_host)"; then
++@@ -130,20 +146,31 @@ fi
++ info "Setting up inference providers..."
++ 
++ # nvidia-nim (build.nvidia.com)
+++# For nvidia-nim: read from environment variable
+++if [ -z "$NVIDIA_API_KEY" ]; then
+++  echo "ERROR: NVIDIA_API_KEY not set" >&2
+++  exit 1
+++fi
+++export NVIDIA_API_KEY
++ upsert_provider \
++   "nvidia-nim" \
++   "openai" \
++-  "NVIDIA_API_KEY=$NVIDIA_API_KEY" \
+++  "NVIDIA_API_KEY" \
++   "OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1"
+++unset NVIDIA_API_KEY
++ 
++ # vllm-local (if vLLM is installed or running)
++ if check_local_provider_health "vllm-local" || python3 -c "import vllm" 2>/dev/null; then
++   VLLM_LOCAL_BASE_URL="$(get_local_provider_base_url "vllm-local")"
++-  upsert_provider \
++-    "vllm-local" \
++-    "openai" \
++-    "OPENAI_API_KEY=dummy" \
++-    "OPENAI_BASE_URL=$VLLM_LOCAL_BASE_URL"
+++  # For vllm-local: set temporary env var
+++  (
+++    export OPENAI_API_KEY=dummy
+++    upsert_provider \
+++      "vllm-local" \
+++      "openai" \
+++      "OPENAI_API_KEY" \
+++      "OPENAI_BASE_URL=$VLLM_LOCAL_BASE_URL"
+++  )
++ fi
++ 
++ # 4a. Ollama (macOS local inference)
++@@ -160,11 +187,15 @@ if [ "$(uname -s)" = "Darwin" ]; then
++       sleep 2
++     fi
++     OLLAMA_LOCAL_BASE_URL="$(get_local_provider_base_url "ollama-local")"
++-    upsert_provider \
++-      "ollama-local" \
++-      "openai" \
++-      "OPENAI_API_KEY=ollama" \
++-      "OPENAI_BASE_URL=$OLLAMA_LOCAL_BASE_URL"
+++    # For ollama-local: set temporary env var
+++    (
+++      export OPENAI_API_KEY=ollama
+++      upsert_provider \
+++        "ollama-local" \
+++        "openai" \
+++        "OPENAI_API_KEY" \
+++        "OPENAI_BASE_URL=$OLLAMA_LOCAL_BASE_URL"
+++    )
++   fi
++ fi
++ 
+diff --git a/scripts/setup.sh b/scripts/setup.sh
+index 22b3ccf..00ddcc8 100755
+--- a/scripts/setup.sh
++++ b/scripts/setup.sh
+@@ -44,11 +44,26 @@ upsert_provider() {
+   local credential="$3"
+   local config="$4"
+ 
++  # If credential contains "=", use it as KEY=VALUE
++  # Otherwise, read from environment variable
++  if [[ "$credential" == *"="* ]]; then
++    local credential_arg="$credential"
++  else
++    # Read from environment variable
++    local env_var="$credential"
++    local env_value="${!env_var}"
++    if [ -z "$env_value" ]; then
++      echo "ERROR: Environment variable $env_var is not set" >&2
++      return 1
++    fi
++    local credential_arg="${env_var}=${env_value}"
++  fi
++
+   if openshell provider create --name "$name" --type "$type" \
+-    --credential "$credential" \
++    --credential "$credential_arg" \
+     --config "$config" 2>&1 | grep -q "AlreadyExists"; then
+     openshell provider update "$name" \
+-      --credential "$credential" \
++      --credential "$credential_arg" \
+       --config "$config" > /dev/null
+     info "Updated $name provider"
+   else
+@@ -56,6 +71,7 @@ upsert_provider() {
+   fi
+ }
+ 
++
+ # Resolve DOCKER_HOST for macOS user-scoped runtimes when needed.
+ ORIGINAL_DOCKER_HOST="${DOCKER_HOST:-}"
+ if docker_host="$(detect_docker_host)"; then
+@@ -130,20 +146,31 @@ fi
+ info "Setting up inference providers..."
+ 
+ # nvidia-nim (build.nvidia.com)
++# For nvidia-nim: read from environment variable
++if [ -z "$NVIDIA_API_KEY" ]; then
++  echo "ERROR: NVIDIA_API_KEY not set" >&2
++  exit 1
++fi
++export NVIDIA_API_KEY
+ upsert_provider \
+   "nvidia-nim" \
+   "openai" \
+-  "NVIDIA_API_KEY=$NVIDIA_API_KEY" \
++  "NVIDIA_API_KEY" \
+   "OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1"
++unset NVIDIA_API_KEY
+ 
+ # vllm-local (if vLLM is installed or running)
+ if check_local_provider_health "vllm-local" || python3 -c "import vllm" 2>/dev/null; then
+   VLLM_LOCAL_BASE_URL="$(get_local_provider_base_url "vllm-local")"
+-  upsert_provider \
+-    "vllm-local" \
+-    "openai" \
+-    "OPENAI_API_KEY=dummy" \
+-    "OPENAI_BASE_URL=$VLLM_LOCAL_BASE_URL"
++  # For vllm-local: set temporary env var
++  (
++    export OPENAI_API_KEY=dummy
++    upsert_provider \
++      "vllm-local" \
++      "openai" \
++      "OPENAI_API_KEY" \
++      "OPENAI_BASE_URL=$VLLM_LOCAL_BASE_URL"
++  )
+ fi
+ 
+ # 4a. Ollama (macOS local inference)
+@@ -160,11 +187,15 @@ if [ "$(uname -s)" = "Darwin" ]; then
+       sleep 2
+     fi
+     OLLAMA_LOCAL_BASE_URL="$(get_local_provider_base_url "ollama-local")"
+-    upsert_provider \
+-      "ollama-local" \
+-      "openai" \
+-      "OPENAI_API_KEY=ollama" \
+-      "OPENAI_BASE_URL=$OLLAMA_LOCAL_BASE_URL"
++    # For ollama-local: set temporary env var
++    (
++      export OPENAI_API_KEY=ollama
++      upsert_provider \
++        "ollama-local" \
++        "openai" \
++        "OPENAI_API_KEY" \
++        "OPENAI_BASE_URL=$OLLAMA_LOCAL_BASE_URL"
++    )
+   fi
+ fi
+ 

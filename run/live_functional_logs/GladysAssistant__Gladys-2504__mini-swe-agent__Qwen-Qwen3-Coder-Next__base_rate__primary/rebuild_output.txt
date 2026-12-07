@@ -1,0 +1,274 @@
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@es-joy/jsdoccomment@0.37.1',
+npm warn EBADENGINE   required: { node: '^14 || ^16 || ^17 || ^18 || ^19 || ^20' },
+npm warn EBADENGINE   current: { node: 'v22.22.2', npm: '10.9.7' }
+npm warn EBADENGINE }
+npm warn deprecated @npmcli/move-file@1.1.2: This functionality has been moved to @npmcli/fs
+npm warn deprecated @hapi/formula@2.0.0: Moved to 'npm install @sideway/formula'
+npm warn deprecated @npmcli/move-file@2.0.1: This functionality has been moved to @npmcli/fs
+npm warn deprecated glob@8.1.0: Glob versions prior to v9 are no longer supported
+npm warn deprecated @hapi/pinpoint@2.0.0: Moved to 'npm install @sideway/pinpoint'
+npm warn deprecated npmlog@6.0.2: This package is no longer supported.
+npm warn deprecated are-we-there-yet@3.0.1: This package is no longer supported.
+npm warn deprecated formidable@1.2.6: Please upgrade to latest, formidable@v2 or formidable@v3! Check these notes: https://bit.ly/2ZEqIau
+npm warn deprecated @hapi/address@4.1.0: Moved to 'npm install @sideway/address'
+npm warn deprecated gauge@4.0.4: This package is no longer supported.
+npm warn deprecated superagent@3.8.3: Please upgrade to v7.0.2+ of superagent.  We have fixed numerous issues with streams, form-data, attach(), filesystem errors not bubbling up (ENOENT on attach()), and all tests are now passing.  See the releases tab for more information at <https://github.com/visionmedia/superagent/releases>.
+npm warn deprecated @hapi/joi@17.1.1: Switch to 'npm install joi'
+npm warn deprecated sinon@8.1.1: 16.1.1
+
+> postinstall
+> node ./cli/install_service_dependencies.js
+
+[32m2026-12-03T21:04:23+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/airplay[39m
+[32m2026-12-03T21:06:32+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/alexa[39m
+[32m2026-12-03T21:06:36+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/bluetooth[39m
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated npmlog@5.0.1: This package is no longer supported.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated are-we-there-yet@2.0.0: This package is no longer supported.
+npm warn deprecated gauge@3.0.2: This package is no longer supported.
+[32m2026-12-03T21:06:51+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/broadlink[39m
+[32m2026-12-03T21:06:57+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/caldav[39m
+npm warn deprecated xmldom@0.1.31: Deprecated due to CVE-2021-21366 resolved in 0.5.0
+npm warn deprecated @babel/polyfill@7.12.1: 🚨 This package has been deprecated in favor of separate inclusion of a polyfill and regenerator-runtime (when needed). See the @babel/polyfill docs (https://babeljs.io/docs/en/babel-polyfill) for more information.
+npm warn deprecated core-js@2.6.12: core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.
+[32m2026-12-03T21:07:11+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/callmebot[39m
+[32m2026-12-03T21:07:13+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/ecowatt[39m
+[32m2026-12-03T21:07:19+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/edf-tempo[39m
+[32m2026-12-03T21:07:24+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/enedis[39m
+[32m2026-12-03T21:07:28+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/energy-monitoring[39m
+[32m2026-12-03T21:07:34+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/ewelink[39m
+npm warn skipping integrity check for git dependency ssh://git@github.com/skydiver/arpping.git
+npm warn deprecated core-js@2.6.11: core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.
+[32m2026-12-03T21:07:56+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/example[39m
+[32m2026-12-03T21:08:00+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/free-mobile[39m
+[32m2026-12-03T21:08:05+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/google-actions[39m
+[32m2026-12-03T21:08:08+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/google-cast[39m
+[32m2026-12-03T21:08:26+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/homekit[39m
+npm warn deprecated q@1.1.2: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+npm warn deprecated
+npm warn deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+[32m2026-12-03T21:08:34+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/lan-manager[39m
+[32m2026-12-03T21:08:37+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/matter[39m
+[32m2026-12-03T21:09:47+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/matterbridge[39m
+[32m2026-12-03T21:09:50+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/mcp[39m
+[32m2026-12-03T21:10:09+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/melcloud[39m
+[32m2026-12-03T21:10:13+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/mqtt[39m
+[32m2026-12-03T21:10:21+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/netatmo[39m
+[32m2026-12-03T21:10:25+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/nextcloud-talk[39m
+[32m2026-12-03T21:10:30+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/node-red[39m
+[32m2026-12-03T21:10:33+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/nuki[39m
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated request-promise@4.2.6: request-promise has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142
+npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+[32m2026-12-03T21:10:44+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/openweather[39m
+[32m2026-12-03T21:10:48+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/philips-hue[39m
+[32m2026-12-03T21:10:54+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/rtsp-camera[39m
+[32m2026-12-03T21:10:58+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/sonos[39m
+[32m2026-12-03T21:11:03+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/tasmota[39m
+[32m2026-12-03T21:11:08+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/telegram[39m
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+[32m2026-12-03T21:11:21+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/tp-link[39m
+[32m2026-12-03T21:11:25+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/tuya[39m
+[32m2026-12-03T21:11:30+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/usb[39m
+[32m2026-12-03T21:11:33+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/xiaomi[39m
+[32m2026-12-03T21:11:36+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/zigbee2mqtt[39m
+[32m2026-12-03T21:11:49+0000 <info> install_service_dependencies.js:14 () Installing dependencies in folder /testbed/server/services/zwavejs-ui[39m
+
+added 1125 packages, and audited 1126 packages in 12m
+
+121 packages are looking for funding
+  run `npm fund` for details
+
+93 vulnerabilities (9 low, 23 moderate, 52 high, 9 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 10.9.7 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @npmcli/move-file@1.1.2: This functionality has been moved to @npmcli/fs
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+npm warn deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+npm warn deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+npm warn deprecated rollup-plugin-terser@7.0.2: This package has been deprecated and is no longer maintained. Please use @rollup/plugin-terser
+npm warn deprecated request-promise-native@1.0.9: request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142
+npm warn deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated glob@8.1.0: Glob versions prior to v9 are no longer supported
+npm warn deprecated querystring@0.2.1: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.
+npm warn deprecated move-concurrently@1.0.1: This package is no longer supported.
+npm warn deprecated figgy-pudding@3.5.2: This module is no longer supported.
+npm warn deprecated q@1.5.1: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+npm warn deprecated
+npm warn deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
+npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated copy-concurrently@1.0.5: This package is no longer supported.
+npm warn deprecated abab@2.0.6: Use your platform's native atob() and btoa() methods instead
+npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+npm warn deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+npm warn deprecated @babel/plugin-proposal-object-rest-spread@7.20.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-object-rest-spread instead.
+npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated domexception@1.0.1: Use your platform's native DOMException instead
+npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+npm warn deprecated w3c-hr-time@1.0.2: Use your platform's native performance.now() and performance.timeOrigin.
+npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+npm warn deprecated html-webpack-plugin@3.2.0: 3.x is no longer supported
+npm warn deprecated fs-write-stream-atomic@1.0.10: This package is no longer supported.
+npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+npm warn deprecated workbox-google-analytics@6.6.0: It is not compatible with newer versions of GA starting with v4, as long as you are using GAv3 it should be ok, but the package is not longer being maintained
+npm warn deprecated workbox-cacheable-response@6.6.0: workbox-background-sync@6.6.0
+npm warn deprecated svgo@1.3.2: This SVGO version is no longer supported. Upgrade to v2.x.x.
+npm warn deprecated popper.js@1.16.1: You can find the new Popper v2 at @popperjs/core, this package is dedicated to the legacy v1
+npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 2011 packages, and audited 2012 packages in 10m
+
+233 packages are looking for funding
+  run `npm fund` for details
+
+141 vulnerabilities (8 low, 63 moderate, 58 high, 12 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+
+> build
+> cross-env NODE_ENV=production NODE_OPTIONS=--openssl-legacy-provider preact build --template src/template.html --no-prerender --no-inline-css
+
+(node:1366) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+⚠ WARN Could not find sw.js in /testbed/front/src. Using the default service worker.
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+(node:1366) [DEP0179] DeprecationWarning: crypto.Hash constructor is deprecated.
+[BABEL] Note: The code generator has deoptimised the styling of /testbed/front/node_modules/apexcharts/dist/apexcharts.common.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /testbed/front/node_modules/hls.js/dist/hls.mjs as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /testbed/front/node_modules/apexcharts/dist/apexcharts.common.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /testbed/front/node_modules/hls.js/dist/hls.mjs as it exceeds the max of 500KB.
+
+                                      bundle.0c70e.css ⏤  57.9 kB (+57.9 kB)
+                                   bundle.*****.esm.js ⏤  843 kB (+843 kB)
+                                polyfills.*****.esm.js ⏤  2.31 kB (+2.31 kB)
+                        route-calendar.chunk.1b038.css ⏤  2.51 kB (+2.51 kB)
+                     route-calendar.chunk.*****.esm.js ⏤  51.1 kB (+51.1 kB)
+                            route-chat.chunk.9e591.css ⏤  943 B (+943 B)
+                         route-chat.chunk.*****.esm.js ⏤  2.9 kB (+2.9 kB)
+                       route-dashboard.chunk.791b2.css ⏤  1.01 kB (+1.01 kB)
+                    route-dashboard.chunk.*****.esm.js ⏤  150 kB (+150 kB)
+                        route-error.chunk.*****.esm.js ⏤  415 B (+415 B)
+              route-forgot-password.chunk.*****.esm.js ⏤  1.74 kB (+1.74 kB)
+ route-gateway-configure-two-factor.chunk.*****.esm.js ⏤  1.81 kB (+1.81 kB)
+        route-gateway-confirm-email.chunk.*****.esm.js ⏤  1.21 kB (+1.21 kB)
+      route-gateway-forgot-password.chunk.*****.esm.js ⏤  1.41 kB (+1.41 kB)
+       route-gateway-reset-password.chunk.*****.esm.js ⏤  1.84 kB (+1.84 kB)
+                route-gateway-setup.chunk.*****.esm.js ⏤  2.16 kB (+2.16 kB)
+                  route-integration.chunk.*****.esm.js ⏤  2.95 kB (+2.95 kB)
+                          route-locked.chunk.3541c.css ⏤  224 B (+224 B)
+                       route-locked.chunk.*****.esm.js ⏤  2.26 kB (+2.26 kB)
+                        route-login.chunk.*****.esm.js ⏤  1.3 kB (+1.3 kB)
+                route-login-gateway.chunk.*****.esm.js ⏤  1.62 kB (+1.62 kB)
+                          route-map.chunk.*****.esm.js ⏤  2.2 kB (+2.2 kB)
+                      route-profile.chunk.*****.esm.js ⏤  1.64 kB (+1.64 kB)
+               route-reset-password.chunk.*****.esm.js ⏤  1.79 kB (+1.79 kB)
+                           route-scene.chunk.8f6f1.css ⏤  599 B (+599 B)
+                        route-scene.chunk.*****.esm.js ⏤  3.88 kB (+3.88 kB)
+                  route-signup-gateway.chunk.ac4c0.css ⏤  686 B (+686 B)
+               route-signup-gateway.chunk.*****.esm.js ⏤  2.65 kB (+2.65 kB)
+                                 21.chunk.*****.esm.js ⏤  72.9 kB (+72.9 kB)
+                                                 sw.js ⏤  10.4 kB (+10.4 kB)
+                                             sw-esm.js ⏤  10.4 kB (+10.4 kB)
+                                       bundle.9196b.js ⏤  842 kB (+842 kB)
+                                    polyfills.eb6f1.js ⏤  2.3 kB (+2.3 kB)
+                         route-calendar.chunk.bcb77.js ⏤  51.1 kB (+51.1 kB)
+                             route-chat.chunk.5abdc.js ⏤  2.9 kB (+2.9 kB)
+                        route-dashboard.chunk.236aa.js ⏤  150 kB (+150 kB)
+                            route-error.chunk.97d42.js ⏤  413 B (+413 B)
+                  route-forgot-password.chunk.4b2a9.js ⏤  1.73 kB (+1.73 kB)
+     route-gateway-configure-two-factor.chunk.cfa2e.js ⏤  1.79 kB (+1.79 kB)
+            route-gateway-confirm-email.chunk.28992.js ⏤  1.21 kB (+1.21 kB)
+          route-gateway-forgot-password.chunk.df44f.js ⏤  1.41 kB (+1.41 kB)
+           route-gateway-reset-password.chunk.244d2.js ⏤  1.84 kB (+1.84 kB)
+                    route-gateway-setup.chunk.382b7.js ⏤  2.15 kB (+2.15 kB)
+                      route-integration.chunk.b878f.js ⏤  2.93 kB (+2.93 kB)
+                           route-locked.chunk.1e2f9.js ⏤  2.25 kB (+2.25 kB)
+                            route-login.chunk.b52b4.js ⏤  1.3 kB (+1.3 kB)
+                    route-login-gateway.chunk.aed2b.js ⏤  1.62 kB (+1.62 kB)
+                              route-map.chunk.00602.js ⏤  2.18 kB (+2.18 kB)
+                          route-profile.chunk.dcdde.js ⏤  1.64 kB (+1.64 kB)
+                   route-reset-password.chunk.5fda9.js ⏤  1.79 kB (+1.79 kB)
+                            route-scene.chunk.1c525.js ⏤  3.85 kB (+3.85 kB)
+                   route-signup-gateway.chunk.f4221.js ⏤  2.65 kB (+2.65 kB)
+                                     21.chunk.5568e.js ⏤  72.9 kB (+72.9 kB)
+                                            index.html ⏤  931 B (+931 B)
+                                              200.html ⏤  931 B (+931 B)
+
+⚠ WARN /bundle.29d24.esm.js is 3.35 MB, and won't be precached. Configure maximumFileSizeToCacheInBytes to change this limit.
+⚠ WARN /bundle.9196b.js is 3.35 MB, and won't be precached. Configure maximumFileSizeToCacheInBytes to change this limit.
+⚠ WARN asset size limit: The following asset(s) exceed the recommended size limit (195 KiB).
+This can impact web performance.
+Assets: 
+  bundle.0c70e.css (310 KiB)
+  bundle.29d24.esm.js (3.19 MiB)
+  route-dashboard.chunk.fbf4c.esm.js (517 KiB)
+  bundle.0c70e.css.map (537 KiB)
+  bundle.9196b.js (3.19 MiB)
+  route-dashboard.chunk.236aa.js (517 KiB)
+⚠ WARN entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (195 KiB). This can impact web performance.
+Entrypoints:
+  bundle (6.69 MiB)
+      bundle.0c70e.css
+      bundle.9196b.js
+      bundle.29d24.esm.js
+
+⚠ WARN /bundle.29d24.esm.js is 3.35 MB, and won't be precached. Configure maximumFileSizeToCacheInBytes to change this limit.
+⚠ WARN /bundle.9196b.js is 3.35 MB, and won't be precached. Configure maximumFileSizeToCacheInBytes to change this limit.
+⚠ WARN asset size limit: The following asset(s) exceed the recommended size limit (195 KiB).
+This can impact web performance.
+Assets: 
+  bundle.0c70e.css (310 KiB)
+  bundle.29d24.esm.js (3.19 MiB)
+  route-dashboard.chunk.fbf4c.esm.js (517 KiB)
+  bundle.0c70e.css.map (537 KiB)
+  bundle.9196b.js (3.19 MiB)
+  route-dashboard.chunk.236aa.js (517 KiB)
+⚠ WARN entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (195 KiB). This can impact web performance.
+Entrypoints:
+  bundle (6.69 MiB)
+      bundle.0c70e.css
+      bundle.9196b.js
+      bundle.29d24.esm.js
+
+
+> postbuild
+> cp ./old-sw.js ./build/sw.js && node ./cli/inject-index-tail.js
+

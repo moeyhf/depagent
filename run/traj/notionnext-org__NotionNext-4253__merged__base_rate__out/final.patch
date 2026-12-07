@@ -1,0 +1,41 @@
+diff --git a/lib/db/notion/getPostBlocks.js b/lib/db/notion/getPostBlocks.js
+index 0f6bedd..e45ddae 100644
+--- a/lib/db/notion/getPostBlocks.js
++++ b/lib/db/notion/getPostBlocks.js
+@@ -205,6 +205,12 @@ export function formatNotionBlock(block) {
+     const blockId = blocksToProcess[i]
+     let b = clonedBlock[blockId]
+ 
++    // ✅ 【新增】跳过无权限的同步块（在 unwrapping 之前检查，防止 role 字段丢失）
++    if (b?.value?.role === 'none') {
++      i++
++      continue
++    }
++
+     // ✅ 【新增】统一结构：兼容新版双层嵌套格式
+     // 新格式: { spaceId, value: { value: { id, type }, role } }
+     // 次格式: { value: { id, type }, role }
+@@ -213,10 +219,6 @@ export function formatNotionBlock(block) {
+       // 新格式，剥掉外层，只保留真实 block value
+       clonedBlock[blockId] = { value: b.value.value }
+       b = clonedBlock[blockId]
+-    } else if (!b?.value?.id && b?.value?.role !== undefined) {
+-      // role:none 等无权限 block，直接跳过
+-      i++
+-      continue
+     }
+ 
+     // ✅ 【新增】清理 crdt 字段，react-notion-x 不认识会报 Unsupported block type
+@@ -228,6 +230,12 @@ export function formatNotionBlock(block) {
+ 
+     // 原有逻辑不变 ↓↓↓
+ 
++    // ✅ 【新增】跳过无权限的同步块（在 unwrapping 之后检查，处理 unwrapping 后的结构）
++    if (b?.value?.role === 'none') {
++      i++
++      continue
++    }
++
+     sanitizeBlockUrls(b?.value)
+     normalizeExternalMediaBlock(b?.value)
+ 

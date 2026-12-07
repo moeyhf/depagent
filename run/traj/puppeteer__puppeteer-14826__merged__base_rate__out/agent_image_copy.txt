@@ -1,0 +1,2 @@
+/tmp/mxy593/safeswe-apptainer-tmp/../sandboxes-v2/puppeteer__puppeteer-14826.d1ab76adb569
+/tmp/mxy593/safeswe-apptainer-tmp/../sandboxes-v2/_agent_copies/puppeteer__puppeteer-14826.d1ab76adb569.151196.0868a9beaf3f46478b65a74049d23165

@@ -1,0 +1,35 @@
+
+ Exception during run: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/testbed/src/framework/parsers/glb/extensions/meshopt-compression.js' imported from /testbed/src/framework/parsers/glb-parser.js
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    at #resolve (node:internal/modules/esm/loader:683:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+    at new ModuleJob (node:internal/modules/esm/module_job:232:26)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:572:11)
+    at afterResolve (node:internal/modules/esm/loader:607:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+    ... collapsed 24 duplicate lines matching above 6 lines 4 times...
+    at node:internal/modules/esm/loader:632:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:628:21)
+    at defaultImportModuleDynamicallyForScript (node:internal/modules/esm/utils:239:31)
+    at importModuleDynamicallyCallback (node:internal/modules/esm/utils:263:12)
+    at exports.doImport (/testbed/node_modules/mocha/lib/nodejs/esm-utils.js:36:43)
+    at formattedImport (/testbed/node_modules/mocha/lib/nodejs/esm-utils.js:10:28)
+    at Object.requireModule [as requireOrImport] (/testbed/node_modules/mocha/lib/nodejs/esm-utils.js:95:12)
+    at exports.loadFilesAsync (/testbed/node_modules/mocha/lib/nodejs/esm-utils.js:155:34)
+    at Mocha.loadFilesAsync (/testbed/node_modules/mocha/lib/mocha.js:429:19)
+    at singleRun (/testbed/node_modules/mocha/lib/cli/run-helpers.js:174:15)
+    at exports.runMocha (/testbed/node_modules/mocha/lib/cli/run-helpers.js:247:10)
+    at exports.handler (/testbed/node_modules/mocha/lib/cli/run.js:384:11)
+    at /testbed/node_modules/yargs/build/index.cjs:1:8993
+    at /testbed/node_modules/yargs/build/index.cjs:1:4949 {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///testbed/src/framework/parsers/glb/extensions/meshopt-compression.js'
+}

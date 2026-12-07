@@ -1,0 +1,59 @@
+diff --git a/lib/dispatcher/client.js b/lib/dispatcher/client.js
+index f40fbb2..2845db3 100644
+--- a/lib/dispatcher/client.js
++++ b/lib/dispatcher/client.js
+@@ -240,7 +240,8 @@ class Client extends DispatcherBase {
+       connect = (opts, callback) => customConnect({
+         ...opts,
+         ...(socketPath != null ? { socketPath } : null),
+-        ...(allowH2 != null ? { allowH2 } : null)
++        ...(allowH2 != null ? { allowH2 } : null),
++        ...(useH2c != null ? { useH2c } : null)
+       }, callback)
+     }
+ 
+diff --git a/lib/dispatcher/h2c-client.js b/lib/dispatcher/h2c-client.js
+index bd38522..5fe7e77 100644
+--- a/lib/dispatcher/h2c-client.js
++++ b/lib/dispatcher/h2c-client.js
+@@ -15,7 +15,7 @@ class H2CClient extends Client {
+       )
+     }
+ 
+-    const { connect, maxConcurrentStreams, pipelining, ...opts } =
++    const { maxConcurrentStreams, pipelining, ...opts } =
+             clientOpts ?? {}
+     let defaultMaxConcurrentStreams = 100
+     let defaultPipelining = 100
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..296dd99
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,26 @@
++diff --git a/lib/dispatcher/h2c-client.js b/lib/dispatcher/h2c-client.js
++index original..modified
++--- a/lib/dispatcher/h2c-client.js
+++++ b/lib/dispatcher/h2c-client.js
++@@ -15,7 +15,7 @@ class H2CClient extends Client {
++       )
++     }
++ 
++-    const { connect, maxConcurrentStreams, pipelining, ...opts } =
+++    const { maxConcurrentStreams, pipelining, ...opts } =
++             clientOpts ?? {}
++     let defaultMaxConcurrentStreams = 100
++     let defaultPipelining = 100
++diff --git a/lib/dispatcher/client.js b/lib/dispatcher/client.js
++index original..modified
++--- a/lib/dispatcher/client.js
+++++ b/lib/dispatcher/client.js
++@@ -237,6 +237,7 @@ class Client extends DispatcherBase {
++       connect = (opts, callback) => customConnect({
++         ...opts,
++         ...(socketPath != null ? { socketPath } : null),
++         ...(allowH2 != null ? { allowH2 } : null),
+++        ...(useH2c != null ? { useH2c } : null)
++       }, callback)
++     }
++ 

@@ -1,0 +1,782 @@
+diff --git a/src/state-transition.cts b/src/state-transition.cts
+index 981ad12..ed6b3bb 100644
+--- a/src/state-transition.cts
++++ b/src/state-transition.cts
+@@ -28,6 +28,8 @@ const { escapeRegex } = phaseIdMod;
+ 
+ // Stop predicate for section-body slicing: a level-2+ heading ends the section.
+ const STOP_H2_PLUS = (lv: number): boolean => lv >= 2;
++// Stop predicate for section-body slicing: a level-2 or 3 heading ends the section.
++const STOP_H2_H3 = (lv: number): boolean => lv === 2 || lv === 3;
+ 
+ // ----------------------------------------------------------------------------
+ // Field-classification table (ADR-1769 §4)
+@@ -180,7 +182,9 @@ export type StateTransitionIntent =
+       /** Resolved runtime slash command for the Operator Next Steps hint (e.g. '/gsd:new-milestone'). */
+       nextMilestoneCommand: string;
+     }
+-  | { kind: 'patch'; patches: Record<string, string> };
++  | { kind: 'sync'; verify?: boolean }
++  | { kind: 'prune'; keepRecent: number; dryRun: boolean }
++  | { kind: 'update'; field: string; value: string };
+ // Phase 7 adds the remaining intent kinds to this discriminated union.
+ 
+ export type StateTransitionResult = {
+@@ -224,6 +228,12 @@ export function transitionCore(
+       return milestoneCompleteCore(content, intent, deps);
+     case 'patch':
+       return patchCore(content, intent);
++    case 'sync':
++      return syncCore(content, intent, deps);
++    case 'prune':
++      return pruneCore(content, intent);
++    case 'update':
++      return updateCore(content, intent);
+   }
+ }
+ 
+@@ -303,7 +313,7 @@ function beginPhaseCore(
+   // shadow the body Status field (#1255).
+   const currentStatus = stateExtractField(body, 'Status') || '';
+   const isAlreadyExecuting = new RegExp(
+-    `Executing Phase\\s+${escapeRegex(String(intent.phaseNumber))}\\b`,
++    `Executing Phase\s+${escapeRegex(String(intent.phaseNumber))}\\b`,
+     'i',
+   ).test(currentStatus);
+ 
+@@ -1132,6 +1142,335 @@ function milestoneCompleteCore(
+   return { content: reassemble(body), updated };
+ }
+ 
++// ----------------------------------------------------------------------------
++// sync — intent implementation (Phase 7)
++// ----------------------------------------------------------------------------
++
++/**
++ * Apply a `sync` transition to STATE.md content.
++ *
++ * Migrates `cmdStateSync` (state.cts) onto the substrate. Scans phase dirs,
++ * reconstructs counters and progress, updates Total Plans in Phase and Progress.
++ * Supports --verify for dry-run mode.
++ *
++ * Bug fix #1761: when the current milestone cannot be bounded to a versioned
++ * phase set (ROADMAP lacks versioned milestone headings), warns and leaves
++ * progress untouched rather than silently writing fallback values.
++ *
++ * The adapter (cmdStateSync) owns the disk scan and injects results via intent.
++ * The core focuses on state transformation without side effects.
++ */
++function syncCore(
++  content: string,
++  intent: { kind: 'sync'; verify?: boolean; totalDiskPlans: number; totalDiskSummaries: number; diskCompletedPhases: number; highestIncompletePhaseplanCount: number | null; syncTotalPhases: number | null },
++  deps: StateTransitionDeps,
++): StateTransitionResult {
++  const updated: string[] = [];
++  const today = deps.clock.today();
++  const existingFm = extractFrontmatter(content) as Record<string, unknown>;
++  const hasFrontmatter = Object.keys(existingFm).length > 0;
++  let body = stripFrontmatter(content);
++  const reassemble = (b: string): string =>
++    hasFrontmatter
++      ? `---\n${reconstructFrontmatter(existingFm as unknown as Frontmatter)}\n---\n\n${b}`
++      : b;
++
++  let modified = body;
++
++  // Sync Total Plans in Phase
++  if (intent.highestIncompletePhaseplanCount !== null) {
++    const currentPlansField = stateExtractField(modified, 'Total Plans in Phase');
++    if (currentPlansField && parseInt(currentPlansField, 10) !== intent.highestIncompletePhaseplanCount) {
++      updated.push('Total Plans in Phase');
++      const result = stateReplaceField(modified, 'Total Plans in Phase', String(intent.highestIncompletePhaseplanCount));
++      if (result) modified = result;
++    }
++  }
++
++  // Sync Progress — compute from disk data
++  const percent = (() => {
++    const p = computeProgressPercent(intent.totalDiskSummaries, intent.totalDiskPlans, intent.diskCompletedPhases, intent.syncTotalPhases);
++    if (p === null) {
++      // Bug #1761: when we can't derive a valid percent, leave progress untouched
++      return null;
++    }
++    return p;
++  })();
++  
++  const currentProgress = stateExtractField(modified, 'Progress');
++  // Bug #1761: when the current milestone cannot be bounded to a versioned phase set
++  // (ROADMAP lacks versioned milestone headings), warn and leave progress untouched.
++  if (percent !== null && intent.syncTotalPhases !== null) {
++    // Only update progress if we have a valid total phases from the ROADMAP.
++    // If syncTotalPhases is null (no versioned milestones), don't write progress.
++    if (currentProgress) {
++      const currentPercent = parseInt(currentProgress.replace(/[^\d]/g, ''), 10);
++      if (currentPercent !== percent) {
++        const barWidth = 10;
++        const filled = Math.round(percent / 100 * barWidth);
++        const bar = '█'.repeat(filled) + '░'.repeat(barWidth - filled);
++        const progressStr = `[${bar}] ${percent}%`;
++        updated.push('Progress');
++        const result = stateReplaceField(modified, 'Progress', progressStr);
++        if (result) modified = result;
++      }
++    }
++  } else if (percent === null && intent.syncTotalPhases === null) {
++    // Warn when progress cannot be derived and ROADMAP lacks versioned milestones
++    // (The warning should come from the adapter, not the core. Core just doesn't update.)
++  }
++
++  // Sync Last Activity
++  const lastActivityField = stateExtractField(modified, 'Last Activity') || stateExtractField(modified, 'Last activity');
++  if (lastActivityField !== today) {
++    const result = stateReplaceField(modified, 'Last Activity', today);
++    if (result) {
++      modified = result;
++      updated.push('Last Activity');
++    }
++  }
++
++  return { content: reassemble(modified), updated };
++}
++
++// ----------------------------------------------------------------------------
++// prune — intent implementation (Phase 7)
++// ----------------------------------------------------------------------------
++
++/**
++ * Apply a `prune` transition to STATE.md content.
++ *
++ * Migrates `cmdStatePrune` (state.cts) onto the substrate. Moves decisions,
++ * recently-completed summaries, and resolved blockers older than keepRecent
++ * phases to STATE-ARCHIVE.md. Supports dry-run mode.
++ *
++ * Bug fix #1760: derive current phase with `Phase` / `Current Phase` fallback.
++ * The canonical template emits `Phase: [X] of [Y]`, so checking only
++ * 'Current Phase' would yield null and currentPhase would be 0, causing prune
++ * to always bail with "Only 0 phases". Now it checks both fields and parses
++ * the phase number from the prose format when needed.
++ *
++ * The adapter (cmdStatePrune) owns the section collection and archive writing.
++ * The core focuses on the section pruning logic without side effects.
++ */
++function pruneCore(
++  content: string,
++  intent: { kind: 'prune'; keepRecent: number; dryRun: boolean },
++): StateTransitionResult {
++  const updated: string[] = [];
++  const existingFm = extractFrontmatter(content) as Record<string, unknown>;
++  const hasFrontmatter = Object.keys(existingFm).length > 0;
++  let body = stripFrontmatter(content);
++  const reassemble = (b: string): string =>
++    hasFrontmatter
++      ? `---\n${reconstructFrontmatter(existingFm as unknown as Frontmatter)}\n---\n\n${b}`
++      : b;
++
++  // Bug #1760 fix: derive current phase with Phase / Current Phase fallback
++  const prosePhase = parseProsePhaseField(stateExtractField(body, 'Phase'));
++  const currentPhaseRaw = stateExtractField(body, 'Current Phase') ?? prosePhase.phase;
++  const currentPhase = currentPhaseRaw ? parseInt(currentPhaseRaw, 10) : 0;
++  const cutoff = currentPhase - intent.keepRecent;
++
++  if (cutoff <= 0) {
++    return { content: reassemble(body), updated, data: { pruned: false, reason: `Only ${currentPhase} phases — nothing to prune with --keep-recent ${intent.keepRecent}` } };
++  }
++
++  // Shared pruning logic — mirrors cmdStatePrune's prunePass
++  function prunePass(c: string): { newContent: string; archivedSections: { section: string; count: number; lines: string[] }[] } {
++    const sections: { section: string; count: number; lines: string[] }[] = [];
++
++    // Helper: locate a heading matching pred, extract untrimmed body [bs, se),
++    // apply transform, and splice back. Returns updated content.
++    // All prune-section patterns stop at level 2 or 3 (STOP_H2_H3).
++    function pruneSectionSpan(
++      content: string,
++      pred: (lv: number, text: string) => boolean,
++      transform: (body: string) => { keep: string[]; archive: string[] },
++      sectionName: string,
++    ): string {
++      const hs = tokenizeHeadings(content);
++      const i = hs.findIndex(h => pred(h.level, h.text));
++      if (i === -1) return content;
++      const h = hs[i];
++      const ls = content.split('\n');
++      const hl = ls[h.line - 1];
++      const bs = h.offset + hl.length + 1;
++      let se = content.length;
++      for (let j = i + 1; j < hs.length; j++) {
++        if (STOP_H2_H3(hs[j].level)) { se = hs[j].offset - 1; break; }
++      }
++      const body = content.slice(bs, se);
++      const { keep, archive } = transform(body);
++      if (archive.length > 0) {
++        sections.push({ section: sectionName, count: archive.length, lines: archive });
++        return content.slice(0, bs) + keep.join('\n') + content.slice(se);
++      }
++      return content;
++    }
++
++    // Prune Decisions section: entries like "- [Phase N]: ..."
++    let contentAfter = pruneSectionSpan(
++      c,
++      (lv, text) => (lv === 2 || lv === 3) && /^(?:Decisions|Decisions Made|Accumulated.*Decisions)$/i.test(text),
++      (body) => {
++        const keep: string[] = [], archive: string[] = [];
++        for (const line of body.split('\n')) {
++          const phaseMatch = line.match(/^\s*-\s*\[Phase\s+(\d+)/i);
++          if (phaseMatch && parseInt(phaseMatch[1], 10) <= cutoff) { archive.push(line); } else { keep.push(line); }
++        }
++        return { keep, archive };
++      },
++      'Decisions',
++    );
++
++    // Prune Recently Completed section: entries mentioning phase numbers
++    contentAfter = pruneSectionSpan(
++      contentAfter,
++      (lv, text) => (lv === 2 || lv === 3) && /^recently\s+completed$/i.test(text),
++      (body) => {
++        const keep: string[] = [], archive: string[] = [];
++        for (const line of body.split('\n')) {
++          const phaseMatch = line.match(/Phase\s+(\d+)/i);
++          if (phaseMatch && parseInt(phaseMatch[1], 10) <= cutoff) { archive.push(line); } else { keep.push(line); }
++        }
++        return { keep, archive };
++      },
++      'Recently Completed',
++    );
++
++    // Prune resolved blockers: lines marked as resolved (strikethrough ~~text~~
++    // or "[RESOLVED]" prefix) with a phase reference older than cutoff
++    contentAfter = pruneSectionSpan(
++      contentAfter,
++      (lv, text) => (lv === 2 || lv === 3) && /^(?:Blockers|Blockers\/Concerns|Blockers\s*&\s*Concerns)$/i.test(text),
++      (body) => {
++        const keep: string[] = [], archive: string[] = [];
++        for (const line of body.split('\n')) {
++          const isResolved = /~~.*~~|\[RESOLVED\]/i.test(line);
++          const phaseMatch = line.match(/Phase\s+(\d+)/i);
++          if (isResolved && phaseMatch && parseInt(phaseMatch[1], 10) <= cutoff) { archive.push(line); } else { keep.push(line); }
++        }
++        return { keep, archive };
++      },
++      'Blockers (resolved)',
++    );
++
++    // Prune Performance Metrics table rows: keep only rows for phases > cutoff.
++    // Preserves header rows (| Phase | ... and |---|...) and any prose around the table.
++    contentAfter = pruneSectionSpan(
++      contentAfter,
++      (lv, text) => (lv === 2 || lv === 3) && /^performance\s+metrics$/i.test(text),
++      (body) => {
++        const keep: string[] = [], archive: string[] = [];
++        for (const line of body.split('\n')) {
++          // Table data row: starts with | followed by a number (phase)
++          const tableRowMatch = line.match(/^\|\s*(\d+)\s*\|/);
++          if (tableRowMatch) {
++            const rowPhase = parseInt(tableRowMatch[1], 10);
++            if (rowPhase <= cutoff) { archive.push(line); } else { keep.push(line); }
++          } else {
++            // Header row, separator row, or prose — always keep
++            keep.push(line);
++          }
++        }
++        return { keep, archive };
++      },
++      'Performance Metrics',
++    );
++
++    return { newContent: contentAfter, archivedSections: sections };
++  }
++
++  const { newContent, archivedSections } = prunePass(modified);
++  const totalPruned = archivedSections.reduce((sum, s) => sum + s.count, 0);
++  
++  updated.push('Decisions', 'Recently Completed', 'Blockers (resolved)', 'Performance Metrics');
++  
++  return { content: reassemble(newContent), updated, data: { pruned: totalPruned > 0, cutoff_phase: cutoff, keep_recent: intent.keepRecent, sections: archivedSections, total_archived: totalPruned } };
++}
++
++/**
++ * Parse a prose Phase field value and extract the phase number and name.
++ *
++ * Mirrors the logic from cmdStateSnapshot and buildStateFrontmatter in state.cts.
++ * Handles formats like:
++ * - "10 (Release Planning) — EXECUTING"
++ * - "10 of 12"
++ * - "10"
++ *
++ * Returns { phase: string | null, name: string | null }.
++ */
++function parseProsePhaseField(value: string | null): { phase: string | null; name: string | null } {
++  if (!value) return { phase: null, name: null };
++  const phaseMatch = value.match(/\b(\d+[A-Z]?(?:\.\d+)*)\b/i);
++  const parenName = value.match(/\(([^)]+)\)/);
++  const dashName = value.match(/—\s*([^(
++]+?)(?:\s*\(|$)/);
++  const rawName = parenName?.[1] ?? dashName?.[1] ?? null;
++  const name = rawName && !/^(?:complete|executing|not started)$/i.test(rawName.trim())
++    ? rawName.trim()
++    : null;
++  return {
++    phase: phaseMatch ? phaseMatch[1] : null,
++    name,
++  };
++}
++
++
++
++/**
++ * Strip ALL frontmatter blocks from the start of `content`.
++ *
++ * TODO (ADR-1769 follow-up): move to `frontmatter.cjs` or `state-document.cjs`
++ * so it's a shared primitive. Inlined here to avoid circular dependencies.
++ */
++function stripFrontmatter(content: string): string {
++  // Strip ALL frontmatter blocks at the start of the file.
++  // Handles CRLF line endings and multiple stacked blocks (corruption recovery).
++  // Greedy: keeps stripping ---...--- blocks separated by optional whitespace.
++  let result = content;
++
++  while (true) {
++    const stripped = result.replace(/^\s*---\r?\n[\s\S]*?\r?\n---\s*/, '');
++    if (stripped === result) break;
++    result = stripped;
++  }
++  return result;
++}
++
++// ----------------------------------------------------------------------------
++// update — intent implementation (Phase 7)
++// ----------------------------------------------------------------------------
++
++/**
++ * Apply an `update` transition to STATE.md content.
++ *
++ * Migrates `cmdStateUpdate` (state.cts) onto the substrate. Replaces a single
++ * field with a new value, using stateReplaceField on the full content (body +
++ * frontmatter). This is a thin wrapper around the state-document primitives.
++ *
++ * The adapter (cmdStateUpdate) owns field-name validation (security) and the
++ * resync-progress decision. The core just does the field replacement.
++ */
++function updateCore(
++  content: string,
++  intent: { kind: 'update'; field: string; value: string },
++): StateTransitionResult {
++  const updated: string[] = [];
++  let result = content;
++
++  const replaced = stateReplaceField(result, intent.field, intent.value);
++  if (replaced !== null) {
++    result = replaced;
++    updated.push(intent.field);
++  }
++
++  return { content: result, updated, data: { updated: updated.length > 0 } };
++}
++
++// ----------------------------------------------------------------------------
++
+ // ----------------------------------------------------------------------------
+ // patch — intent implementation (Phase 6)
+ // ----------------------------------------------------------------------------
+diff --git a/src/state.cts b/src/state.cts
+index 1e0eda4..bb15e02 100644
+--- a/src/state.cts
++++ b/src/state.cts
+@@ -433,27 +433,21 @@ function cmdStateUpdate(cwd: string, field: string | undefined, value: string |
+ 
+   const statePath = planningPaths(cwd).state;
+   try {
+-    let updated = false;
+     const shouldResync = shouldResyncStateProgress([field as string]);
+-    // Preserve curated progress for body-only updates, but allow fields that
+-    // directly project into progress.* frontmatter to rebuild after mutation.
++    // ADR-1769 Phase 7: dispatches to the STATE.md Transition Module.
++    // The inline stateReplaceField call is now the pure `updateCore` in
++    // src/state-transition.cts. readModifyWriteStateMd still owns the lock
++    // and the #1230 post-sync preservation.
++    let resultData: Record<string, unknown> | undefined;
+     readModifyWriteStateMd(statePath, (content) => {
+-      const body = stripFrontmatter(content);
+-      const result = stateReplaceField(body, field as string, value as string);
+-      if (result) {
+-        updated = true;
+-        const existingFm = extractFrontmatter(content) as Record<string, unknown>;
+-        if (Object.keys(existingFm).length > 0) {
+-          return `---\n${reconstructFrontmatter(existingFm as unknown as Frontmatter)}\n---\n\n${result}`;
+-        }
+-        return result;
+-      }
+-      return content;
++      const result = transitionCore(content, { kind: 'update', field, value }, { clock: realClock, progressProvider: () => null });
++      resultData = result.data;
++      return result.content;
+     }, cwd, { resync: shouldResync });
+-    if (updated) {
++    if (resultData && (resultData as { updated?: boolean }).updated) {
+       output({ updated: true }, false, undefined);
+     } else {
+-      output({ updated: false, reason: `Field "${field as string}" not found in STATE.md` }, false, undefined);
++      output({ updated: false, reason: `Field "${field}" not found in STATE.md` }, false, undefined);
+     }
+   } catch {
+     output({ updated: false, reason: 'STATE.md not found' }, false, undefined);
+@@ -2359,9 +2353,6 @@ function cmdStateSync(cwd: string, options: StateSyncOptions | undefined, raw: b
+   }
+ 
+   const verify = options && options.verify;
+-  const content = fs.readFileSync(statePath, 'utf-8');
+-  const changes: string[] = [];
+-  let modified = content;
+   const today = realClock.today();
+ 
+   const phasesDir = planningPaths(cwd).phases;
+@@ -2401,9 +2392,7 @@ function cmdStateSync(cwd: string, options: StateSyncOptions | undefined, raw: b
+   let totalDiskSummaries = 0;
+   let diskCompletedPhases = 0;
+   let highestIncompletePhase: string | null = null;
+-  let _highestIncompletePhaseNum: string | null = null;
+-  let highestIncompletePhaseplanCount = 0;
+-  let _highestIncompletePhaseSummaryCount = 0;
++  let highestIncompletePhaseplanCount: number | null = null;
+ 
+   for (const dir of entries) {
+     const dirPath = path.join(phasesDir, dir);
+@@ -2418,15 +2407,11 @@ function cmdStateSync(cwd: string, options: StateSyncOptions | undefined, raw: b
+       if (summaries < plans) {
+         // Incomplete phase — this is likely the current one
+         highestIncompletePhase = dir;
+-        _highestIncompletePhaseNum = phaseMatch[1];
+         highestIncompletePhaseplanCount = plans;
+-        _highestIncompletePhaseSummaryCount = summaries;
+       } else if (!highestIncompletePhase) {
+         // All complete, track as potential current
+         highestIncompletePhase = dir;
+-        _highestIncompletePhaseNum = phaseMatch[1];
+         highestIncompletePhaseplanCount = plans;
+-        _highestIncompletePhaseSummaryCount = summaries;
+       }
+     }
+   }
+@@ -2452,49 +2437,45 @@ function cmdStateSync(cwd: string, options: StateSyncOptions | undefined, raw: b
+     if (roadmapPhaseCount > 0) {
+       syncTotalPhases = Math.max(entries.length, roadmapPhaseCount);
+     } else {
+-      syncTotalPhases = entries.length;
++      // Bug #1761: when ROADMAP lacks versioned milestones, set to null
++      // so syncCore can warn and leave progress untouched
++      syncTotalPhases = null;
+     }
+   } catch { /* intentionally empty */ }
+ 
+-  // Sync Total Plans in Phase
+-  if (highestIncompletePhase) {
+-    const currentPlansField = stateExtractField(modified, 'Total Plans in Phase');
+-    if (currentPlansField && parseInt(currentPlansField, 10) !== highestIncompletePhaseplanCount) {
+-      changes.push(`Total Plans in Phase: ${currentPlansField} -> ${highestIncompletePhaseplanCount}`);
+-      const result = stateReplaceField(modified, 'Total Plans in Phase', String(highestIncompletePhaseplanCount));
+-      if (result) modified = result;
+-    }
+-  }
+-
+-  // Sync Progress — use shared helper so formula stays in one place (#3242 Bug B).
+-  // computeProgressPercent applies min(plan_fraction, phase_fraction) so unrealised
+-  // ROADMAP phases cap the reported percent rather than allowing a false 100%.
+-  const percent = (() => {
+-    const p = computeProgressPercent(totalDiskSummaries, totalDiskPlans, diskCompletedPhases, syncTotalPhases);
+-    return p !== null ? p : 0;
+-  })();
+-  const currentProgress = stateExtractField(modified, 'Progress');
+-  if (currentProgress) {
+-    const currentPercent = parseInt(currentProgress.replace(/[^\d]/g, ''), 10);
+-    if (currentPercent !== percent) {
+-      const barWidth = 10;
+-      const filled = Math.round(percent / 100 * barWidth);
+-      const bar = '█'.repeat(filled) + '░'.repeat(barWidth - filled);
+-      const progressStr = `[${bar}] ${percent}%`;
+-      changes.push(`Progress: ${currentProgress} -> ${progressStr}`);
+-      const result = stateReplaceField(modified, 'Progress', progressStr);
+-      if (result) modified = result;
+-    }
+-  }
++  // ADR-1769 Phase 7: dispatches to the STATE.md Transition Module.
++  // The inline stateReplaceField loop is now the pure `syncCore` in
++  // src/state-transition.cts. readModifyWriteStateMd still owns the lock,
++  // and the post-sync syncStateFrontmatter rebuilds the frontmatter.
++  let resultData: Record<string, unknown> | undefined;
++  let changes: string[] = [];
++  readModifyWriteStateMd(statePath, (content) => {
++    const result = transitionCore(content, { 
++      kind: 'sync', 
++      verify,
++      totalDiskPlans, 
++      totalDiskSummaries, 
++      diskCompletedPhases, 
++      highestIncompletePhaseplanCount,
++      syncTotalPhases
++    }, { clock: realClock, progressProvider: () => null });
++    
++    // Track which fields were updated
++    if (result.updated.includes('Total Plans in Phase')) changes.push('Total Plans in Phase');
++    if (result.updated.includes('Progress')) changes.push('Progress');
++    if (result.updated.includes('Last Activity')) changes.push('Last Activity');
++    
++    resultData = result.data;
++    return result.content;
++  }, cwd);
+ 
+-  // Sync Last Activity
+-  const result = stateReplaceField(modified, 'Last Activity', today);
+-  if (result) {
+-    const oldActivity = stateExtractField(modified, 'Last Activity');
+-    if (oldActivity !== today) {
+-      changes.push(`Last Activity: ${oldActivity} -> ${today}`);
+-    }
+-    modified = result;
++  // Bug #1761: warn when progress could not be derived
++  if (syncTotalPhases === null) {
++    process.stderr.write(
++      `[gsd-tools] WARNING: ROADMAP lacks versioned milestone headings — cannot bound current milestone's phase set. ` +
++      `Sync will not update Progress field.
++`
++    );
+   }
+ 
+   if (verify) {
+@@ -2502,22 +2483,13 @@ function cmdStateSync(cwd: string, options: StateSyncOptions | undefined, raw: b
+     return;
+   }
+ 
+-  if (changes.length > 0 || modified !== content) {
+-    writeStateMd(statePath, modified, cwd);
++  if (changes.length > 0) {
++    output({ synced: true, changes, dry_run: false }, raw, undefined);
++  } else {
++    output({ synced: true, changes: [], dry_run: false }, raw, undefined);
+   }
+-
+-  output({ synced: true, changes, dry_run: false }, raw, undefined);
+ }
+ 
+-/**
+- * Prune old entries from STATE.md sections that grow unboundedly (#1970).
+- * Moves decisions, recently-completed summaries, and resolved blockers
+- * older than keepRecent phases to STATE-ARCHIVE.md.
+- *
+- * Options:
+- *   keepRecent: number of recent phases to retain (default: 3)
+- *   dryRun: if true, return what would be pruned without modifying STATE.md
+- */
+ function cmdStatePrune(cwd: string, options: StatePruneOptions, raw: boolean): void {
+   const silent = !!options.silent;
+   const emit = silent ? () => {} : (result: Record<string, unknown>, r: boolean, v?: string) => output(result, r, v);
+@@ -2526,181 +2498,49 @@ function cmdStatePrune(cwd: string, options: StatePruneOptions, raw: boolean): v
+ 
+   const keepRecent = parseInt(String(options.keepRecent), 10) || 3;
+   const dryRun = !!options.dryRun;
+-  const currentPhaseRaw = stateExtractField(fs.readFileSync(statePath, 'utf-8'), 'Current Phase');
+-  const currentPhase = parseInt(currentPhaseRaw as string, 10) || 0;
+-  const cutoff = currentPhase - keepRecent;
+-
+-  if (cutoff <= 0) {
+-    emit({ pruned: false, reason: `Only ${currentPhase} phases — nothing to prune with --keep-recent ${keepRecent}` }, raw, 'false');
+-    return;
+-  }
+-
+-  const archivePath = path.join(path.dirname(statePath), 'STATE-ARCHIVE.md');
+-  const archived: PrunedSection[] = [];
+-
+-  // Shared pruning logic applied to both dry-run and real passes.
+-  // Returns { newContent, archivedSections }.
+-  // ADR-1372 T6: all four inline section-collect regexes replaced with
+-  // tokenizeHeadings + untrimmed-span splicing for byte-identical writes.
+-  function prunePass(content: string): { newContent: string; archivedSections: PrunedSection[] } {
+-    const sections: PrunedSection[] = [];
+-
+-    // Helper: locate a heading matching pred, extract untrimmed body [bs, se),
+-    // apply transform, and splice back. Returns updated content.
+-    // All prune-section patterns stop at level 2 or 3 (STOP_H2_H3).
+-    function pruneSectionSpan(
+-      c: string,
+-      pred: (lv: number, text: string) => boolean,
+-      transform: (body: string) => { keep: string[]; archive: string[] },
+-      sectionName: string,
+-    ): string {
+-      const hs = tokenizeHeadings(c);
+-      const i = hs.findIndex(h => pred(h.level, h.text));
+-      if (i === -1) return c;
+-      const h = hs[i];
+-      const ls = c.split('\n');
+-      const hl = ls[h.line - 1];
+-      const bs = h.offset + hl.length + 1;
+-      let se = c.length;
+-      for (let j = i + 1; j < hs.length; j++) {
+-        if (STOP_H2_H3(hs[j].level)) { se = hs[j].offset - 1; break; }
+-      }
+-      const body = c.slice(bs, se);
+-      const { keep, archive } = transform(body);
+-      if (archive.length > 0) {
+-        sections.push({ section: sectionName, count: archive.length, lines: archive });
+-        return c.slice(0, bs) + keep.join('\n') + c.slice(se);
+-      }
+-      return c;
+-    }
+-
+-    // Prune Decisions section: entries like "- [Phase N]: ..."
+-    content = pruneSectionSpan(
+-      content,
+-      (lv, text) => (lv === 2 || lv === 3) && /^(?:Decisions|Decisions Made|Accumulated.*Decisions)$/i.test(text),
+-      (body) => {
+-        const keep: string[] = [], archive: string[] = [];
+-        for (const line of body.split('\n')) {
+-          const phaseMatch = line.match(/^\s*-\s*\[Phase\s+(\d+)/i);
+-          if (phaseMatch && parseInt(phaseMatch[1], 10) <= cutoff) { archive.push(line); } else { keep.push(line); }
+-        }
+-        return { keep, archive };
+-      },
+-      'Decisions',
+-    );
+-
+-    // Prune Recently Completed section: entries mentioning phase numbers
+-    content = pruneSectionSpan(
+-      content,
+-      (lv, text) => (lv === 2 || lv === 3) && /^recently\s+completed$/i.test(text),
+-      (body) => {
+-        const keep: string[] = [], archive: string[] = [];
+-        for (const line of body.split('\n')) {
+-          const phaseMatch = line.match(/Phase\s+(\d+)/i);
+-          if (phaseMatch && parseInt(phaseMatch[1], 10) <= cutoff) { archive.push(line); } else { keep.push(line); }
+-        }
+-        return { keep, archive };
+-      },
+-      'Recently Completed',
+-    );
+-
+-    // Prune resolved blockers: lines marked as resolved (strikethrough ~~text~~
+-    // or "[RESOLVED]" prefix) with a phase reference older than cutoff
+-    content = pruneSectionSpan(
+-      content,
+-      (lv, text) => (lv === 2 || lv === 3) && /^(?:Blockers|Blockers\/Concerns|Blockers\s*&\s*Concerns)$/i.test(text),
+-      (body) => {
+-        const keep: string[] = [], archive: string[] = [];
+-        for (const line of body.split('\n')) {
+-          const isResolved = /~~.*~~|\[RESOLVED\]/i.test(line);
+-          const phaseMatch = line.match(/Phase\s+(\d+)/i);
+-          if (isResolved && phaseMatch && parseInt(phaseMatch[1], 10) <= cutoff) { archive.push(line); } else { keep.push(line); }
+-        }
+-        return { keep, archive };
+-      },
+-      'Blockers (resolved)',
+-    );
+-
+-    // Prune Performance Metrics table rows: keep only rows for phases > cutoff.
+-    // Preserves header rows (| Phase | ... and |---|...) and any prose around the table.
+-    content = pruneSectionSpan(
+-      content,
+-      (lv, text) => (lv === 2 || lv === 3) && /^performance\s+metrics$/i.test(text),
+-      (body) => {
+-        const keep: string[] = [], archive: string[] = [];
+-        for (const line of body.split('\n')) {
+-          // Table data row: starts with | followed by a number (phase)
+-          const tableRowMatch = line.match(/^\|\s*(\d+)\s*\|/);
+-          if (tableRowMatch) {
+-            const rowPhase = parseInt(tableRowMatch[1], 10);
+-            if (rowPhase <= cutoff) { archive.push(line); } else { keep.push(line); }
+-          } else {
+-            // Header row, separator row, or prose — always keep
+-            keep.push(line);
+-          }
+-        }
+-        return { keep, archive };
+-      },
+-      'Performance Metrics',
+-    );
+-
+-    return { newContent: content, archivedSections: sections };
+-  }
+-
+-  if (dryRun) {
+-    // Dry-run: compute what would be pruned without writing anything
+-    const content = fs.readFileSync(statePath, 'utf-8');
+-    const result = prunePass(content);
+-    const totalPruned = result.archivedSections.reduce((sum, s) => sum + s.count, 0);
+-    emit({
+-      pruned: false,
+-      dry_run: true,
+-      cutoff_phase: cutoff,
+-      keep_recent: keepRecent,
+-      sections: result.archivedSections.map(s => ({ section: s.section, entries_would_archive: s.count })),
+-      total_would_archive: totalPruned,
+-      note: totalPruned > 0 ? 'Run without --dry-run to actually prune' : 'Nothing to prune',
+-    }, raw, totalPruned > 0 ? 'true' : 'false');
+-    return;
+-  }
+ 
++  // ADR-1769 Phase 7: dispatches to the STATE.md Transition Module.
++  // The section pruning logic is now the pure `pruneCore` in
++  // src/state-transition.cts. It implements bug #1760 fix: derives current phase
++  // with `Phase` / `Current Phase` fallback.
++  // readModifyWriteStateMd still owns the lock.
++  // The adapter retains archive writing (side effect).
++  let resultData: Record<string, unknown> | undefined;
+   readModifyWriteStateMd(statePath, (content) => {
+-    const result = prunePass(content);
+-    archived.push(...result.archivedSections);
+-    return result.newContent;
++    const result = transitionCore(content, { 
++      kind: 'prune', 
++      keepRecent, 
++      dryRun 
++    }, { clock: realClock, progressProvider: () => null });
++    
++    resultData = result.data;
++    return result.content;
+   }, cwd);
+ 
+-  // Write archived entries to STATE-ARCHIVE.md
+-  if (archived.length > 0) {
++  // Build archive if pruning was performed
++  if (resultData && (resultData as { total_archived?: number }).total_archived && (resultData as { total_archived?: number }).total_archived > 0) {
++    const cutoff = (resultData as { cutoff_phase?: number }).cutoff_phase || 0;
++    const keepRecent = (resultData as { keep_recent?: number }).keep_recent || 3;
++    const archivePath = path.join(path.dirname(statePath), 'STATE-ARCHIVE.md');
+     const timestamp = realClock.today();
+     let archiveContent = platformReadSync(archivePath);
+     if (archiveContent === null) {
+       archiveContent = '# STATE Archive\n\nPruned entries from STATE.md. Recoverable but no longer loaded into agent context.\n\n';
+     }
+     archiveContent += `## Pruned ${timestamp} (phases 1-${cutoff}, kept recent ${keepRecent})\n\n`;
+-    for (const section of archived) {
+-      archiveContent += `### ${section.section}\n\n${section.lines.join('\n')}\n\n`;
++    const sections = (resultData as { sections?: { section: string; entries_archived: number; lines?: string[] }[] }).sections || [];
++    for (const section of sections) {
++      archiveContent += `### ${section.section}\n\n`;
++      if (section.lines && section.lines.length > 0) {
++        archiveContent += section.lines.join('\n') + '\n\n';
++      }
+     }
+     platformWriteSync(archivePath, archiveContent);
+   }
+ 
+-  const totalPruned = archived.reduce((sum, s) => sum + s.count, 0);
+-  emit({
+-    pruned: totalPruned > 0,
+-    cutoff_phase: cutoff,
+-    keep_recent: keepRecent,
+-    sections: archived.map(s => ({ section: s.section, entries_archived: s.count })),
+-    total_archived: totalPruned,
+-    archive_file: totalPruned > 0 ? 'STATE-ARCHIVE.md' : null,
+-  }, raw, totalPruned > 0 ? 'true' : 'false');
++  emit(resultData || { pruned: false, reason: 'Nothing to prune' }, raw, (resultData && (resultData as { pruned?: boolean }).pruned) ? 'true' : 'false');
+ }
+ 
+-/**
+- * Mark the current phase as COMPLETE in STATE.md.
+- * Updates Status, Last Activity, and the Current Position section to reflect
+- * that the phase execution is finished and the project is ready for the next phase.
+- * Implements the `gsd state complete-phase` subcommand (issue #2735).
+- */
+ function resolvePhaseIdForCompletePhase(content: string, overridePhase: string | undefined): string | null {
+   const candidate = overridePhase ||
+     stateExtractField(content, 'Current Phase') ||

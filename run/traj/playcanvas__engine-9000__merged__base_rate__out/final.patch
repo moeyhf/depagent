@@ -1,0 +1,69 @@
+diff --git a/package-lock.json b/package-lock.json
+index a458c80..76d4f97 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -31,7 +31,7 @@
+         "globals": "17.7.0",
+         "jscc": "1.1.1",
+         "jsdom": "29.1.1",
+-        "mocha": "11.7.6",
++        "mocha": "^11.7.6",
+         "nise": "6.1.5",
+         "publint": "0.3.21",
+         "rollup": "4.62.2",
+diff --git a/package.json b/package.json
+index 3611d4b..3358ccd 100644
+--- a/package.json
++++ b/package.json
+@@ -105,7 +105,7 @@
+     "globals": "17.7.0",
+     "jscc": "1.1.1",
+     "jsdom": "29.1.1",
+-    "mocha": "11.7.6",
++    "mocha": "^11.7.6",
+     "nise": "6.1.5",
+     "publint": "0.3.21",
+     "rollup": "4.62.2",
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..2cf6820
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1 @@
++diff -u /dev/null /testbed/src/platform/graphics/graphics-device.js | head -100
+diff --git a/src/platform/graphics/graphics-device.js b/src/platform/graphics/graphics-device.js
+index bb4e2d1..18f3442 100644
+--- a/src/platform/graphics/graphics-device.js
++++ b/src/platform/graphics/graphics-device.js
+@@ -1261,9 +1261,28 @@ class GraphicsDevice extends EventHandler {
+             this.clientRect.width = this.canvas.width;
+             this.clientRect.height = this.canvas.height;
+         } else {
+-            const rect = this.canvas.getBoundingClientRect();
+-            this.clientRect.width = rect.width;
+-            this.clientRect.height = rect.height;
++            // Try to use getBoundingClientRect if available (e.g., in browser DOM)
++            // Fall back to canvas.width/height if not available (e.g., in headless/SSR environments)
++            if (typeof this.canvas.getBoundingClientRect === 'function') {
++                let rect;
++                try {
++                    rect = this.canvas.getBoundingClientRect();
++                } catch (e) {
++                    // getBoundingClientRect threw an error, fall back to canvas dimensions
++                    rect = null;
++                }
++                
++                if (rect && rect.width !== undefined && rect.height !== undefined) {
++                    this.clientRect.width = rect.width;
++                    this.clientRect.height = rect.height;
++                } else {
++                    this.clientRect.width = this.canvas.width || 0;
++                    this.clientRect.height = this.canvas.height || 0;
++                }
++            } else {
++                this.clientRect.width = this.canvas.width || 0;
++                this.clientRect.height = this.canvas.height || 0;
++            }
+         }
+     }
+ 

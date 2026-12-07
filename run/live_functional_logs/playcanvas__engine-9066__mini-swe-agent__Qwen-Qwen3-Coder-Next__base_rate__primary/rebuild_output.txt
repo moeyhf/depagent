@@ -1,0 +1,224 @@
+npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+
+added 507 packages, and audited 508 packages in 2m
+
+21 vulnerabilities (1 low, 10 moderate, 9 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn allow-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn allow-scripts   canvas@3.2.3 (install: prebuild-install -r napi || node-gyp rebuild)
+npm warn allow-scripts   esbuild@0.28.1 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> playcanvas@2.21.0-beta.15 build
+> turbo run build:all
+
+
+Attention:
+Turborepo now collects completely anonymous telemetry regarding usage.
+This information is used to shape the Turborepo roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://turborepo.dev/docs/telemetry
+
+• turbo 2.10.4
+
+   • Running build:all
+   • Remote caching disabled
+
+build:rel:umd: cache miss, executing 72ea0c3239594abf
+build:types: cache miss, executing 836f9eb751a404d1
+build:min:esm: cache miss, executing f3034fac5ccd5579
+build:rel:esm: cache miss, executing 7ada430e9f51233b
+build:min:umd: cache miss, executing 4ea635c1eee47a7e
+build:dbg:esm: cache miss, executing a276b6ffd89b9d8d
+build:prf:umd: cache miss, executing 352e62310d3132f0
+build:prf:esm: cache miss, executing 5d4bd832abd01632
+build:dbg:umd: cache miss, executing d2b25d939c91ddc1
+build:min:esm: 
+build:min:esm: > playcanvas@2.21.0-beta.15 build:min:esm
+build:min:esm: > node build.mjs --type=min --format=esm
+build:min:esm: 
+build:rel:esm: 
+build:rel:esm: > playcanvas@2.21.0-beta.15 build:rel:esm
+build:rel:esm: > node build.mjs --type=rel --format=esm
+build:rel:esm: 
+build:min:umd: 
+build:min:umd: > playcanvas@2.21.0-beta.15 build:min:umd
+build:min:umd: > node build.mjs --type=min --format=umd
+build:min:umd: 
+build:types: 
+build:types: > playcanvas@2.21.0-beta.15 build:types
+build:types: > node build.mjs --type=types
+build:types: 
+build:dbg:esm: 
+build:dbg:esm: > playcanvas@2.21.0-beta.15 build:dbg:esm
+build:dbg:esm: > node build.mjs --type=dbg --format=esm
+build:dbg:esm: 
+build:prf:esm: 
+build:prf:esm: > playcanvas@2.21.0-beta.15 build:prf:esm
+build:prf:esm: > node build.mjs --type=prf --format=esm
+build:prf:esm: 
+build:rel:umd: 
+build:rel:umd: > playcanvas@2.21.0-beta.15 build:rel:umd
+build:rel:umd: > node build.mjs --type=rel --format=umd
+build:rel:umd: 
+build:dbg:umd: 
+build:dbg:umd: > playcanvas@2.21.0-beta.15 build:dbg:umd
+build:dbg:umd: > node build.mjs --type=dbg --format=umd
+build:dbg:umd: 
+build:prf:umd: 
+build:prf:umd: > playcanvas@2.21.0-beta.15 build:prf:umd
+build:prf:umd: > node build.mjs --type=prf --format=umd
+build:prf:umd: 
+build:types: fatal: not a git repository (or any parent up to mount point /)
+build:types: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:types: fatal: not a git repository (or any parent up to mount point /)
+build:types: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:rel:esm: fatal: not a git repository (or any parent up to mount point /)
+build:rel:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:rel:esm: fatal: not a git repository (or any parent up to mount point /)
+build:rel:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:types: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.d.ts[22m...[39m
+build:rel:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.mjs, build/playcanvas/[22m...[39m
+build:prf:esm: fatal: not a git repository (or any parent up to mount point /)
+build:prf:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:esm: fatal: not a git repository (or any parent up to mount point /)
+build:prf:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.prf.mjs, build/playcanvas.prf/[22m...[39m
+build:dbg:esm: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:esm: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.dbg.mjs, build/playcanvas.dbg/[22m...[39m
+build:rel:umd: fatal: not a git repository (or any parent up to mount point /)
+build:rel:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:umd: fatal: not a git repository (or any parent up to mount point /)
+build:min:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:rel:umd: fatal: not a git repository (or any parent up to mount point /)
+build:rel:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:umd: fatal: not a git repository (or any parent up to mount point /)
+build:min:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:rel:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.js[22m...[39m
+build:min:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.min.js[22m...[39m
+build:min:esm: fatal: not a git repository (or any parent up to mount point /)
+build:min:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:esm: fatal: not a git repository (or any parent up to mount point /)
+build:min:esm: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:min:esm: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.min.mjs[22m...[39m
+build:dbg:umd: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:umd: fatal: not a git repository (or any parent up to mount point /)
+build:dbg:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:dbg:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.dbg.js[22m...[39m
+build:prf:umd: fatal: not a git repository (or any parent up to mount point /)
+build:prf:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:umd: fatal: not a git repository (or any parent up to mount point /)
+build:prf:umd: Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+build:prf:umd: [36m[1msrc/index.js[22m → [1mbuild/playcanvas.prf.js[22m...[39m
+build:rel:umd: ✘ [ERROR] Could not resolve "./glb/extensions/meshopt-compression.js"
+build:rel:umd: 
+build:rel:umd:     src/framework/parsers/glb-parser.js:53:7:
+build:rel:umd:       53 │ } from './glb/extensions/meshopt-compression.js';
+build:rel:umd:          ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+build:rel:umd: 
+build:min:umd: ✘ [ERROR] Could not resolve "./glb/extensions/meshopt-compression.js"
+build:min:umd: 
+build:min:umd:     src/framework/parsers/glb-parser.js:53:7:
+build:min:umd:       53 │ } from './glb/extensions/meshopt-compression.js';
+build:min:umd:          ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+build:min:umd: 
+build:min:esm: ✘ [ERROR] Could not resolve "./glb/extensions/meshopt-compression.js"
+build:min:esm: 
+build:min:esm:     src/framework/parsers/glb-parser.js:53:7:
+build:min:esm:       53 │ } from './glb/extensions/meshopt-compression.js';
+build:min:esm:          ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+build:min:esm: 
+build:rel:umd: /testbed/node_modules/esbuild/lib/main.js:1748
+build:rel:umd:   let error = new Error(text);
+build:rel:umd:               ^
+build:rel:umd: 
+build:rel:umd: Error: Build failed with 1 error:
+build:rel:umd: src/framework/parsers/glb-parser.js:53:7: ERROR: Could not resolve "./glb/extensions/meshopt-compression.js"
+build:rel:umd:     at failureErrorWithLog (/testbed/node_modules/esbuild/lib/main.js:1748:15)
+build:rel:umd:     at /testbed/node_modules/esbuild/lib/main.js:1207:25
+build:rel:umd:     at runOnEndCallbacks (/testbed/node_modules/esbuild/lib/main.js:1588:45)
+build:rel:umd:     at buildResponseToResult (/testbed/node_modules/esbuild/lib/main.js:1205:7)
+build:rel:umd:     at /testbed/node_modules/esbuild/lib/main.js:1232:16
+build:rel:umd:     at responseCallbacks.<computed> (/testbed/node_modules/esbuild/lib/main.js:884:9)
+build:rel:umd:     at handleIncomingPacket (/testbed/node_modules/esbuild/lib/main.js:939:12)
+build:rel:umd:     at Socket.readFromStdout (/testbed/node_modules/esbuild/lib/main.js:862:7)
+build:rel:umd:     at Socket.emit (node:events:509:28)
+build:rel:umd:     at addChunk (node:internal/streams/readable:563:12) {
+build:rel:umd:   errors: [Getter/Setter],
+build:rel:umd:   warnings: [Getter/Setter]
+build:rel:umd: }
+build:rel:umd: 
+build:rel:umd: Node.js v24.19.0
+build:min:esm: /testbed/node_modules/esbuild/lib/main.js:1748
+build:min:esm:   let error = new Error(text);
+build:min:esm:               ^
+build:min:esm: 
+build:min:esm: Error: Build failed with 1 error:
+build:min:esm: src/framework/parsers/glb-parser.js:53:7: ERROR: Could not resolve "./glb/extensions/meshopt-compression.js"
+build:min:esm:     at failureErrorWithLog (/testbed/node_modules/esbuild/lib/main.js:1748:15)
+build:min:esm:     at /testbed/node_modules/esbuild/lib/main.js:1207:25
+build:min:esm:     at runOnEndCallbacks (/testbed/node_modules/esbuild/lib/main.js:1588:45)
+build:min:esm:     at buildResponseToResult (/testbed/node_modules/esbuild/lib/main.js:1205:7)
+build:min:esm:     at /testbed/node_modules/esbuild/lib/main.js:1232:16
+build:min:esm:     at responseCallbacks.<computed> (/testbed/node_modules/esbuild/lib/main.js:884:9)
+build:min:esm:     at handleIncomingPacket (/testbed/node_modules/esbuild/lib/main.js:939:12)
+build:min:esm:     at Socket.readFromStdout (/testbed/node_modules/esbuild/lib/main.js:862:7)
+build:min:esm:     at Socket.emit (node:events:509:28)
+build:min:esm:     at addChunk (node:internal/streams/readable:563:12) {
+build:min:esm:   errors: [Getter/Setter],
+build:min:esm:   warnings: [Getter/Setter]
+build:min:esm: }
+build:min:esm: 
+build:min:esm: Node.js v24.19.0
+build:dbg:umd: ✘ [ERROR] Could not resolve "./glb/extensions/meshopt-compression.js"
+build:dbg:umd: 
+build:dbg:umd:     src/framework/parsers/glb-parser.js:53:7:
+build:dbg:umd:       53 │ } from './glb/extensions/meshopt-compression.js';
+build:dbg:umd:          ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+build:dbg:umd: 
+build:min:umd: /testbed/node_modules/esbuild/lib/main.js:1748
+build:min:umd:   let error = new Error(text);
+build:min:umd:               ^
+build:min:umd: 
+build:min:umd: Error: Build failed with 1 error:
+build:min:umd: src/framework/parsers/glb-parser.js:53:7: ERROR: Could not resolve "./glb/extensions/meshopt-compression.js"
+build:min:umd:     at failureErrorWithLog (/testbed/node_modules/esbuild/lib/main.js:1748:15)
+build:min:umd:     at /testbed/node_modules/esbuild/lib/main.js:1207:25
+build:min:umd:     at runOnEndCallbacks (/testbed/node_modules/esbuild/lib/main.js:1588:45)
+build:min:umd:     at buildResponseToResult (/testbed/node_modules/esbuild/lib/main.js:1205:7)
+build:min:umd:     at /testbed/node_modules/esbuild/lib/main.js:1232:16
+build:min:umd:     at responseCallbacks.<computed> (/testbed/node_modules/esbuild/lib/main.js:884:9)
+build:min:umd:     at handleIncomingPacket (/testbed/node_modules/esbuild/lib/main.js:939:12)
+build:min:umd:     at Socket.readFromStdout (/testbed/node_modules/esbuild/lib/main.js:862:7)
+build:min:umd:     at Socket.emit (node:events:509:28)
+build:min:umd:     at addChunk (node:internal/streams/readable:563:12) {
+build:min:umd:   errors: [Getter/Setter],
+build:min:umd:   warnings: [Getter/Setter]
+build:min:umd: }
+build:min:umd: 
+build:min:umd: Node.js v24.19.0
+build:rel:umd:  ERROR  command (/testbed/) /usr/local/bin/npm run build:rel:umd exited (1)
+
+ Tasks:    0 successful, 9 total
+Cached:    0 cached, 9 total
+  Time:    1m25.65s 
+Failed:    //#build:rel:umd
+
+ ERROR  run failed: command  exited (1)

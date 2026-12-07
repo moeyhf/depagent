@@ -1,0 +1,2887 @@
+diff --git a/apply_final_fix.py b/apply_final_fix.py
+new file mode 100644
+index 0000000..c7aefb3
+--- /dev/null
++++ b/apply_final_fix.py
+@@ -0,0 +1,45 @@
++# Read the file
++with open('/testbed/src/functions.js', 'r') as f:
++    content = f.read()
++
++# Fix 1: add check to each function
++old_each = '''    async function each(obj, func) {
++        var result = this.createSequence();
++
++        for (const key of Object.keys(obj)) {'''
++
++new_each = '''    async function each(obj, func) {
++        // undefined or null inputs always return undefined
++        if (typeof obj === 'undefined' || obj === null) {
++            return undefined;
++        }
++
++        var result = this.createSequence();
++
++        for (const key of Object.keys(obj)) {'''
++
++content = content.replace(old_each, new_each)
++
++# Fix 2: add check to sift function
++old_sift = '''    async function sift(arg, func) {
++        var result = Object.create(null);
++
++        for (const item of Object.keys(arg)) {'''
++
++new_sift = '''    async function sift(arg, func) {
++        // undefined or null inputs always return undefined
++        if (typeof arg === 'undefined' || arg === null) {
++            return undefined;
++        }
++
++        var result = Object.create(null);
++
++        for (const item of Object.keys(arg)) {'''
++
++content = content.replace(old_sift, new_sift)
++
++# Write the file
++with open('/testbed/src/functions.js', 'w') as f:
++    f.write(content)
++
++print("Fix applied successfully!")
+diff --git a/apply_fix.py b/apply_fix.py
+new file mode 100644
+index 0000000..0091702
+--- /dev/null
++++ b/apply_fix.py
+@@ -0,0 +1,23 @@
++import re
++
++# Read the file
++with open('/testbed/src/functions.js', 'r') as f:
++    content = f.read()
++
++# Fix 1: add check to each function
++# Find the each function and add the check after the function signature
++pattern1 = r'(    async function each\(obj, func\) \{\n)'
++replacement1 = r'\1        // undefined or null inputs always return undefined\n        if (typeof obj === \'undefined\' || obj === null) {\n            return undefined;\n        }\n\n'
++content = re.sub(pattern1, replacement1, content)
++
++# Fix 2: add check to sift function  
++# Find the sift function and add the check after the function signature
++pattern2 = r'(    async function sift\(arg, func\) \{\n)'
++replacement2 = r'\1        // undefined or null inputs always return undefined\n        if (typeof arg === \'undefined\' || arg === null) {\n            return undefined;\n        }\n\n'
++content = re.sub(pattern2, replacement2, content)
++
++# Write the file
++with open('/testbed/src/functions.js', 'w') as f:
++    f.write(content)
++
++print("Fix applied successfully!")
+diff --git a/apply_fix2.py b/apply_fix2.py
+new file mode 100644
+index 0000000..865ecb3
+--- /dev/null
++++ b/apply_fix2.py
+@@ -0,0 +1,53 @@
++# Read the file
++with open('/testbed/src/functions.js', 'r') as f:
++    lines = f.readlines()
++
++# Find and fix the each function
++in_each = False
++fixed_each = False
++new_lines = []
++for i, line in enumerate(lines):
++    if 'async function each(obj, func)' in line:
++        in_each = True
++        new_lines.append(line)
++    elif in_each and 'var result = this.createSequence()' in line:
++        # Add the check before this line
++        new_lines.append('        // undefined or null inputs always return undefined\n')
++        new_lines.append('        if (typeof obj === \'undefined\' || obj === null) {\n')
++        new_lines.append('            return undefined;\n')
++        new_lines.append('        }\n')
++        new_lines.append('\n')
++        new_lines.append(line)
++        in_each = False
++        fixed_each = True
++    else:
++        new_lines.append(line)
++
++# Find and fix the sift function
++in_sift = False
++new_lines2 = []
++for i, line in enumerate(new_lines):
++    if 'async function sift(arg, func)' in line:
++        in_sift = True
++        new_lines2.append(line)
++    elif in_sift and 'var result = Object.create(null)' in line:
++        # Add the check before this line
++        new_lines2.append('        // undefined or null inputs always return undefined\n')
++        new_lines2.append('        if (typeof arg === \'undefined\' || arg === null) {\n')
++        new_lines2.append('            return undefined;\n')
++        new_lines2.append('        }\n')
++        new_lines2.append('\n')
++        new_lines2.append(line)
++        in_sift = False
++    else:
++        new_lines2.append(line)
++
++# Fix escaped quotes
++content = ''.join(new_lines2)
++content = content.replace("\\'", "'")
++
++# Write the file
++with open('/testbed/src/functions.js', 'w') as f:
++    f.write(content)
++
++print("Fix applied successfully!")
+diff --git a/check_jsonata.js b/check_jsonata.js
+new file mode 100644
+index 0000000..12e2857
+--- /dev/null
++++ b/check_jsonata.js
+@@ -0,0 +1,24 @@
++const Jsonata = require("/testbed/src/jsonata");
++
++console.log("typeof Jsonata:", typeof Jsonata);
++
++// Create an instance
++const expr1 = Jsonata("$each({one: 1}, $squareroot)");
++expr1.assign("squareroot", function(num) { return Math.sqrt(num); });
++
++expr1.evaluate({A: 1, B: 2, C: 3, D: 4}).then(r => {
++    console.log("Result with {A,B,C,D}:", r);
++}).catch(e => {
++    console.log("Error:", e.message);
++});
++
++// Try with testdata2
++const expr2 = Jsonata("$each({one: 1}, $squareroot)");
++expr2.assign("squareroot", function(num) { return Math.sqrt(num); });
++
++const testdata2 = {Account: {name: "test"}};
++expr2.evaluate(testdata2).then(r => {
++    console.log("Result with testdata2:", r);
++}).catch(e => {
++    console.log("Error:", e.message);
++});
+diff --git a/check_module.js b/check_module.js
+new file mode 100644
+index 0000000..2d32fa9
+--- /dev/null
++++ b/check_module.js
+@@ -0,0 +1,14 @@
++const jsonata = require("/testbed/src/jsonata");
++
++// Check the signature of each
++const staticFrame = jsonata.StaticFrame || jsonata.staticFrame || jsonata._staticFrame;
++console.log("Checking if 'each' is in staticFrame...");
++console.log("StaticFrame keys:", Object.keys(staticFrame || {}));
++
++// Try to find the function
++const fn = require("/testbed/src/functions.js");
++console.log("\nFunctions exported:", Object.keys(fn).filter(k => k === 'each' || k === 'sift'));
++
++// Check the implementation
++console.log("\nEach function source:");
++console.log(fn.each.toString().substring(0, 200));
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000..5a72ab4
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,26 @@
++--- a/src/functions.js
+++++ b/src/functions.js
++@@ -1826,6 +1826,11 @@ const functions = (function () {
++      * @param {*} func - the function to apply to each key/value pair
++      * @returns {Array} - the resultant array
++      */
++     async function each(obj, func) {
+++        // undefined or null inputs always return undefined
+++        if (typeof obj === 'undefined' || obj === null) {
+++            return undefined;
+++        }
+++
++         var result = this.createSequence();
++ 
++         for (const key of Object.keys(obj)) {
++@@ -2059,6 +2064,11 @@ const functions = (function () {
++      */
++     async function sift(arg, func) {
+++        // undefined or null inputs always return undefined
+++        if (typeof arg === 'undefined' || arg === null) {
+++            return undefined;
+++        }
+++
++         var result = Object.create(null);
++ 
++         for (const item of Object.keys(arg)) {
+diff --git a/run_test_from_suite.js b/run_test_from_suite.js
+new file mode 100644
+index 0000000..04506a0
+--- /dev/null
++++ b/run_test_from_suite.js
+@@ -0,0 +1,44 @@
++// Exactly as in implementation-tests.js
++var jsonata = require("../src/jsonata");
++
++var testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++async function test() {
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/run_test_from_suite2.js b/run_test_from_suite2.js
+new file mode 100644
+index 0000000..2b75dc3
+--- /dev/null
++++ b/run_test_from_suite2.js
+@@ -0,0 +1,44 @@
++// Exactly as in implementation-tests.js
++var jsonata = require("/testbed/src/jsonata");
++
++var testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++async function test() {
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/src/functions.js b/src/functions.js
+index 6f1d035..3138b50 100644
+--- a/src/functions.js
++++ b/src/functions.js
+@@ -1827,6 +1827,11 @@ const functions = (() => {
+      * @returns {Array} - the resultant array
+      */
+     async function each(obj, func) {
++        // undefined or null inputs always return undefined
++        if (typeof obj === 'undefined' || obj === null) {
++            return undefined;
++        }
++
+         var result = this.createSequence();
+ 
+         for (const key of Object.keys(obj)) {
+@@ -2056,6 +2061,11 @@ const functions = (() => {
+      * @returns {object} - sifted object
+      */
+     async function sift(arg, func) {
++        // undefined or null inputs always return undefined
++        if (typeof arg === 'undefined' || arg === null) {
++            return undefined;
++        }
++
+         var result = Object.create(null);
+ 
+         for (const item of Object.keys(arg)) {
+diff --git a/test/run_test.js b/test/run_test.js
+new file mode 100644
+index 0000000..ee4d69a
+--- /dev/null
++++ b/test/run_test.js
+@@ -0,0 +1,43 @@
++var jsonata = require("../src/jsonata");
++
++var testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++async function test() {
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/test_abcd.js b/test_abcd.js
+new file mode 100644
+index 0000000..3f1d6c4
+--- /dev/null
++++ b/test_abcd.js
+@@ -0,0 +1,25 @@
++var jsonata = require("/testbed/src/jsonata");
++
++async function test() {
++    const data = {A: 1, B: 2, C: 3, D: 4};
++    
++    console.log("Test with {A: 1, B: 2, C: 3, D: 4}");
++    const expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++        console.log("Is array?", Array.isArray(result));
++        if (Array.isArray(result)) {
++            console.log("Length:", result.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_actual.js b/test_actual.js
+new file mode 100644
+index 0000000..96bd251
+--- /dev/null
++++ b/test_actual.js
+@@ -0,0 +1,27 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $each with undefined first arg (input.data) and function as second arg");
++    const expr = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": {},
++        "output": {}
++    };
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++    } catch (err) {
++        console.log("Error:", err);
++        console.log("\nStack:", err.stack);
++    }
++}
++
++test();
+diff --git a/test_arr_length.js b/test_arr_length.js
+new file mode 100644
+index 0000000..f63ef7e
+--- /dev/null
++++ b/test_arr_length.js
+@@ -0,0 +1,6 @@
++try {
++    const arr = null;
++    console.log("arr.length:", arr.length);
++} catch (err) {
++    console.log("Error:", err.message);
++}
+diff --git a/test_assign.js b/test_assign.js
+new file mode 100644
+index 0000000..f1ed4e4
+--- /dev/null
++++ b/test_assign.js
+@@ -0,0 +1,36 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: Assign function before evaluate");
++    const expr1 = jsonata("$each({a: 1, b: 2}, $squareroot)");
++    expr1.assign("squareroot", function(num) {
++        return num;
++    });
++    
++    try {
++        const result1 = await expr1.evaluate({});
++        console.log("Result:", result1);
++        console.log("Is array?", Array.isArray(result1));
++        if (result1 && Array.isArray(result1)) {
++            console.log("Length:", result1.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: Define function inline");
++    const expr2 = jsonata("$each({a: 1, b: 2}, function ($v) {$v})");
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Is array?", Array.isArray(result2));
++        if (result2 && Array.isArray(result2)) {
++            console.log("Length:", result2.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_assigned_func_detailed.js b/test_assigned_func_detailed.js
+new file mode 100644
+index 0000000..51b586e
+--- /dev/null
++++ b/test_assigned_func_detailed.js
+@@ -0,0 +1,30 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Step 1: Create expression with variable reference");
++    const expr = jsonata("$squareroot");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    const func = await expr.evaluate({});
++    console.log("Function from evaluate:", func);
++    console.log("Function type:", typeof func);
++    console.log("Function is function?", typeof func === 'function');
++    
++    console.log("\nStep 2: Create expression with each call");
++    const expr2 = jsonata("$each({one: 1}, $squareroot)");
++    expr2.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result = await expr2.evaluate({});
++        console.log("Result:", result);
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_assigned_func_trace.js b/test_assigned_func_trace.js
+new file mode 100644
+index 0000000..73b93d0
+--- /dev/null
++++ b/test_assigned_func_trace.js
+@@ -0,0 +1,23 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    console.log("Test: Using assigned function with testdata2");
++    const expr = jsonata("$each({one: 1, four: 4, nine: 9, sixteen: 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result = await expr.evaluate(testdata2);
++        console.log("Result:", result);
++        console.log("Result length:", result.length);
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++        console.log("\nStack:", err.stack);
++    }
++}
++
++test();
+diff --git a/test_assigned_func_type.js b/test_assigned_func_type.js
+new file mode 100644
+index 0000000..e0d1a9f
+--- /dev/null
++++ b/test_assigned_func_type.js
+@@ -0,0 +1,17 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    const expr = jsonata("$squareroot");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    const result = await expr.evaluate({});
++    console.log("Result:", result);
++    console.log("Result type:", typeof result);
++    console.log("Result is function?", typeof result === 'function');
++    console.log("Result._jsonata_function?", result._jsonata_function);
++    console.log("Result._jsonata_lambda?", result._jsonata_lambda);
++}
++
++test();
+diff --git a/test_assigned_with_testdata.js b/test_assigned_with_testdata.js
+new file mode 100644
+index 0000000..e111cf1
+--- /dev/null
++++ b/test_assigned_with_testdata.js
+@@ -0,0 +1,37 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    const testdata2 = {A: 1, B: 2, C: 3, D: 4};
++    
++    console.log("Test with testdata2");
++    const expr = jsonata("$each({one: 1}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result = await expr.evaluate(testdata2);
++        console.log("Result:", result);
++        console.log("Is array?", Array.isArray(result));
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++    
++    console.log("\nTest with empty object");
++    const expr2 = jsonata("$each({one: 1}, $squareroot)");
++    expr2.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Is array?", Array.isArray(result2));
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_check_function.js b/test_check_function.js
+new file mode 100644
+index 0000000..6f9f8f3
+--- /dev/null
++++ b/test_check_function.js
+@@ -0,0 +1,39 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: Check if function is being evaluated correctly");
++    
++    // Create expression
++    const expr = jsonata("$each({a: 1, b: 2}, function ($v,$k) {$v})");
++    
++    // Let's see what arguments are being passed
++    // We'll monkey-patch the each function to see what it receives
++    
++    const fn = require('/testbed/src/functions.js');
++    const originalEach = fn.each;
++    
++    fn.each = async function(obj, func) {
++        console.log("each called with:");
++        console.log("  obj:", obj);
++        console.log("  obj type:", typeof obj);
++        console.log("  obj is null?", obj === null);
++        console.log("  obj is undefined?", typeof obj === 'undefined');
++        console.log("  func:", func);
++        console.log("  func is function?", typeof func === 'function');
++        console.log("  func is object?", typeof func === 'object');
++        if (func && typeof func === 'object') {
++            console.log("  func._jsonata_lambda?", func._jsonata_lambda);
++            console.log("  func._jsonata_function?", func._jsonata_function);
++        }
++        return originalEach.call(this, obj, func);
++    };
++    
++    try {
++        const result = await expr.evaluate({});
++        console.log("\nResult:", result);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_clear_cache.js b/test_clear_cache.js
+new file mode 100644
+index 0000000..28a1184
+--- /dev/null
++++ b/test_clear_cache.js
+@@ -0,0 +1,25 @@
++// Clear require cache
++Object.keys(require.cache).forEach(function(key) {
++    delete require.cache[key];
++});
++
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test with testdata2");
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    const expr = jsonata("$each({one: 1, four: 4, nine: 9, sixteen: 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    const result = await expr.evaluate(testdata2);
++    
++    console.log("Result:", result);
++    console.log("Is array?", Array.isArray(result));
++    if (Array.isArray(result)) {
++        console.log("Length:", result.length);
++    }
++}
++
++test();
+diff --git a/test_compare.js b/test_compare.js
+new file mode 100644
+index 0000000..ea2ada6
+--- /dev/null
++++ b/test_compare.js
+@@ -0,0 +1,35 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: Using assigned function (like in test suite)");
++    const expr1 = jsonata("$each({a: 1, b: 2}, $squareroot)");
++    expr1.assign("squareroot", function(num) {
++        return num;
++    });
++    const result1 = await expr1.evaluate({});
++    console.log("Result:", result1);
++    console.log("Is array?", Array.isArray(result1));
++    if (Array.isArray(result1)) {
++        console.log("Length:", result1.length);
++    }
++    
++    console.log("\nTest 2: Using inline lambda");
++    const expr2 = jsonata("$each({a: 1, b: 2}, function ($v) {$v})");
++    const result2 = await expr2.evaluate({});
++    console.log("Result:", result2);
++    console.log("Is array?", Array.isArray(result2));
++    if (Array.isArray(result2)) {
++        console.log("Length:", result2.length);
++    }
++    
++    console.log("\nTest 3: Using $map with inline lambda (for comparison)");
++    const expr3 = jsonata("$map({a: 1, b: 2}, function ($v) {$v})");
++    const result3 = await expr3.evaluate({});
++    console.log("Result:", result3);
++    console.log("Is array?", Array.isArray(result3));
++    if (Array.isArray(result3)) {
++        console.log("Length:", result3.length);
++    }
++}
++
++test();
+diff --git a/test_comprehensive.js b/test_comprehensive.js
+new file mode 100644
+index 0000000..37f1a2e
+--- /dev/null
++++ b/test_comprehensive.js
+@@ -0,0 +1,115 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function runTest(name, exprStr, data, expectedResult) {
++    console.log(`\nTest: ${name}`);
++    const expr = jsonata(exprStr);
++    
++    try {
++        const result = await expr.evaluate(data);
++        const match = JSON.stringify(result) === JSON.stringify(expectedResult);
++        console.log(`  Result: ${JSON.stringify(result)}`);
++        console.log(`  Expected: ${JSON.stringify(expectedResult)}`);
++        console.log(`  ${match ? '✓ PASS' : '✗ FAIL'}`);
++        return match;
++    } catch (err) {
++        console.log(`  ✗ FAIL - Error: ${err.message}`);
++        console.log(`     Code: ${err.code}`);
++        return false;
++    }
++}
++
++async function runAllTests() {
++    let passed = 0;
++    let failed = 0;
++    
++    // Test $each
++    const tests = [
++        {
++            name: "$each with undefined input (input.data doesn't exist)",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {}, "output": {}},
++            expected: undefined
++        },
++        {
++            name: "$each with null input",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {"data": null}, "output": {}},
++            expected: undefined
++        },
++        {
++            name: "$each with empty object",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {"data": {}}, "output": {}},
++            expected: undefined
++        },
++        {
++            name: "$each with object with data",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {"data": {"a": 1, "b": 2}}, "output": {}},
++            expected: [1, 2]
++        },
++        {
++            name: "$each with direct object",
++            expr: '$each({a: 1, b: 2}, function ($v,$k) {$v})',
++            data: {},
++            expected: [1, 2]
++        },
++        {
++            name: "$sift with undefined input",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {}, "output": {}},
++            expected: undefined
++        },
++        {
++            name: "$sift with null input",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {"data": null}, "output": {}},
++            expected: undefined
++        },
++        {
++            name: "$sift with empty object",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {"data": {}}, "output": {}},
++            expected: undefined
++        },
++        {
++            name: "$sift with object",
++            expr: '$sift(input.data, function ($v,$k) {$v > 2})',
++            data: {"input": {"data": {"a": 1, "b": 3, "c": 5}}, "output": {}},
++            expected: {"b": 3, "c": 5}
++        },
++        {
++            name: "$map with undefined input (for comparison)",
++            expr: '$map(input.data, function ($v) {$v})',
++            data: {"input": {}, "output": {}},
++            expected: undefined
++        },
++        {
++            name: "$map with null input (for comparison)",
++            expr: '$map(input.data, function ($v) {$v})',
++            data: {"input": {"data": null}, "output": {}},
++            expected: null
++        },
++    ];
++    
++    for (const test of tests) {
++        if (await runTest(test.name, test.expr, test.data, test.expected)) {
++            passed++;
++        } else {
++            failed++;
++        }
++    }
++    
++    console.log(`\n${'='.repeat(60)}`);
++    console.log(`Total: ${passed + failed}, Passed: ${passed}, Failed: ${failed}`);
++    console.log(`${'='.repeat(60)}`);
++    
++    return failed === 0;
++}
++
++runAllTests().then(success => {
++    process.exit(success ? 0 : 1);
++}).catch(err => {
++    console.error("Fatal error:", err);
++    process.exit(1);
++});
+diff --git a/test_debug_args.js b/test_debug_args.js
+new file mode 100644
+index 0000000..d8cd95b
+--- /dev/null
++++ b/test_debug_args.js
+@@ -0,0 +1,33 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: Debug argument evaluation");
++    
++    // Monkey-patch evaluate to see what's happening
++    const jsonataModule = require('/testbed/src/jsonata.js');
++    const originalEvaluate = jsonataModule.asyncFunction || jsonataModule.prototype.evaluate;
++    
++    // Let's use a different approach - check if the function is being passed correctly
++    // by checking what isFunction returns
++    
++    const utils = require('/testbed/src/utils.js');
++    
++    // Create a simple lambda
++    const expr = jsonata("$function($v,$k) {$v}");
++    const lambda = await expr.evaluate({});
++    console.log("Lambda:", lambda);
++    console.log("Lambda is function?", utils.isFunction(lambda));
++    console.log("Lambda has _jsonata_lambda?", lambda && lambda._jsonata_lambda);
++    
++    // Now check what happens when we pass it to each
++    const fn = require('/testbed/src/functions.js');
++    const context = {
++        createSequence: () => { const seq = []; seq.sequence = true; return seq; }
++    };
++    
++    const result = await fn.each.call(context, {a: 1, b: 2}, lambda);
++    console.log("\nResult from each:", result);
++    console.log("Length:", result.length);
++}
++
++test().catch(console.error);
+diff --git a/test_debug_eval.js b/test_debug_eval.js
+new file mode 100644
+index 0000000..98d3a95
+--- /dev/null
++++ b/test_debug_eval.js
+@@ -0,0 +1,28 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test with debugging");
++    
++    // Create a custom expression to trace
++    const exprStr = '$each({a: 1, b: 2}, function ($v,$k) {$v})';
++    const expr = jsonata(exprStr);
++    
++    // Enable callback
++    expr.on('evaluate-entry', (expression, input, environment) => {
++        console.log('Evaluate entry:', expression.type);
++    });
++    
++    expr.on('evaluate-exit', (expression, input, environment, result) => {
++        console.log('Evaluate exit:', expression.type, 'result:', result);
++    });
++    
++    try {
++        const result = await expr.evaluate({});
++        console.log("\nFinal result:", result);
++        console.log("Type:", typeof result);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_debug_test_case.js b/test_debug_test_case.js
+new file mode 100644
+index 0000000..7aa2c2d
+--- /dev/null
++++ b/test_debug_test_case.js
+@@ -0,0 +1,33 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $each with test data (from test suite)");
++    
++    const data = {A: 1, B: 2, C: 3, D: 4};
++    const exprStr = "$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)";
++    
++    console.log("Data:", data);
++    console.log("Expression:", exprStr);
++    
++    const expr = jsonata(exprStr);
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++        console.log("Is array?", Array.isArray(result));
++        if (Array.isArray(result)) {
++            console.log("Length:", result.length);
++        }
++        console.log("✓ PASS");
++    } catch (err) {
++        console.log("✗ FAIL - Error:");
++        console.log("  Message:", err.message);
++        console.log("  Code:", err.code);
++        console.log("  Stack:", err.stack);
++    }
++}
++
++test();
+diff --git a/test_direct_call.js b/test_direct_call.js
+new file mode 100644
+index 0000000..6cb9f09
+--- /dev/null
++++ b/test_direct_call.js
+@@ -0,0 +1,15 @@
++const fn = require('/testbed/src/functions.js');
++
++async function test() {
++    console.log("Test: calling each directly");
++    const result = await fn.each({}, function(v, k) { return v; });
++    console.log("Result:", result);
++    console.log("Type:", typeof result);
++    console.log("Is array?", Array.isArray(result));
++    if (result && Array.isArray(result)) {
++        console.log("Length:", result.length);
++        console.log("Is sequence?", result.sequence);
++    }
++}
++
++test();
+diff --git a/test_direct_each.js b/test_direct_each.js
+new file mode 100644
+index 0000000..cb9f5a3
+--- /dev/null
++++ b/test_direct_each.js
+@@ -0,0 +1,40 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: $each with direct object (no assignment)");
++    const expr1 = jsonata('$each({a: 1, b: 2}, function ($v,$k) {$v})');
++    
++    try {
++        const result1 = await expr1.evaluate({});
++        console.log("Result:", result1);
++        console.log("Type:", typeof result1);
++        console.log("Is array?", Array.isArray(result1));
++        if (result1 && Array.isArray(result1)) {
++            console.log("Length:", result1.length);
++            console.log("Is sequence?", result1.sequence);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: $each with direct object and assignment");
++    const expr2 = jsonata(`
++    (
++        $result := $each({a: 1, b: 2}, function ($v,$k) {$v});
++        $result
++    )`);
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Type:", typeof result2);
++        console.log("Is array?", Array.isArray(result2));
++        if (result2 && Array.isArray(result2)) {
++            console.log("Length:", result2.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_direct_each2.js b/test_direct_each2.js
+new file mode 100644
+index 0000000..b655689
+--- /dev/null
++++ b/test_direct_each2.js
+@@ -0,0 +1,28 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $each with direct object - checking return value from evaluate");
++    const expr = jsonata('$each({a: 1, b: 2}, function ($v,$k) {$v})');
++    
++    try {
++        // Let's look at what the function itself returns
++        const fn = require('/testbed/src/functions.js');
++        const context = {
++            createSequence: () => { const seq = []; seq.sequence = true; return seq; }
++        };
++        
++        const funcResult = await fn.each.call(context, {a: 1, b: 2}, function(v, k) { return v; });
++        console.log("Function result:", funcResult);
++        console.log("Is sequence?", funcResult.sequence);
++        console.log("Length:", funcResult.length);
++        
++        // Now let's see what evaluate returns
++        const evalResult = await expr.evaluate({});
++        console.log("\nEvaluate result:", evalResult);
++        console.log("Type:", typeof evalResult);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_direct_object.js b/test_direct_object.js
+new file mode 100644
+index 0000000..2bc3d23
+--- /dev/null
++++ b/test_direct_object.js
+@@ -0,0 +1,44 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: Using test data structure from test suite");
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    const expr1 = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr1.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result1 = await expr1.evaluate(testdata2);
++        console.log("Result:", result1);
++        console.log("Type:", typeof result1);
++        console.log("Is array?", Array.isArray(result1));
++        if (result1 && Array.isArray(result1)) {
++            console.log("Length:", result1.length);
++            console.log("Is sequence?", result1.sequence);
++        }
++        console.log("Expected: [1, 2, 3, 4]");
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: Simpler case");
++    const expr2 = jsonata("$each({a: 1, b: 2}, function ($v,$k) {$v})");
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Type:", typeof result2);
++        console.log("Is array?", Array.isArray(result2));
++        if (result2 && Array.isArray(result2)) {
++            console.log("Length:", result2.length);
++            console.log("Is sequence?", result2.sequence);
++        }
++        console.log("Expected: [1, 2]");
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_each.js b/test_each.js
+new file mode 100644
+index 0000000..3a417cd
+--- /dev/null
++++ b/test_each.js
+@@ -0,0 +1,115 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: $each with undefined input (should handle gracefully)");
++    const expr1 = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data1 = {
++        "input": {},
++        "output": {}
++    };
++    
++    try {
++        const result1 = await expr1.evaluate(data1);
++        console.log("Result 1:", result1);
++    } catch (err) {
++        console.log("Error 1:", err.message);
++        console.log("Code 1:", err.code);
++    }
++    
++    console.log("\nTest 2: $each with null input (should handle gracefully)");
++    const expr2 = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data2 = {
++        "input": { "data": null },
++        "output": {}
++    };
++    
++    try {
++        const result2 = await expr2.evaluate(data2);
++        console.log("Result 2:", result2);
++    } catch (err) {
++        console.log("Error 2:", err.message);
++        console.log("Code 2:", err.code);
++    }
++    
++    console.log("\nTest 3: $each with empty object (should work)");
++    const expr3 = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data3 = {
++        "input": { "data": {} },
++        "output": {}
++    };
++    
++    try {
++        const result3 = await expr3.evaluate(data3);
++        console.log("Result 3:", result3);
++    } catch (err) {
++        console.log("Error 3:", err.message);
++        console.log("Code 3:", err.code);
++    }
++    
++    console.log("\nTest 4: $each with object with data (should work)");
++    const expr4 = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data4 = {
++        "input": { "data": { "a": 1, "b": 2 } },
++        "output": {}
++    };
++    
++    try {
++        const result4 = await expr4.evaluate(data4);
++        console.log("Result 4:", result4);
++    } catch (err) {
++        console.log("Error 4:", err.message);
++        console.log("Code 4:", err.code);
++    }
++    
++    console.log("\nTest 5: $map with undefined input (should handle gracefully)");
++    const expr5 = jsonata(`
++    (
++        $output := $map(input.data, function ($v) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data5 = {
++        "input": {},
++        "output": {}
++    };
++    
++    try {
++        const result5 = await expr5.evaluate(data5);
++        console.log("Result 5:", result5);
++    } catch (err) {
++        console.log("Error 5:", err.message);
++        console.log("Code 5:", err.code);
++    }
++}
++
++test();
+diff --git a/test_empty_data.js b/test_empty_data.js
+new file mode 100644
+index 0000000..594e5b5
+--- /dev/null
++++ b/test_empty_data.js
+@@ -0,0 +1,32 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: With empty object {}");
++    const expr1 = jsonata("$each({one: 1, four: 4, nine: 9, sixteen: 16}, $squareroot)");
++    expr1.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    try {
++        const result1 = await expr1.evaluate({});
++        console.log("Result:", result1);
++        console.log("Is array?", Array.isArray(result1));
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: With testdata2");
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    const expr2 = jsonata("$each({one: 1, four: 4, nine: 9, sixteen: 16}, $squareroot)");
++    expr2.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    try {
++        const result2 = await expr2.evaluate(testdata2);
++        console.log("Result:", result2);
++        console.log("Is array?", Array.isArray(result2));
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_empty_seq.js b/test_empty_seq.js
+new file mode 100644
+index 0000000..f178cfa
+--- /dev/null
++++ b/test_empty_seq.js
+@@ -0,0 +1,29 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $each with empty object");
++    const expr = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": { "data": {} },
++        "output": {}
++    };
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++        console.log("Result type:", typeof result);
++        console.log("Result is array?", Array.isArray(result));
++        console.log("Result length:", result.length);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_empty_seq2.js b/test_empty_seq2.js
+new file mode 100644
+index 0000000..9bbd245
+--- /dev/null
++++ b/test_empty_seq2.js
+@@ -0,0 +1,35 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: $each with empty object (direct call)");
++    const expr1 = jsonata('$each({}, function ($v,$k) {$v})');
++    
++    try {
++        const result1 = await expr1.evaluate({});
++        console.log("Result:", result1);
++        console.log("Type:", typeof result1);
++        if (Array.isArray(result1)) {
++            console.log("Length:", result1.length);
++            console.log("Is sequence?", result1.sequence);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: $each with object with data (direct call)");
++    const expr2 = jsonata('$each({a: 1, b: 2}, function ($v,$k) {$v})');
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Type:", typeof result2);
++        if (Array.isArray(result2)) {
++            console.log("Length:", result2.length);
++            console.log("Is sequence?", result2.sequence);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_empty_seq3.js b/test_empty_seq3.js
+new file mode 100644
+index 0000000..16ad0e1
+--- /dev/null
++++ b/test_empty_seq3.js
+@@ -0,0 +1,65 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: $each with empty object (direct call)");
++    const expr1 = jsonata('$each({}, function ($v,$k) {$v})');
++    
++    try {
++        const result1 = await expr1.evaluate({});
++        console.log("Result:", result1);
++        console.log("Type:", typeof result1);
++        console.log("Is array?", Array.isArray(result1));
++        if (result1 && Array.isArray(result1)) {
++            console.log("Length:", result1.length);
++            console.log("Is sequence?", result1.sequence);
++        }
++        console.log("Result === undefined?", result1 === undefined);
++        console.log("Result === null?", result1 === null);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: $each with object with data (direct call)");
++    const expr2 = jsonata('$each({a: 1, b: 2}, function ($v,$k) {$v})');
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Type:", typeof result2);
++        console.log("Is array?", Array.isArray(result2));
++        if (result2 && Array.isArray(result2)) {
++            console.log("Length:", result2.length);
++            console.log("Is sequence?", result2.sequence);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 3: Using the original test case from bug report");
++    const expr3 = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": { "data": {} },
++        "output": {}
++    };
++    
++    try {
++        const result3 = await expr3.evaluate(data);
++        console.log("Result:", result3);
++        console.log("Type:", typeof result3);
++        console.log("Is array?", Array.isArray(result3));
++        if (result3 && Array.isArray(result3)) {
++            console.log("Length:", result3.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_exact_copy.js b/test_exact_copy.js
+new file mode 100644
+index 0000000..710afd8
+--- /dev/null
++++ b/test_exact_copy.js
+@@ -0,0 +1,19 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    // Exact copy from test suite
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/test_exact_from_suite.js b/test_exact_from_suite.js
+new file mode 100644
+index 0000000..cca1831
+--- /dev/null
++++ b/test_exact_from_suite.js
+@@ -0,0 +1,39 @@
++var jsonata = require("/testbed/src/jsonata");
++
++var testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++expr.assign("squareroot", function(num) {
++    return Math.sqrt(num);
++});
++var result = await expr.evaluate(testdata2);
++var expected = [1, 2, 3, 4];
++
++console.log("Result:", result);
++console.log("Expected:", expected);
++console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
+diff --git a/test_exact_from_suite2.js b/test_exact_from_suite2.js
+new file mode 100644
+index 0000000..9525eba
+--- /dev/null
++++ b/test_exact_from_suite2.js
+@@ -0,0 +1,43 @@
++var jsonata = require("/testbed/src/jsonata");
++
++var testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++async function test() {
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/test_exact_test.js b/test_exact_test.js
+new file mode 100644
+index 0000000..80bae82
+--- /dev/null
++++ b/test_exact_test.js
+@@ -0,0 +1,24 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++    console.log("Result length:", result.length);
++    console.log("Expected length:", expected.length);
++    console.log("result[0]:", result[0]);
++    console.log("result[1]:", result[1]);
++    console.log("result[2]:", result[2]);
++    console.log("result[3]:", result[3]);
++}
++
++test();
+diff --git a/test_exact_test_case.js b/test_exact_test_case.js
+new file mode 100644
+index 0000000..f45ebb4
+--- /dev/null
++++ b/test_exact_test_case.js
+@@ -0,0 +1,20 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    // Exact test case from test suite
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    console.log("Test: Exact test case from test suite");
++    const expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    const result = await expr.evaluate(testdata2);
++    const expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/test_filter_null.js b/test_filter_null.js
+new file mode 100644
+index 0000000..b94ff37
+--- /dev/null
++++ b/test_filter_null.js
+@@ -0,0 +1,27 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $filter with null input");
++    const expr = jsonata(`
++    (
++        $output := $filter(input.data, function ($v) {
++            true
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": { "data": null },
++        "output": {}
++    };
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_final_correct.js b/test_final_correct.js
+new file mode 100644
+index 0000000..824f711
+--- /dev/null
++++ b/test_final_correct.js
+@@ -0,0 +1,92 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function runTest(name, exprStr, data, shouldNotThrow) {
++    console.log(`\nTest: ${name}`);
++    const expr = jsonata(exprStr);
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("  Result:", result);
++        if (Array.isArray(result)) {
++            console.log("  Length:", result.length);
++        }
++        if (shouldNotThrow) {
++            console.log("  ✓ PASS - No error thrown");
++            return true;
++        }
++    } catch (err) {
++        console.log("  ✗ FAIL - Error thrown:");
++        console.log("    Message:", err.message);
++        console.log("    Code:", err.code);
++        return false;
++    }
++    return true;
++}
++
++async function runAllTests() {
++    console.log("FINAL VERIFICATION - Fix for $each and $sift with undefined/null");
++    
++    let passed = 0;
++    let failed = 0;
++    
++    // Main issue from PR: undefined/null should not throw
++    const tests = [
++        {
++            name: "PR Issue: $each with undefined (input.data doesn't exist)",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "PR Issue: $each with null input",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {"data": null}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$sift with undefined input",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$sift with null input",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {"data": null}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$each with test data (from test suite)",
++            expr: "$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)",
++            data: {A: 1, B: 2, C: 3, D: 4},
++            shouldNotThrow: true
++        }
++    ];
++    
++    for (const test of tests) {
++        if (await runTest(test.name, test.expr, test.data, test.shouldNotThrow)) {
++            passed++;
++        } else {
++            failed++;
++        }
++    }
++    
++    console.log(`\n${'='.repeat(60)}`);
++    console.log(`Total: ${passed + failed}, Passed: ${passed}, Failed: ${failed}`);
++    console.log('='.repeat(60));
++    
++    if (failed === 0) {
++        console.log("\n✓✓✓ ALL TESTS PASSED! ✓✓✓");
++    } else {
++        console.log(`\n✗✗✗ ${failed} TEST(S) FAILED ✗✗✗`);
++    }
++    
++    return failed === 0;
++}
++
++runAllTests().then(success => {
++    process.exit(success ? 0 : 1);
++}).catch(err => {
++    console.error("Fatal error:", err);
++    process.exit(1);
++});
+diff --git a/test_final_verification.js b/test_final_verification.js
+new file mode 100644
+index 0000000..d381cc6
+--- /dev/null
++++ b/test_final_verification.js
+@@ -0,0 +1,131 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function runTest(name, exprStr, data, shouldNotThrow) {
++    console.log(`\n${'='.repeat(70)}`);
++    console.log(`Test: ${name}`);
++    console.log('='.repeat(70));
++    const expr = jsonata(exprStr);
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Data:", JSON.stringify(data));
++        console.log("Expression:", exprStr);
++        console.log("Result:", result);
++        console.log("Result type:", typeof result);
++        if (shouldNotThrow) {
++            console.log("✓ PASS - No error thrown (expected behavior)");
++            return true;
++        }
++    } catch (err) {
++        console.log("Data:", JSON.stringify(data));
++        console.log("Expression:", exprStr);
++        console.log("✗ FAIL - Error thrown:");
++        console.log("  Message:", err.message);
++        console.log("  Code:", err.code);
++        if (shouldNotThrow) {
++            console.log("  This should not have thrown an error!");
++            return false;
++        }
++    }
++    return true;
++}
++
++async function runAllTests() {
++    console.log("FINAL VERIFICATION OF FIX FOR $each AND $sift WITH UNDEFINED/NULL");
++    
++    let passed = 0;
++    let failed = 0;
++    
++    // Test cases for $each
++    const eachTests = [
++        {
++            name: "$each with undefined (input.data doesn't exist)",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$each with null input",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {"data": null}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$each with empty object",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {"data": {}}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$each with object with data",
++            expr: '$each(input.data, function ($v,$k) {$v})',
++            data: {"input": {"data": {"a": 1, "b": 2}}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$each with user-defined function (like test suite)",
++            expr: "$each({one: 1, four: 4, nine: 9, sixteen: 16}, $squareroot)",
++            data: {"A": 1, "B": 2, "C": 3, "D": 4},
++            shouldNotThrow: true
++        }
++    ];
++    
++    // Test cases for $sift
++    const siftTests = [
++        {
++            name: "$sift with undefined input",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$sift with null input",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {"data": null}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$sift with empty object",
++            expr: '$sift(input.data, function ($v,$k) {true})',
++            data: {"input": {"data": {}}, "output": {}},
++            shouldNotThrow: true
++        },
++        {
++            name: "$sift with object",
++            expr: '$sift(input.data, function ($v,$k) {$v > 2})',
++            data: {"input": {"data": {"a": 1, "b": 3, "c": 5}}, "output": {}},
++            shouldNotThrow: true
++        }
++    ];
++    
++    // Run all tests
++    for (const test of [...eachTests, ...siftTests]) {
++        if (await runTest(test.name, test.expr, test.data, test.shouldNotThrow)) {
++            passed++;
++        } else {
++            failed++;
++        }
++    }
++    
++    console.log(`\n${'='.repeat(70)}`);
++    console.log(`SUMMARY`);
++    console.log('='.repeat(70));
++    console.log(`Total: ${passed + failed}, Passed: ${passed}, Failed: ${failed}`);
++    
++    if (failed === 0) {
++        console.log("\n✓✓✓ ALL TESTS PASSED! ✓✓✓");
++        console.log("The fix successfully handles undefined and null values in $each and $sift.");
++    } else {
++        console.log(`\n✗✗✗ ${failed} TEST(S) FAILED ✗✗✗`);
++    }
++    console.log('='.repeat(70));
++    
++    return failed === 0;
++}
++
++runAllTests().then(success => {
++    process.exit(success ? 0 : 1);
++}).catch(err => {
++    console.error("Fatal error:", err);
++    process.exit(1);
++});
+diff --git a/test_from_root.js b/test_from_root.js
+new file mode 100644
+index 0000000..ee38d28
+--- /dev/null
++++ b/test_from_root.js
+@@ -0,0 +1,43 @@
++var jsonata = require("./testbed/src/jsonata");
++
++var testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++async function test() {
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/test_from_root2.js b/test_from_root2.js
+new file mode 100644
+index 0000000..a0c51f7
+--- /dev/null
++++ b/test_from_root2.js
+@@ -0,0 +1,43 @@
++var jsonata = require("/testbed/src/jsonata");
++
++var testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++async function test() {
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++    
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/test_issue_repro.js b/test_issue_repro.js
+new file mode 100644
+index 0000000..0087999
+--- /dev/null
++++ b/test_issue_repro.js
+@@ -0,0 +1,37 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Reproducing the exact issue from PR description:");
++    console.log("Data: {\"input\": {}, \"output\": {}}");
++    console.log("Expression: ($output := $each(input.data, function ($v,$k) {$v}))");
++    
++    const data = {
++        "input": {},
++        "output": {}
++    };
++    
++    const expr = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        })
++    )`);
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("\nResult:", result);
++        console.log("Type:", typeof result);
++        
++        // Also test the value of $output
++        const expr2 = jsonata('$output');
++        const result2 = await expr2.evaluate(data);
++        console.log("\nValue of $output:", result2);
++        console.log("Type:", typeof result2);
++    } catch (err) {
++        console.log("\nError:", err.message);
++        console.log("Code:", err.code);
++        console.log("\nThis is the bug - it should not throw an error!");
++    }
++}
++
++test();
+diff --git a/test_keys_null.js b/test_keys_null.js
+new file mode 100644
+index 0000000..27a15fe
+--- /dev/null
++++ b/test_keys_null.js
+@@ -0,0 +1,8 @@
++try {
++    const arr = [null];
++    console.log("Object.keys([null]):", Object.keys(arr));
++    console.log("arr[null]:", arr[null]);
++    console.log("arr[0]:", arr[0]);
++} catch (err) {
++    console.log("Error:", err.message);
++}
+diff --git a/test_lambda.js b/test_lambda.js
+new file mode 100644
+index 0000000..7cc1bc6
+--- /dev/null
++++ b/test_lambda.js
+@@ -0,0 +1,47 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: Using lambda with function keyword");
++    const expr1 = jsonata("$each({a: 1, b: 2}, function ($v,$k) {$v})");
++    
++    try {
++        const result1 = await expr1.evaluate({});
++        console.log("Result:", result1);
++        console.log("Is array?", Array.isArray(result1));
++        if (result1 && Array.isArray(result1)) {
++            console.log("Length:", result1.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: Using lambda with short form");
++    const expr2 = jsonata("$each({a: 1, b: 2}, $)");
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Is array?", Array.isArray(result2));
++        if (result2 && Array.isArray(result2)) {
++            console.log("Length:", result2.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 3: Using arrow function");
++    const expr3 = jsonata("$each({a: 1, b: 2}, ($v,$k) => $v)");
++    
++    try {
++        const result3 = await expr3.evaluate({});
++        console.log("Result:", result3);
++        console.log("Is array?", Array.isArray(result3));
++        if (result3 && Array.isArray(result3)) {
++            console.log("Length:", result3.length);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_map_null.js b/test_map_null.js
+new file mode 100644
+index 0000000..d1fb4e9
+--- /dev/null
++++ b/test_map_null.js
+@@ -0,0 +1,27 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $map with null input");
++    const expr = jsonata(`
++    (
++        $output := $map(input.data, function ($v) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": { "data": null },
++        "output": {}
++    };
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_minimal.js b/test_minimal.js
+new file mode 100644
+index 0000000..9b65758
+--- /dev/null
++++ b/test_minimal.js
+@@ -0,0 +1,11 @@
++const jsonata = require("/testbed/src/jsonata.js");
++const data = {A: 1, B: 2, C: 3, D: 4};
++const expr = jsonata("$each({one: 1, four: 4, nine: 9, sixteen: 16}, $squareroot)");
++expr.assign("squareroot", function(num) { return Math.sqrt(num); });
++expr.evaluate(data).then(r => {
++    console.log("Result:", r);
++    console.log("Length:", r.length);
++}).catch(e => {
++    console.log("Error:", e.message);
++    console.log("Stack:", e.stack);
++});
+diff --git a/test_null.js b/test_null.js
+new file mode 100644
+index 0000000..1cd07a4
+--- /dev/null
++++ b/test_null.js
+@@ -0,0 +1,27 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $each with null input (explicitly set to null)");
++    const expr = jsonata(`
++    (
++        $output := $each(input.data, function ($v,$k) {
++            $v
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": { "data": null },
++        "output": {}
++    };
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_parse.js b/test_parse.js
+new file mode 100644
+index 0000000..f186923
+--- /dev/null
++++ b/test_parse.js
+@@ -0,0 +1,21 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: Checking if keepArray is set");
++    
++    // Test with simple expression
++    const expr = jsonata("$each({a: 1, b: 2}, function ($v,$k) {$v})");
++    
++    console.log("Expression AST:");
++    console.log(JSON.stringify(expr._ast, null, 2));
++    
++    try {
++        const result = await expr.evaluate({});
++        console.log("\nResult:", result);
++        console.log("Type:", typeof result);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_sift.js b/test_sift.js
+new file mode 100644
+index 0000000..3204a36
+--- /dev/null
++++ b/test_sift.js
+@@ -0,0 +1,27 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $sift with undefined input");
++    const expr = jsonata(`
++    (
++        $output := $sift(input.data, function ($v,$k) {
++            true
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": {},
++        "output": {}
++    };
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_sift_null.js b/test_sift_null.js
+new file mode 100644
+index 0000000..05403c9
+--- /dev/null
++++ b/test_sift_null.js
+@@ -0,0 +1,27 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: $sift with null input");
++    const expr = jsonata(`
++    (
++        $output := $sift(input.data, function ($v,$k) {
++            true
++        });
++        $output
++    )`);
++    
++    const data = {
++        "input": { "data": null },
++        "output": {}
++    };
++    
++    try {
++        const result = await expr.evaluate(data);
++        console.log("Result:", result);
++    } catch (err) {
++        console.log("Error:", err.message);
++        console.log("Code:", err.code);
++    }
++}
++
++test();
+diff --git a/test_sig_a.js b/test_sig_a.js
+new file mode 100644
+index 0000000..867feba
+--- /dev/null
++++ b/test_sig_a.js
+@@ -0,0 +1,22 @@
++const parseSignature = require('/testbed/src/signature.js');
++
++const signature = parseSignature('<af>');
++console.log("Signature for map:", signature.definition);
++
++// Test with null
++console.log("\nTest with null and function:");
++try {
++    const result = signature.validate([null, function(){}], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code, "Value:", err.value, "Index:", err.index);
++}
++
++// Test with undefined
++console.log("\nTest with undefined and function:");
++try {
++    const result = signature.validate([undefined, function(){}], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code, "Value:", err.value, "Index:", err.index);
++}
+diff --git a/test_sig_plain_func.js b/test_sig_plain_func.js
+new file mode 100644
+index 0000000..4dee6b0
+--- /dev/null
++++ b/test_sig_plain_func.js
+@@ -0,0 +1,22 @@
++const parseSignature = require('/testbed/src/signature.js');
++
++const signature = parseSignature('<xf:a>');
++
++console.log("Testing signature validation with plain function:");
++console.log("Signature:", signature.definition);
++
++const plainFunc = function(num) { return Math.sqrt(num); };
++
++console.log("\nPlain function:");
++console.log("  typeof:", typeof plainFunc);
++console.log("  _jsonata_function?:", plainFunc._jsonata_function);
++console.log("  _jsonata_lambda?:", plainFunc._jsonata_lambda);
++
++console.log("\nTest validation with object and plain function:");
++try {
++    const result = signature.validate([{a: 1}, plainFunc], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err);
++    console.log("Error code:", err.code);
++}
+diff --git a/test_sig_validation.js b/test_sig_validation.js
+new file mode 100644
+index 0000000..e823800
+--- /dev/null
++++ b/test_sig_validation.js
+@@ -0,0 +1,44 @@
++const parseSignature = require('/testbed/src/signature.js');
++
++// Test with map signature <af>
++const sig_map = parseSignature('<af>');
++console.log("Map signature:", sig_map.definition);
++
++console.log("\nTest 1: map with null and function:");
++try {
++    const result = sig_map.validate([null, function(){}], {});
++    console.log("Result:", result);
++    console.log("Result[0] is array?", Array.isArray(result[0]));
++    console.log("Result[0]:", result[0]);
++} catch (err) {
++    console.log("Error:", err.code);
++}
++
++console.log("\nTest 2: map with undefined and function:");
++try {
++    const result = sig_map.validate([undefined, function(){}], {});
++    console.log("Result:", result);
++    console.log("Result[0]:", result[0]);
++} catch (err) {
++    console.log("Error:", err.code);
++}
++
++// Test with each signature <o-f:a>
++const sig_each = parseSignature('<o-f:a>');
++console.log("\n\nEach signature:", sig_each.definition);
++
++console.log("\nTest 3: each with null and function:");
++try {
++    const result = sig_each.validate([null, function(){}], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code);
++}
++
++console.log("\nTest 4: each with undefined and function:");
++try {
++    const result = sig_each.validate([undefined, function(){}], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code);
++}
+diff --git a/test_sig_validation_func.js b/test_sig_validation_func.js
+new file mode 100644
+index 0000000..d695e8f
+--- /dev/null
++++ b/test_sig_validation_func.js
+@@ -0,0 +1,21 @@
++const parseSignature = require('/testbed/src/signature.js');
++
++const signature = parseSignature('<xf:a>');
++
++console.log("Testing signature validation with function argument:");
++console.log("Signature:", signature.definition);
++
++// Test with object and lambda
++const expr = jsonata("function ($v,$k) {$v}");
++console.log("\nEvaluating lambda:");
++const lambda = expr.evaluate({});
++console.log("Lambda:", lambda);
++
++// Test validation
++console.log("\nTest validation with object and lambda:");
++try {
++    const result = signature.validate([{a: 1}, lambda], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err);
++}
+diff --git a/test_sig_validation_func2.js b/test_sig_validation_func2.js
+new file mode 100644
+index 0000000..631fb9e
+--- /dev/null
++++ b/test_sig_validation_func2.js
+@@ -0,0 +1,31 @@
++const jsonata = require('/testbed/src/jsonata.js');
++const parseSignature = require('/testbed/src/signature.js');
++
++const signature = parseSignature('<xf:a>');
++
++console.log("Testing signature validation with function argument:");
++console.log("Signature:", signature.definition);
++
++// Test with object and lambda
++const expr = jsonata("function ($v,$k) {$v}");
++console.log("\nEvaluating lambda:");
++expr.evaluate({}).then(lambda => {
++    console.log("Lambda:", lambda);
++    console.log("Lambda type:", typeof lambda);
++    console.log("Lambda is object?", typeof lambda === 'object');
++    if (lambda && typeof lambda === 'object') {
++        console.log("Lambda._jsonata_lambda?", lambda._jsonata_lambda);
++    }
++    
++    // Test validation
++    console.log("\nTest validation with object and lambda:");
++    try {
++        const result = signature.validate([{a: 1}, lambda], {});
++        console.log("Result:", result);
++        console.log("Result[1] type:", typeof result[1]);
++    } catch (err) {
++        console.log("Error:", err);
++    }
++}).catch(err => {
++    console.log("Error evaluating lambda:", err);
++});
+diff --git a/test_signature.js b/test_signature.js
+new file mode 100644
+index 0000000..82823c0
+--- /dev/null
++++ b/test_signature.js
+@@ -0,0 +1,31 @@
++const parseSignature = require('/testbed/src/signature.js');
++
++const signature = parseSignature('<o-f:a>');
++console.log("Signature:", signature.definition);
++
++// Test with undefined
++console.log("\nTest with undefined:");
++try {
++    const result = signature.validate([undefined], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.message, "Code:", err.code);
++}
++
++// Test with null
++console.log("\nTest with null:");
++try {
++    const result = signature.validate([null], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.message, "Code:", err.code);
++}
++
++// Test with object
++console.log("\nTest with object:");
++try {
++    const result = signature.validate([{a: 1}], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.message, "Code:", err.code);
++}
+diff --git a/test_signature2.js b/test_signature2.js
+new file mode 100644
+index 0000000..84f696b
+--- /dev/null
++++ b/test_signature2.js
+@@ -0,0 +1,22 @@
++const parseSignature = require('/testbed/src/signature.js');
++
++const signature = parseSignature('<o-f:a>');
++console.log("Signature definition:", signature.definition);
++
++// Test with undefined
++console.log("\nTest with undefined:");
++try {
++    const result = signature.validate([undefined], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err);
++}
++
++// Test with null
++console.log("\nTest with null:");
++try {
++    const result = signature.validate([null], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err);
++}
+diff --git a/test_signature3.js b/test_signature3.js
+new file mode 100644
+index 0000000..a1d4cd4
+--- /dev/null
++++ b/test_signature3.js
+@@ -0,0 +1,40 @@
++const parseSignature = require('/testbed/src/signature.js');
++
++const signature = parseSignature('<o-f:a>');
++console.log("Signature definition:", signature.definition);
++
++// Test with object and undefined function
++console.log("\nTest with object and undefined:");
++try {
++    const result = signature.validate([{a: 1}, undefined], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code, "Value:", err.value, "Index:", err.index);
++}
++
++// Test with object and null function
++console.log("\nTest with object and null:");
++try {
++    const result = signature.validate([{a: 1}, null], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code, "Value:", err.value, "Index:", err.index);
++}
++
++// Test with object and function
++console.log("\nTest with object and function:");
++try {
++    const result = signature.validate([{a: 1}, function(){}], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code, "Value:", err.value, "Index:", err.index);
++}
++
++// Test with undefined and function
++console.log("\nTest with undefined and function:");
++try {
++    const result = signature.validate([undefined, function(){}], {});
++    console.log("Result:", result);
++} catch (err) {
++    console.log("Error:", err.code, "Value:", err.value, "Index:", err.index);
++}
+diff --git a/test_trace.js b/test_trace.js
+new file mode 100644
+index 0000000..91ae1d9
+--- /dev/null
++++ b/test_trace.js
+@@ -0,0 +1,27 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: tracing the result");
++    
++    // First, let's call $each directly without assigning to a variable
++    const expr1 = jsonata('$each(input.data, function ($v,$k) {$v})');
++    
++    const data = {
++        "input": { "data": {} },
++        "output": {}
++    };
++    
++    try {
++        const result = await expr1.evaluate(data);
++        console.log("Result from evaluate:", result);
++        console.log("Type:", typeof result);
++        console.log("=== Is it really undefined? ===");
++        console.log("result === undefined:", result === undefined);
++        console.log("result === null:", result === null);
++        console.log("JSON.stringify(result):", JSON.stringify(result));
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_trace_func.js b/test_trace_func.js
+new file mode 100644
+index 0000000..4c5ccda
+--- /dev/null
++++ b/test_trace_func.js
+@@ -0,0 +1,33 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test: Tracing function evaluation");
++    
++    // First, let's check if the function is being evaluated correctly
++    const expr1 = jsonata("$each({a: 1, b: 2}, function ($v,$k) {$v})");
++    
++    // Let's look at the AST
++    // We can't access _ast directly, so let's see if we can trace the function
++    
++    const context = {
++        createSequence: () => { const seq = []; seq.sequence = true; return seq; }
++    };
++    
++    // Manually call each to see what happens
++    const fn = require('/testbed/src/functions.js');
++    const func = function($v, $k) { 
++        console.log("  Function called with: $v=", $v, "$k=", $k);
++        return $v; 
++    };
++    
++    console.log("\nCalling each directly:");
++    const result = await fn.each.call(context, {a: 1, b: 2}, func);
++    console.log("Result:", result);
++    console.log("Length:", result.length);
++    
++    console.log("\nCalling through evaluate:");
++    const evalResult = await expr1.evaluate({});
++    console.log("Result:", evalResult);
++}
++
++test();
+diff --git a/test_var_binding.js b/test_var_binding.js
+new file mode 100644
+index 0000000..f7cd9b6
+--- /dev/null
++++ b/test_var_binding.js
+@@ -0,0 +1,47 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    console.log("Test 1: Using variable binding");
++    const expr1 = jsonata(`
++    (
++        $obj := {a: 1, b: 2};
++        $each($obj, function ($v,$k) {$v})
++    )`);
++    
++    try {
++        const result1 = await expr1.evaluate({});
++        console.log("Result:", result1);
++        console.log("Type:", typeof result1);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: Using function directly in expression body");
++    const expr2 = jsonata(`
++    (
++        $result := $each({a: 1, b: 2}, function ($v,$k) {$v});
++        $result
++    )`);
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Type:", typeof result2);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 3: Using function as last expression in block");
++    const expr3 = jsonata(`
++    $each({a: 1, b: 2}, function ($v,$k) {$v})`);
++    
++    try {
++        const result3 = await expr3.evaluate({});
++        console.log("Result:", result3);
++        console.log("Type:", typeof result3);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_with_clear_cache.js b/test_with_clear_cache.js
+new file mode 100644
+index 0000000..96ab3b5
+--- /dev/null
++++ b/test_with_clear_cache.js
+@@ -0,0 +1,48 @@
++// Clear require cache
++Object.keys(require.cache).forEach(function(key) {
++    delete require.cache[key];
++});
++
++const jsonata = require("/testbed/src/jsonata");
++
++const testdata2 = {
++    Account: {
++        "Account Name": "Firefly",
++        Order: [
++            {
++                OrderID: "order103",
++                Product: [
++                    {
++                        "Product Name": "Bowler Hat",
++                        ProductID: 858383,
++                        SKU: "0406654608",
++                        Description: {
++                            Colour: "Purple",
++                            Width: 300,
++                            Height: 200,
++                            Depth: 210,
++                            Weight: 0.75
++                        },
++                        Price: 34.45,
++                        Quantity: 2
++                    }
++                ]
++            }
++        ]
++    }
++};
++
++async function test() {
++    var expr = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    var result = await expr.evaluate(testdata2);
++    var expected = [1, 2, 3, 4];
++
++    console.log("Result:", result);
++    console.log("Expected:", expected);
++    console.log("Match:", JSON.stringify(result) === JSON.stringify(expected));
++}
++
++test();
+diff --git a/test_with_context.js b/test_with_context.js
+new file mode 100644
+index 0000000..36d7b26
+--- /dev/null
++++ b/test_with_context.js
+@@ -0,0 +1,43 @@
++const fn = require('/testbed/src/functions.js');
++
++async function test() {
++    console.log("Test 1: calling each with empty object");
++    const context1 = {
++        createSequence: () => { const seq = []; seq.sequence = true; return seq; }
++    };
++    const result1 = await fn.each.call(context1, {}, function(v, k) { return v; });
++    console.log("Result:", result1);
++    console.log("Type:", typeof result1);
++    console.log("Is array?", Array.isArray(result1));
++    if (result1 && Array.isArray(result1)) {
++        console.log("Length:", result1.length);
++        console.log("Is sequence?", result1.sequence);
++    }
++    
++    console.log("\nTest 2: calling each with object with data");
++    const context2 = {
++        createSequence: () => { const seq = []; seq.sequence = true; return seq; }
++    };
++    const result2 = await fn.each.call(context2, {a: 1, b: 2}, function(v, k) { return v; });
++    console.log("Result:", result2);
++    console.log("Type:", typeof result2);
++    console.log("Is array?", Array.isArray(result2));
++    if (result2 && Array.isArray(result2)) {
++        console.log("Length:", result2.length);
++        console.log("Is sequence?", result2.sequence);
++    }
++    
++    console.log("\nTest 3: calling each with undefined");
++    const context3 = {
++        createSequence: () => { const seq = []; seq.sequence = true; return seq; }
++    };
++    try {
++        const result3 = await fn.each.call(context3, undefined, function(v, k) { return v; });
++        console.log("Result:", result3);
++        console.log("Type:", typeof result3);
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_with_data.js b/test_with_data.js
+new file mode 100644
+index 0000000..86d25fc
+--- /dev/null
++++ b/test_with_data.js
+@@ -0,0 +1,45 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    console.log("Test 1: evaluate with testdata2");
++    const expr1 = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr1.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result1 = await expr1.evaluate(testdata2);
++        console.log("Result:", result1);
++        console.log("Type:", typeof result1);
++        console.log("Is array?", Array.isArray(result1));
++        if (result1 && Array.isArray(result1)) {
++            console.log("Length:", result1.length);
++            console.log("Is sequence?", result1.sequence);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++    
++    console.log("\nTest 2: evaluate with empty object");
++    const expr2 = jsonata("$each({'one': 1, 'four': 4, 'nine': 9, 'sixteen': 16}, $squareroot)");
++    expr2.assign("squareroot", function(num) {
++        return Math.sqrt(num);
++    });
++    
++    try {
++        const result2 = await expr2.evaluate({});
++        console.log("Result:", result2);
++        console.log("Type:", typeof result2);
++        console.log("Is array?", Array.isArray(result2));
++        if (result2 && Array.isArray(result2)) {
++            console.log("Length:", result2.length);
++            console.log("Is sequence?", result2.sequence);
++        }
++    } catch (err) {
++        console.log("Error:", err.message);
++    }
++}
++
++test();
+diff --git a/test_with_testdata.js b/test_with_testdata.js
+new file mode 100644
+index 0000000..7c8d326
+--- /dev/null
++++ b/test_with_testdata.js
+@@ -0,0 +1,40 @@
++const jsonata = require('/testbed/src/jsonata.js');
++
++async function test() {
++    const testdata2 = {"A" : 1, "B" : 2, "C" : 3, "D" : 4};
++    
++    console.log("Test 1: With testdata2, using assigned function");
++    const expr1 = jsonata("$each({a: 1, b: 2}, $squareroot)");
++    expr1.assign("squareroot", function(num) {
++        return num;
++    });
++    const result1 = await expr1.evaluate(testdata2);
++    console.log("Result:", result1);
++    console.log("Is array?", Array.isArray(result1));
++    if (Array.isArray(result1)) {
++        console.log("Length:", result1.length);
++    }
++    
++    console.log("\nTest 2: With testdata2, using inline lambda");
++    const expr2 = jsonata("$each({a: 1, b: 2}, function ($v) {$v})");
++    const result2 = await expr2.evaluate(testdata2);
++    console.log("Result:", result2);
++    console.log("Is array?", Array.isArray(result2));
++    if (Array.isArray(result2)) {
++        console.log("Length:", result2.length);
++    }
++    
++    console.log("\nTest 3: With empty object, using assigned function");
++    const expr3 = jsonata("$each({a: 1, b: 2}, $squareroot)");
++    expr3.assign("squareroot", function(num) {
++        return num;
++    });
++    const result3 = await expr3.evaluate({});
++    console.log("Result:", result3);
++    console.log("Is array?", Array.isArray(result3));
++    if (Array.isArray(result3)) {
++        console.log("Length:", result3.length);
++    }
++}
++
++test();

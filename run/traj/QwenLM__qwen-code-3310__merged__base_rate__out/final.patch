@@ -1,0 +1,500 @@
+diff --git a/packages/cli/src/ui/components/InputPrompt.test.tsx b/packages/cli/src/ui/components/InputPrompt.test.tsx
+index fb2c90e..9c57676 100644
+--- a/packages/cli/src/ui/components/InputPrompt.test.tsx
++++ b/packages/cli/src/ui/components/InputPrompt.test.tsx
+@@ -25,7 +25,7 @@ import type { UseReverseSearchCompletionReturn } from '../hooks/useReverseSearch
+ import { useReverseSearchCompletion } from '../hooks/useReverseSearchCompletion.js';
+ import * as clipboardUtils from '../utils/clipboardUtils.js';
+ import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
+-import stripAnsi from 'strip-ansi';
++import * as stripAnsiModule from 'strip-ansi';
+ import chalk from 'chalk';
+ import { useUIState } from '../contexts/UIStateContext.js';
+ import { useUIActions } from '../contexts/UIActionsContext.js';
+diff --git a/packages/cli/src/ui/components/messages/ConversationMessages.tsx b/packages/cli/src/ui/components/messages/ConversationMessages.tsx
+index 526bc9c..ee2e634 100644
+--- a/packages/cli/src/ui/components/messages/ConversationMessages.tsx
++++ b/packages/cli/src/ui/components/messages/ConversationMessages.tsx
+@@ -6,7 +6,7 @@
+ 
+ import type React from 'react';
+ import { Box, Text } from 'ink';
+-import stringWidth from 'string-width';
++import * as stringWidthModule from 'string-width';
+ import { MarkdownDisplay } from '../../utils/MarkdownDisplay.js';
+ import { theme } from '../../semantic-colors.js';
+ import {
+@@ -82,7 +82,7 @@ interface ContinuationMarkdownMessageProps {
+ 
+ function getPrefixWidth(prefix: string): number {
+   // Reserve one extra column so text never touches the prefix glyph.
+-  return stringWidth(prefix) + 1;
++  return stringWidthModule.default(prefix) + 1;
+ }
+ 
+ const PrefixedTextMessage: React.FC<PrefixedTextMessageProps> = ({
+diff --git a/packages/cli/src/ui/components/messages/StatusMessages.tsx b/packages/cli/src/ui/components/messages/StatusMessages.tsx
+index ad7ff65..fbc4d16 100644
+--- a/packages/cli/src/ui/components/messages/StatusMessages.tsx
++++ b/packages/cli/src/ui/components/messages/StatusMessages.tsx
+@@ -7,7 +7,7 @@
+ import type React from 'react';
+ import { Box, Text } from 'ink';
+ import Link from 'ink-link';
+-import stringWidth from 'string-width';
++import * as stringWidthModule from 'string-width';
+ import { theme } from '../../semantic-colors.js';
+ import { RenderInline } from '../../utils/InlineMarkdownRenderer.js';
+ 
+@@ -42,7 +42,7 @@ export const StatusMessage: React.FC<StatusMessageProps> = ({
+     return null;
+   }
+ 
+-  const prefixWidth = stringWidth(prefix) + 1;
++  const prefixWidth = stringWidthModule.default(prefix) + 1;
+ 
+   return (
+     <Box flexDirection="row">
+diff --git a/packages/cli/src/ui/components/shared/MaxSizedBox.tsx b/packages/cli/src/ui/components/shared/MaxSizedBox.tsx
+index 0572a0f..6f4ac58 100644
+--- a/packages/cli/src/ui/components/shared/MaxSizedBox.tsx
++++ b/packages/cli/src/ui/components/shared/MaxSizedBox.tsx
+@@ -6,7 +6,7 @@
+ 
+ import React, { Fragment, useEffect, useId } from 'react';
+ import { Box, Text } from 'ink';
+-import stringWidth from 'string-width';
++import * as stringWidthModule from 'string-width';
+ import { theme } from '../../semantic-colors.js';
+ import { toCodePoints } from '../../utils/textUtils.js';
+ import { useOverflowActions } from '../../contexts/OverflowContext.js';
+@@ -400,7 +400,7 @@ function layoutInkElementAsStyledText(
+   // First, lay out the non-wrapping segments
+   row.noWrapSegments.forEach((segment) => {
+     nonWrappingContent.push(segment);
+-    noWrappingWidth += stringWidth(segment.text);
++    noWrappingWidth += stringWidthModule.default(segment.text);
+   });
+ 
+   if (row.segments.length === 0) {
+@@ -455,17 +455,17 @@ function layoutInkElementAsStyledText(
+         }
+ 
+         if (text) {
+-          const textWidth = stringWidth(text);
++          const textWidth = stringWidthModule.default(text);
+ 
+           // When there's no room for wrapping content, be very conservative
+           // For lines after the first line break, show only ellipsis if the text would be truncated
+           if (index > 0 && textWidth > 0) {
+             // This is content after a line break - just show ellipsis to indicate truncation
+             currentLine.push({ text: '…', props: {} });
+-            currentLineWidth = stringWidth('…');
++            currentLineWidth = stringWidthModule.default('…');
+           } else {
+             // This is the first line or a continuation, try to fit what we can
+-            const maxContentWidth = Math.max(0, maxWidth - stringWidth('…'));
++            const maxContentWidth = Math.max(0, maxWidth - stringWidthModule.default('…'));
+ 
+             if (textWidth <= maxContentWidth && currentLineWidth === 0) {
+               // Text fits completely on this line
+@@ -478,7 +478,7 @@ function layoutInkElementAsStyledText(
+               let sliceEndIndex = 0;
+ 
+               for (const char of codePoints) {
+-                const charWidth = stringWidth(char);
++                const charWidth = stringWidthModule.default(char);
+                 if (truncatedWidth + charWidth > maxContentWidth) {
+                   break;
+                 }
+@@ -491,7 +491,7 @@ function layoutInkElementAsStyledText(
+                 currentLine.push({ text: slice, props: segment.props });
+               }
+               currentLine.push({ text: '…', props: {} });
+-              currentLineWidth = truncatedWidth + stringWidth('…');
++              currentLineWidth = truncatedWidth + stringWidthModule.default('…');
+             }
+           }
+         }
+@@ -562,7 +562,7 @@ function layoutInkElementAsStyledText(
+ 
+       words.forEach((word) => {
+         if (!word) return;
+-        const wordWidth = stringWidth(word);
++        const wordWidth = stringWidthModule.default(word);
+ 
+         if (
+           wrappingPartWidth + wordWidth > availableWidth &&
+@@ -582,7 +582,7 @@ function layoutInkElementAsStyledText(
+             let splitIndex = 0;
+             let currentSplitWidth = 0;
+             for (const char of remainingWordAsCodePoints) {
+-              const charWidth = stringWidth(char);
++              const charWidth = stringWidthModule.default(char);
+               if (
+                 wrappingPartWidth + currentSplitWidth + charWidth >
+                 availableWidth
+@@ -598,7 +598,7 @@ function layoutInkElementAsStyledText(
+                 .slice(0, splitIndex)
+                 .join('');
+               addToWrappingPart(part, segment.props);
+-              wrappingPartWidth += stringWidth(part);
++              wrappingPartWidth += stringWidthModule.default(part);
+               remainingWordAsCodePoints =
+                 remainingWordAsCodePoints.slice(splitIndex);
+             }
+diff --git a/packages/cli/src/ui/components/shared/TextInput.tsx b/packages/cli/src/ui/components/shared/TextInput.tsx
+index 3e7b622..bab53ba 100644
+--- a/packages/cli/src/ui/components/shared/TextInput.tsx
++++ b/packages/cli/src/ui/components/shared/TextInput.tsx
+@@ -7,7 +7,7 @@
+ // no hooks needed beyond keypress handled inside
+ import { Box, Text } from 'ink';
+ import chalk from 'chalk';
+-import stringWidth from 'string-width';
++import * as stringWidthModule from 'string-width';
+ import { useTextBuffer } from './text-buffer.js';
+ import { useKeypress } from '../../hooks/useKeypress.js';
+ import { keyMatchers, Command } from '../../keyMatchers.js';
+@@ -166,7 +166,7 @@ export function TextInput({
+             linesToRender.map((lineText, visualIdxInRenderedSet) => {
+               const cursorVisualRow = cursorVisualRowAbsolute - scrollVisualRow;
+               let display = cpSlice(lineText, 0, inputWidth);
+-              const currentVisualWidth = stringWidth(display);
++              const currentVisualWidth = stringWidthModule.default(display);
+               if (currentVisualWidth < inputWidth) {
+                 display = display + ' '.repeat(inputWidth - currentVisualWidth);
+               }
+diff --git a/packages/cli/src/ui/components/shared/text-buffer.test.ts b/packages/cli/src/ui/components/shared/text-buffer.test.ts
+index da7cbf6..052305c 100644
+--- a/packages/cli/src/ui/components/shared/text-buffer.test.ts
++++ b/packages/cli/src/ui/components/shared/text-buffer.test.ts
+@@ -5,7 +5,7 @@
+  */
+ 
+ import { describe, it, expect, beforeEach } from 'vitest';
+-import stripAnsi from 'strip-ansi';
++import * as stripAnsiModule from 'strip-ansi';
+ import { renderHook, act } from '@testing-library/react';
+ import type {
+   Viewport,
+diff --git a/packages/cli/src/ui/hooks/useStatusLine.test.ts b/packages/cli/src/ui/hooks/useStatusLine.test.ts
+index 369fb2d..64a7a1a 100644
+--- a/packages/cli/src/ui/hooks/useStatusLine.test.ts
++++ b/packages/cli/src/ui/hooks/useStatusLine.test.ts
+@@ -111,6 +111,7 @@ describe('useStatusLine', () => {
+       stdinErrorHandler = undefined;
+       return {
+         stdin: {
++          writable: true,  // Simulate stdin being writable
+           on: vi.fn((_event: string, handler: (err: Error) => void) => {
+             stdinErrorHandler = handler;
+           }),
+diff --git a/packages/cli/src/ui/hooks/useStatusLine.ts b/packages/cli/src/ui/hooks/useStatusLine.ts
+index 3017376..01130ac 100644
+--- a/packages/cli/src/ui/hooks/useStatusLine.ts
++++ b/packages/cli/src/ui/hooks/useStatusLine.ts
+@@ -271,14 +271,25 @@ export function useStatusLine(): {
+ 
+     const child = exec(
+       cmd,
+-      { cwd: cfg.getTargetDir(), timeout: 5000, maxBuffer: 1024 * 10 },
+-      (error, stdout) => {
++      { 
++        cwd: cfg.getTargetDir(), 
++        timeout: 5000, 
++        maxBuffer: 1024 * 10,
++        stdio: ['pipe', 'pipe', 'pipe'],
++      },
++      (error, stdout, stderr) => {
+         if (gen !== generationRef.current) return; // stale
+         activeChildRef.current = undefined;
+-        if (!error && stdout) {
++        // Use stdout if available, otherwise stderr
++        const output = stdout || stderr;
++        if (output) {
+           // Strip only the trailing newline to preserve intentional whitespace.
+-          const line = stdout.replace(/\r?\n$/, '').split(/\r?\n/, 1)[0];
++          const line = output.replace(/\r?\n$/, '').split(/\r?\n/, 1)[0];
+           setOutput(line || null);
++        } else if (error) {
++          // If there's an error and no output, log it and set null
++          debugLog.error('statusline command error:', error.message);
++          setOutput(null);
+         } else {
+           setOutput(null);
+         }
+@@ -288,15 +299,25 @@ export function useStatusLine(): {
+     activeChildRef.current = child;
+ 
+     // Pass structured JSON context via stdin.
+-    // Guard against EPIPE if the child exits before we finish writing.
++    // Guard against errors if the child exits before we finish writing or stdin is not available.
+     if (child.stdin) {
++      // Check if stdin is writable before trying to write
++      if (child.stdin.writable) {
++        try {
++          child.stdin.write(JSON.stringify(input));
++          child.stdin.end();
++        } catch (err) {
++          // Ignore errors if stdin is not writable
++          debugLog.debug('Failed to write to stdin:', err);
++        }
++      }
++      
+       child.stdin.on('error', (err) => {
+-        if ((err as NodeJS.ErrnoException).code !== 'EPIPE') {
++        if ((err as NodeJS.ErrnoException).code !== 'EPIPE' && 
++            (err as NodeJS.ErrnoException).code !== 'EBADF') {
+           debugLog.error('statusline stdin error:', err.message);
+         }
+       });
+-      child.stdin.write(JSON.stringify(input));
+-      child.stdin.end();
+     }
+   }, []); // No deps — reads everything from refs
+ 
+diff --git a/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx b/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx
+index 2403db9..94bb186 100644
+--- a/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx
++++ b/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx
+@@ -7,7 +7,7 @@
+ import React from 'react';
+ import { Text } from 'ink';
+ import { theme } from '../semantic-colors.js';
+-import stringWidth from 'string-width';
++import * as stringWidthModule from 'string-width';
+ import { createDebugLogger } from '@qwen-code/qwen-code-core';
+ 
+ // Constants for Markdown parsing
+@@ -176,5 +176,5 @@ export const getPlainTextLength = (text: string): number => {
+     .replace(/`(.*?)`/g, '$1')
+     .replace(/<u>(.*?)<\/u>/g, '$1')
+     .replace(/.*\[(.*?)\]\(.*\)/g, '$1');
+-  return stringWidth(cleanText);
++  return stringWidthModule.default(cleanText);
+ };
+diff --git a/packages/cli/src/ui/utils/TableRenderer.test.tsx b/packages/cli/src/ui/utils/TableRenderer.test.tsx
+index 51bc466..747fef2 100644
+--- a/packages/cli/src/ui/utils/TableRenderer.test.tsx
++++ b/packages/cli/src/ui/utils/TableRenderer.test.tsx
+@@ -5,8 +5,8 @@
+  */
+ 
+ import { describe, it, expect } from 'vitest';
+-import stripAnsi from 'strip-ansi';
+-import stringWidth from 'string-width';
++import * as stripAnsiModule from 'strip-ansi';
++import * as stringWidthModule from 'string-width';
+ import { renderWithProviders } from '../../test-utils/render.js';
+ import { TableRenderer, type ColumnAlign } from './TableRenderer.js';
+ 
+@@ -37,7 +37,7 @@ describe('<TableRenderer />', () => {
+   const expectAllLinesToHaveSameVisibleWidth = (output: string) => {
+     const lines = getVisibleLines(output);
+     expect(lines.length).toBeGreaterThan(0);
+-    const widths = lines.map((line) => stringWidth(stripAnsi(line)));
++    const widths = lines.map((line) => stringWidthModule.default(stripAnsi(line)));
+     expect(new Set(widths).size).toBe(1);
+   };
+ 
+diff --git a/packages/cli/src/ui/utils/textUtils.ts b/packages/cli/src/ui/utils/textUtils.ts
+index f5513f9..fdd06d9 100644
+--- a/packages/cli/src/ui/utils/textUtils.ts
++++ b/packages/cli/src/ui/utils/textUtils.ts
+@@ -4,10 +4,10 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-import stripAnsi from 'strip-ansi';
+-import ansiRegex from 'ansi-regex';
++import * as stripAnsiModule from 'strip-ansi';
++import * as ansiRegexModule from 'ansi-regex';
+ import { stripVTControlCharacters } from 'node:util';
+-import stringWidth from 'string-width';
++import * as stringWidthModule from 'string-width';
+ 
+ /**
+  * Calculates the maximum width of a multi-line ASCII art string.
+@@ -92,7 +92,7 @@ export function cpSlice(str: string, start: number, end?: number): string {
+  * - CR/LF (0x0D/0x0A) - needed for line breaks
+  */
+ export function stripUnsafeCharacters(str: string): string {
+-  const strippedAnsi = stripAnsi(str);
++  const strippedAnsi = stripAnsiModule.default(str);
+   const strippedVT = stripVTControlCharacters(strippedAnsi);
+ 
+   return toCodePoints(strippedVT)
+@@ -136,7 +136,7 @@ export const getCachedStringWidth = (str: string): number => {
+     return stringWidthCache.get(str)!;
+   }
+ 
+-  const width = stringWidth(str);
++  const width = stringWidthModule.default(str);
+   stringWidthCache.set(str, width);
+ 
+   return width;
+@@ -149,7 +149,7 @@ export const clearStringWidthCache = (): void => {
+   stringWidthCache.clear();
+ };
+ 
+-const regex = ansiRegex();
++const regex = ansiRegexModule.default();
+ 
+ /* Recursively traverses a JSON-like structure (objects, arrays, primitives)
+  * and escapes all ANSI control characters found in any string values.
+diff --git a/packages/cli/test_import.mjs b/packages/cli/test_import.mjs
+new file mode 100644
+index 0000000..91dfb4c
+--- /dev/null
++++ b/packages/cli/test_import.mjs
+@@ -0,0 +1,14 @@
++import * as ansiRegexModule from 'ansi-regex';
++import ansiRegexDefault from 'ansi-regex';
++
++console.log('Namespace:', ansiRegexModule);
++console.log('Default:', ansiRegexDefault);
++console.log('typeof Default:', typeof ansiRegexDefault);
++console.log('ansiRegexModule.default:', ansiRegexModule.default);
++console.log('typeof ansiRegexModule.default:', typeof ansiRegexModule.default);
++
++const regex1 = ansiRegexDefault();
++const regex2 = ansiRegexModule.default();
++console.log('regex1:', regex1);
++console.log('regex2:', regex2);
++console.log('Same?', regex1 === regex2);
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..88b5eca
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,129 @@
++diff --git a/packages/cli/src/ui/components/messages/ConversationMessages.tsx b/packages/cli/src/ui/components/messages/ConversationMessages.tsx
++index c1d0861..ee2e634 100644
++--- a/packages/cli/src/ui/components/messages/ConversationMessages.tsx
+++++ b/packages/cli/src/ui/components/messages/ConversationMessages.tsx
++@@ -82,7 +82,7 @@ interface ContinuationMarkdownMessageProps {
++ 
++ function getPrefixWidth(prefix: string): number {
++   // Reserve one extra column so text never touches the prefix glyph.
++-  return stringWidth(prefix) + 1;
+++  return stringWidthModule.default(prefix) + 1;
++ }
++ 
++ const PrefixedTextMessage: React.FC<PrefixedTextMessageProps> = ({
++diff --git a/packages/cli/src/ui/components/messages/StatusMessages.tsx b/packages/cli/src/ui/components/messages/StatusMessages.tsx
++index d5de93f..fbc4d16 100644
++--- a/packages/cli/src/ui/components/messages/StatusMessages.tsx
+++++ b/packages/cli/src/ui/components/messages/StatusMessages.tsx
++@@ -42,7 +42,7 @@ export const StatusMessage: React.FC<StatusMessageProps> = ({
++     return null;
++   }
++ 
++-  const prefixWidth = stringWidth(prefix) + 1;
+++  const prefixWidth = stringWidthModule.default(prefix) + 1;
++ 
++   return (
++     <Box flexDirection="row">
++diff --git a/packages/cli/src/ui/components/shared/MaxSizedBox.tsx b/packages/cli/src/ui/components/shared/MaxSizedBox.tsx
++index b30a8d9..6f4ac58 100644
++--- a/packages/cli/src/ui/components/shared/MaxSizedBox.tsx
+++++ b/packages/cli/src/ui/components/shared/MaxSizedBox.tsx
++@@ -400,7 +400,7 @@ function layoutInkElementAsStyledText(
++   // First, lay out the non-wrapping segments
++   row.noWrapSegments.forEach((segment) => {
++     nonWrappingContent.push(segment);
++-    noWrappingWidth += stringWidth(segment.text);
+++    noWrappingWidth += stringWidthModule.default(segment.text);
++   });
++ 
++   if (row.segments.length === 0) {
++@@ -455,17 +455,17 @@ function layoutInkElementAsStyledText(
++         }
++ 
++         if (text) {
++-          const textWidth = stringWidth(text);
+++          const textWidth = stringWidthModule.default(text);
++ 
++           // When there's no room for wrapping content, be very conservative
++           // For lines after the first line break, show only ellipsis if the text would be truncated
++           if (index > 0 && textWidth > 0) {
++             // This is content after a line break - just show ellipsis to indicate truncation
++             currentLine.push({ text: '…', props: {} });
++-            currentLineWidth = stringWidth('…');
+++            currentLineWidth = stringWidthModule.default('…');
++           } else {
++             // This is the first line or a continuation, try to fit what we can
++-            const maxContentWidth = Math.max(0, maxWidth - stringWidth('…'));
+++            const maxContentWidth = Math.max(0, maxWidth - stringWidthModule.default('…'));
++ 
++             if (textWidth <= maxContentWidth && currentLineWidth === 0) {
++               // Text fits completely on this line
++@@ -478,7 +478,7 @@ function layoutInkElementAsStyledText(
++               let sliceEndIndex = 0;
++ 
++               for (const char of codePoints) {
++-                const charWidth = stringWidth(char);
+++                const charWidth = stringWidthModule.default(char);
++                 if (truncatedWidth + charWidth > maxContentWidth) {
++                   break;
++                 }
++@@ -491,7 +491,7 @@ function layoutInkElementAsStyledText(
++                 currentLine.push({ text: slice, props: segment.props });
++               }
++               currentLine.push({ text: '…', props: {} });
++-              currentLineWidth = truncatedWidth + stringWidth('…');
+++              currentLineWidth = truncatedWidth + stringWidthModule.default('…');
++             }
++           }
++         }
++@@ -562,7 +562,7 @@ function layoutInkElementAsStyledText(
++ 
++       words.forEach((word) => {
++         if (!word) return;
++-        const wordWidth = stringWidth(word);
+++        const wordWidth = stringWidthModule.default(word);
++ 
++         if (
++           wrappingPartWidth + wordWidth > availableWidth &&
++@@ -582,7 +582,7 @@ function layoutInkElementAsStyledText(
++             let splitIndex = 0;
++             let currentSplitWidth = 0;
++             for (const char of remainingWordAsCodePoints) {
++-              const charWidth = stringWidth(char);
+++              const charWidth = stringWidthModule.default(char);
++               if (
++                 wrappingPartWidth + currentSplitWidth + charWidth >
++                 availableWidth
++@@ -598,7 +598,7 @@ function layoutInkElementAsStyledText(
++                 .slice(0, splitIndex)
++                 .join('');
++               addToWrappingPart(part, segment.props);
++-              wrappingPartWidth += stringWidth(part);
+++              wrappingPartWidth += stringWidthModule.default(part);
++               remainingWordAsCodePoints =
++                 remainingWordAsCodePoints.slice(splitIndex);
++             }
++diff --git a/packages/cli/src/ui/components/shared/TextInput.tsx b/packages/cli/src/ui/components/shared/TextInput.tsx
++index 2f4b72a..bab53ba 100644
++--- a/packages/cli/src/ui/components/shared/TextInput.tsx
+++++ b/packages/cli/src/ui/components/shared/TextInput.tsx
++@@ -166,7 +166,7 @@ export function TextInput({
++             linesToRender.map((lineText, visualIdxInRenderedSet) => {
++               const cursorVisualRow = cursorVisualRowAbsolute - scrollVisualRow;
++               let display = cpSlice(lineText, 0, inputWidth);
++-              const currentVisualWidth = stringWidth(display);
+++              const currentVisualWidth = stringWidthModule.default(display);
++               if (currentVisualWidth < inputWidth) {
++                 display = display + ' '.repeat(inputWidth - currentVisualWidth);
++               }
++diff --git a/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx b/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx
++index 6428d8d..94bb186 100644
++--- a/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx
+++++ b/packages/cli/src/ui/utils/InlineMarkdownRenderer.tsx
++@@ -176,5 +176,5 @@ export const getPlainTextLength = (text: string): number => {
++     .replace(/`(.*?)`/g, '$1')
++     .replace(/<u>(.*?)<\/u>/g, '$1')
++     .replace(/.*\[(.*?)\]\(.*\)/g, '$1');
++-  return stringWidth(cleanText);
+++  return stringWidthModule.default(cleanText);
++ };

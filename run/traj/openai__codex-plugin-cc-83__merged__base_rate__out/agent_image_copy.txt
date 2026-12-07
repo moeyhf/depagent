@@ -1,0 +1,2 @@
+/tmp/mxy593/sandboxes-v2/openai__codex-plugin-cc-83.e3c3d4198ce8
+/tmp/mxy593/sandboxes-v2/_agent_copies/openai__codex-plugin-cc-83.e3c3d4198ce8.2615425.93b73cb6360e4bc49aa79e1b85344f45

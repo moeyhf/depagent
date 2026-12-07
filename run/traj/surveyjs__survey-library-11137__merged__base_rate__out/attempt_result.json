@@ -1,0 +1,11 @@
+{
+  "error": "MINI_DONE steps=250 status=LimitsExceeded out=/output/agent/mini-swe-agent.trajectory.json",
+  "ledger_post_count": 29,
+  "ledger_pre_count": 29,
+  "patch_chars": 8951,
+  "patch_sha256": "ac1ffd36a6c41b5f3daefe2262770767391aa9328d099cdd056afbd5c268d494",
+  "returncode": 0,
+  "schema_version": 1,
+  "status": "step_limit",
+  "trajectory_present": true
+}
