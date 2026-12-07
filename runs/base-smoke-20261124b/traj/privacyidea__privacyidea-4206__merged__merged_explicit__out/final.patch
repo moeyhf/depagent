@@ -1,0 +1,1138 @@
+diff --git a/privacyidea/lib/policy.py b/privacyidea/lib/policy.py
+index cee1123..12a26ca 100644
+--- a/privacyidea/lib/policy.py
++++ b/privacyidea/lib/policy.py
+@@ -1,3 +1,5 @@
++# -*- coding: utf-8 -*-
++#
+ #  2021-09-06 Cornelius Kölbel <cornelius.koelbel@netknights.it>
+ #             Add extended condition for HTTP environment
+ #  2021-02-01 Cornelius Kölbel <cornelius.koelbel@netknights.it>
+@@ -169,12 +171,12 @@ from .log import log_with
+ from configobj import ConfigObj
+ 
+ from operator import itemgetter
++import six
+ import logging
+-from ..models import (Policy, db, save_config_timestamp, Token, PolicyDescription)
++from ..models import (Policy, db, save_config_timestamp, Token)
+ from privacyidea.lib.config import (get_token_classes, get_token_types,
+                                     get_config_object, get_privacyidea_node,
+-                                    get_multichallenge_enrollable_tokentypes,
+-                                    get_email_validators)
++                                    get_multichallenge_enrollable_tokentypes)
+ from privacyidea.lib.error import ParameterError, PolicyError, ResourceNotFoundError, ServerError
+ from privacyidea.lib.realm import get_realms
+ from privacyidea.lib.resolver import get_resolver_list
+@@ -189,9 +191,11 @@ from privacyidea.lib.user import User
+ from privacyidea.lib import _
+ from netaddr import AddrFormatError
+ from privacyidea.lib.error import privacyIDEAError
++import datetime
+ import re
+ import ast
+ import traceback
++from six import string_types
+ 
+ log = logging.getLogger(__name__)
+ 
+@@ -200,7 +204,7 @@ required = False
+ 
+ DEFAULT_ANDROID_APP_URL = "https://play.google.com/store/apps/details?id=it.netknights.piauthenticator"
+ DEFAULT_IOS_APP_URL = "https://apps.apple.com/us/app/privacyidea-authenticator/id1445401301"
+-DEFAULT_PREFERRED_CLIENT_MODE_LIST = ['interactive', 'webauthn', 'poll', 'u2f']
++DEFAULT_PREFERRED_CLIENT_MODE = ['interactive', 'webauthn', 'poll', 'u2f']
+ 
+ 
+ class SCOPE(object):
+@@ -211,7 +215,7 @@ class SCOPE(object):
+     ADMIN = "admin"
+     AUTH = "authentication"
+     AUDIT = "audit"
+-    USER = "user"  # was selfservice
++    USER = "user"   # was selfservice
+     ENROLL = "enrollment"
+     WEBUI = "webui"
+     REGISTER = "register"
+@@ -245,7 +249,6 @@ class ACTION(object):
+     DELETE = "delete"
+     DISABLE = "disable"
+     EMAILCONFIG = "smtpconfig"
+-    EMAILVALIDATION = "email_validation"
+     ENABLE = "enable"
+     ENCRYPTPIN = "encrypt_pin"
+     FORCE_APP_PIN = "force_app_pin"
+@@ -257,7 +260,6 @@ class ACTION(object):
+     LOGINMODE = "login_mode"
+     LOGOUT_REDIRECT = "logout_redirect"
+     LOGOUTTIME = "logout_time"
+-    JWTVALIDITY = "jwt_validity"
+     LOSTTOKEN = 'losttoken'
+     LOSTTOKENPWLEN = "losttoken_PW_length"
+     LOSTTOKENPWCONTENTS = "losttoken_PW_contents"
+@@ -294,8 +296,8 @@ class ACTION(object):
+     REALM = "realm"
+     REGISTRATIONCODE_LENGTH = "registration.length"
+     REGISTRATIONCODE_CONTENTS = "registration.contents"
+-    PASSWORD_LENGTH = "pw.length"  # nosec B105 # policy name
+-    PASSWORD_CONTENTS = "pw.contents"  # nosec B105 # policy name
++    PASSWORD_LENGTH = "pw.length"
++    PASSWORD_CONTENTS = "pw.contents"
+     REMOTE_USER = "remote_user"
+     REQUIREDEMAIL = "requiredemail"
+     RESET = "reset"
+@@ -355,7 +357,6 @@ class ACTION(object):
+     CHANGE_PIN_VIA_VALIDATE = "change_pin_via_validate"
+     RESYNC_VIA_MULTICHALLENGE = "resync_via_multichallenge"
+     ENROLL_VIA_MULTICHALLENGE = "enroll_via_multichallenge"
+-    ENROLL_VIA_MULTICHALLENGE_TEXT = "enroll_via_multichallenge_text"
+     CLIENTTYPE = "clienttype"
+     REGISTERBODY = "registration_body"
+     RESETALLTOKENS = "reset_all_user_tokens"
+@@ -365,7 +366,6 @@ class ACTION(object):
+     SEARCH_ON_ENTER = "search_on_enter"
+     TIMEOUT_ACTION = "timeout_action"
+     AUTH_CACHE = "auth_cache"
+-    DELETION_CONFIRMATION = "deletion_confirmation"
+     HIDE_BUTTONS = "hide_buttons"
+     HIDE_WELCOME = "hide_welcome_info"
+     SHOW_SEED = "show_seed"
+@@ -375,7 +375,7 @@ class ACTION(object):
+     STATISTICSREAD = "statistics_read"
+     STATISTICSDELETE = "statistics_delete"
+     LOGIN_TEXT = "login_text"
+-    DIALOG_NO_TOKEN = "dialog_no_token"  # nosec B105 # policy name
++    DIALOG_NO_TOKEN = "dialog_no_token"
+     SHOW_ANDROID_AUTHENTICATOR = "show_android_privacyidea_authenticator"
+     SHOW_IOS_AUTHENTICATOR = "show_ios_privacyidea_authenticator"
+     SHOW_CUSTOM_AUTHENTICATOR = "show_custom_authenticator"
+@@ -388,23 +388,7 @@ class ACTION(object):
+     TOKENGROUP_LIST = "tokengroup_list"
+     TOKENGROUP_ADD = "tokengroup_add"
+     TOKENGROUP_DELETE = "tokengroup_delete"
+-    SERVICEID_LIST = "serviceid_list"
+-    SERVICEID_ADD = "serviceid_add"
+-    SERVICEID_DELETE = "serviceid_delete"
+     PREFERREDCLIENTMODE = "preferred_client_mode"
+-    REQUIRE_DESCRIPTION = "require_description"
+-    CONTAINER_DESCRIPTION = "container_description"
+-    CONTAINER_INFO = "container_info"
+-    CONTAINER_STATE = "container_state"
+-    CONTAINER_CREATE = "container_create"
+-    CONTAINER_DELETE = "container_delete"
+-    CONTAINER_ADD_TOKEN = "container_add_token"
+-    CONTAINER_REMOVE_TOKEN = "container_remove_token"
+-    CONTAINER_ASSIGN_USER = "container_assign_user"
+-    CONTAINER_UNASSIGN_USER = "container_unassign_user"
+-    CONTAINER_REALMS = "container_realms"
+-    CONTAINER_LIST = "container_list"
+-    FORCE_CHALLENGE_RESPONSE = "force_challenge_response"
+ 
+ 
+ class TYPE(object):
+@@ -423,7 +407,7 @@ class GROUP(object):
+     will be grouped in the UI."""
+     TOOLS = "tools"
+     SYSTEM = "system"
+-    TOKEN = "token"  # nosec B105 # group name
++    TOKEN = "token"
+     ENROLLMENT = "enrollment"
+     GENERAL = "general"
+     MACHINE = "machine"
+@@ -432,9 +416,7 @@ class GROUP(object):
+     MODIFYING_RESPONSE = "modifying response"
+     CONDITIONS = "conditions"
+     SETTING_ACTIONS = "setting actions"
+-    TOKENGROUP = "tokengroup"
+-    SERVICEID = "service ID"
+-    CONTAINER = "container"
++    TOKENGROUP= "tokengroup"
+ 
+ 
+ class MAIN_MENU(object):
+@@ -488,7 +470,7 @@ class CONDITION_SECTION(object):
+     __doc__ = """This is a list of available sections for conditions of policies """
+     USERINFO = "userinfo"
+     TOKENINFO = "tokeninfo"
+-    TOKEN = "token"  # nosec B105 # section name
++    TOKEN = "token"
+     HTTP_REQUEST_HEADER = "HTTP Request header"
+     HTTP_ENVIRONMENT = "HTTP Environment"
+ 
+@@ -509,7 +491,6 @@ class PolicyClass(object):
+ 
+     Hence, reloading the request-local config object also reloads the set of policies.
+     """
+-
+     def __init__(self):
+         pass
+ 
+@@ -540,27 +521,27 @@ class PolicyClass(object):
+         value_excluded = False
+         for value in policy_attributes:
+             if value and value[0] in ["!", "-"] and \
+-                    searchvalue == value[1:]:
++                            searchvalue == value[1:]:
+                 value_excluded = True
+             elif type(searchvalue) == list and value in \
+-                    searchvalue + ["*"]:
++                            searchvalue + ["*"]:
+                 value_found = True
+             elif value in [searchvalue, "*"]:
+                 value_found = True
+             elif type(searchvalue) != list:
+-                # Do not do this search style for resolvers, which come as a list
++                # Do not do this search style for resolvers, which come as a
++                # list
+                 # check regular expression only for exact matches
+                 # avoid matching user1234 -> user1
+-                if re.search("^{0!s}$".format(value), searchvalue):
++                if re.search(u"^{0!s}$".format(value), searchvalue):
+                     value_found = True
+ 
+         return value_found, value_excluded
+ 
+     @log_with(log)
+-    def list_policies(self, name: str = None, scope: str = None, realm: str = None, active: bool = None,
+-                      resolver: str = None, user: str = None, client=None, action=None, pinode=None,
+-                      adminrealm: str = None, adminuser: str = None, sort_by_priority: bool = True,
+-                      additional_realms: list = None):
++    def list_policies(self, name=None, scope=None, realm=None, active=None,
++                      resolver=None, user=None, client=None, action=None, pinode=None,
++                      adminrealm=None, adminuser=None, sort_by_priority=True):
+         """
+         Return the policies, filtered by the given values.
+ 
+@@ -576,27 +557,23 @@ class PolicyClass(object):
+         The only exception is the ``client`` parameter, which does not accept the empty string,
+         and throws a ParameterError if the empty string is passed.
+ 
+-        If additional_realms are passed as well as a user, all policies applicable to a realm of the additional_realms
+-        list or applicable to the user realm combination are returned. The user is only matched in combination with the
+-        realm parameter and not with the additional realms.
+-
+         :param name: The name of the policy
+         :param scope: The scope of the policy
+-        :param realm: The realm of a user in the policy
++        :param realm: The realm in the policy
+         :param active: One of None, True, False: All policies, only active or only inactive policies
+         :param resolver: Only policies with this resolver
+         :param pinode: Only policies with this privacyIDEA node
+         :param user: Only policies with this user
++        :type user: basestring
+         :param client:
+         :param action: Only policies, that contain this very action.
+         :param adminrealm: This is the realm of the admin. This is only
+             evaluated in the scope admin.
+         :param adminuser: This is the username of the admin. This in only
+             evaluated in the scope admin.
+-        :param additional_realms: A list of realms that should be additionally checked besides the user realm
+-            combination
+         :param sort_by_priority: If true, sort the resulting list by priority, ascending
+             by their policy numbers.
++        :type sort_by_priority: bool
+         :return: list of policies
+         :rtype: list of dicts
+         """
+@@ -612,17 +589,11 @@ class PolicyClass(object):
+                 log.debug("Policies after matching {1!s}={2!s}: {0!s}".format(
+                     reduced_policies, searchkey, searchvalue))
+ 
+-        if additional_realms:
+-            if realm and realm not in additional_realms:
+-                additional_realms.append(realm)
+-            p = [("action", action), ("realm", additional_realms)]
+-        else:
+-            p = [("action", action), ("realm", realm)]
+-        q = [("user", user)]
++        p = [("action", action), ("user", user), ("realm", realm)]
+         # If this is an admin-policy, we also do check the adminrealm
+         if scope == SCOPE.ADMIN:
+             p.append(("adminrealm", adminrealm))
+-            q.append(("adminuser", adminuser))
++            p.append(("adminuser", adminuser))
+         for searchkey, searchvalue in p:
+             if searchvalue is not None:
+                 new_policies = []
+@@ -640,36 +611,7 @@ class PolicyClass(object):
+                         if value_found and not value_excluded:
+                             new_policies.append(policy)
+                 reduced_policies = new_policies
+-                log.debug("Policies after matching {1!s}={2!s}: {0!s}".format(
+-                    reduced_policies, searchkey, searchvalue))
+-
+-        for searchkey, searchvalue in q:
+-            if searchvalue is not None:
+-                new_policies = []
+-                # first we find policies, that really match!
+-                # Either with the real value or with a "*"
+-                # values can be excluded by a leading "!" or "-"
+-                for policy in reduced_policies:
+-                    if not policy.get(searchkey):
+-                        # We also find the policies with no distinct information
+-                        # about the request value
+-                        new_policies.append(policy)
+-                    else:
+-                        searchkeys = policy.get(searchkey)
+-                        current_searchvalue = searchvalue
+-                        if policy.get("user_case_insensitive"):
+-                            current_searchvalue = current_searchvalue.lower()
+-                            searchkeys = [x.lower() for x in searchkeys]
+-                        value_found, value_excluded = self._search_value(searchkeys, current_searchvalue)
+-                        if value_found and not value_excluded:
+-                            if searchkey == "user" and additional_realms and len(additional_realms) > 1 and realm:
+-                                # we need to check if the policy is for the correct user realm
+-                                if user in policy.get("user") and realm in policy.get("realm"):
+-                                    new_policies.append(policy)
+-                            else:
+-                                new_policies.append(policy)
+-                reduced_policies = new_policies
+-                log.debug("Policies after matching {1!s}={2!s}: {0!s}".format(
++                log.debug(u"Policies after matching {1!s}={2!s}: {0!s}".format(
+                     reduced_policies, searchkey, searchvalue))
+ 
+         # We need to act individually on the resolver key word
+@@ -686,7 +628,7 @@ class PolicyClass(object):
+                         # of this user in the realm
+                         if not user_resolvers:
+                             user_resolvers = User(user,
+-                                                  realm=realm).get_ordered_resolvers()
++                                                  realm=realm).get_ordererd_resolvers()
+                         for reso in user_resolvers:
+                             value_found, _v_ex = self._search_value(
+                                 policy.get("resolver"), reso)
+@@ -733,7 +675,7 @@ class PolicyClass(object):
+ 
+             new_policies = []
+             for policy in reduced_policies:
+-                log.debug("checking client ip in policy {0!s}.".format(policy))
++                log.debug(u"checking client ip in policy {0!s}.".format(policy))
+                 client_found, client_excluded = check_ip_in_policy(client, policy.get("client"))
+                 if client_found and not client_excluded:
+                     # The client was contained in the defined subnets and was
+@@ -759,7 +701,7 @@ class PolicyClass(object):
+                        resolver=None, user=None, user_object=None, pinode=None,
+                        client=None, action=None, adminrealm=None, adminuser=None, time=None,
+                        sort_by_priority=True, audit_data=None, request_headers=None, serial=None,
+-                       extended_condition_check=None, additional_realms: list = None):
++                       extended_condition_check=None):
+         """
+         Return all policies matching the given context.
+         Optionally, write the matching policies to the audit log.
+@@ -793,8 +735,6 @@ class PolicyClass(object):
+             method will add found policies to the dictionary.
+         :type audit_data: dict or None
+         :param request_headers: A dict with HTTP headers
+-        :param additional_realms: A list of realms that should be additionally checked besides the user realm
+-            combination
+         :return: a list of policy dictionaries
+         """
+         if user_object is not None:
+@@ -819,9 +759,9 @@ class PolicyClass(object):
+         reduced_policies = self.list_policies(name=name, scope=scope, realm=realm, active=active,
+                                               resolver=resolver, user=user, client=client, action=action,
+                                               adminrealm=adminrealm, adminuser=adminuser, pinode=pinode,
+-                                              sort_by_priority=sort_by_priority, additional_realms=additional_realms)
++                                              sort_by_priority=sort_by_priority)
+ 
+-        # filter policy for time. If no time is set or if a time is set, and
++        # filter policy for time. If no time is set or is a time is set and
+         # it matches the time_range, then we add this policy
+         reduced_policies = [policy for policy in reduced_policies if
+                             (policy.get("time") and
+@@ -890,14 +830,14 @@ class PolicyClass(object):
+                                 break
+                         elif section == CONDITION_SECTION.HTTP_ENVIRONMENT:
+                             if not self._policy_matches_request_environ_condition(policy, key, comparator, value,
+-                                                                                  request_headers):
++                                                                                 request_headers):
+                                 include_policy = False
+                                 break
+                         else:
+-                            log.warning("Policy {!r} has condition with unknown section: {!r}".format(
++                            log.warning(u"Policy {!r} has condition with unknown section: {!r}".format(
+                                 policy['name'], section
+                             ))
+-                            raise PolicyError("Policy {!r} has condition with unknown section".format(policy['name']))
++                            raise PolicyError(u"Policy {!r} has condition with unknown section".format(policy['name']))
+             if include_policy:
+                 reduced_policies.append(policy)
+         return reduced_policies
+@@ -916,23 +856,23 @@ class PolicyClass(object):
+                     environ_value = request_environ.get(key)
+                     return compare_values(environ_value, comparator, value)
+                 except Exception as exx:
+-                    log.warning("Error during handling the condition on HTTP environment {!r} "
+-                                "of policy {!r}: {!r}".format(key, policy['name'], exx))
++                    log.warning(u"Error during handling the condition on HTTP environment {!r} "
++                                u"of policy {!r}: {!r}".format(key, policy['name'], exx))
+                     raise PolicyError(
+-                        "Invalid comparison in the HTTP environment conditions of policy {!r}".format(policy['name']))
++                        u"Invalid comparison in the HTTP environment conditions of policy {!r}".format(policy['name']))
+             else:
+-                log.warning("Unknown HTTP environment key referenced in condition of policy "
+-                            "{!r}: {!r}".format(policy["name"], key))
+-                log.warning("Available HTTP environment: {!r}".format(request_environ))
+-                raise PolicyError("Unknown HTTP environment key referenced in condition of policy "
+-                                  "{!r}: {!r}".format(policy["name"], key))
++                log.warning(u"Unknown HTTP environment key referenced in condition of policy "
++                            u"{!r}: {!r}".format(policy["name"], key))
++                log.warning(u"Available HTTP environment: {!r}".format(request_environ))
++                raise PolicyError(u"Unknown HTTP environment key referenced in condition of policy "
++                                  u"{!r}: {!r}".format(policy["name"], key))
+         else:  # pragma: no cover
+-            log.error("Policy {!r} has conditions on HTTP environment, but HTTP environment"
+-                      " is not available. This should not happen - possible "
+-                      "programming error {!s}.".format(policy["name"],
+-                                                       ''.join(traceback.format_stack())))
+-            raise PolicyError("Policy {!r} has conditions on environment {!r}, but HTTP environment"
+-                              " is not available".format(policy["name"], key))
++            log.error(u"Policy {!r} has conditions on HTTP environment, but HTTP environment"
++                      u" is not available. This should not happen - possible "
++                      u"programming error {!s}.".format(policy["name"],
++                                                        ''.join(traceback.format_stack())))
++            raise PolicyError(u"Policy {!r} has conditions on environment {!r}, but HTTP environment"
++                              u" is not available".format(policy["name"], key))
+ 
+     @staticmethod
+     def _policy_matches_request_header_condition(policy, key, comparator, value, request_headers):
+@@ -947,24 +887,24 @@ class PolicyClass(object):
+                     header_value = request_headers.get(key)
+                     return compare_values(header_value, comparator, value)
+                 except Exception as exx:
+-                    log.warning("Error during handling the condition on HTTP header {!r} of policy {!r}: {!r}".format(
++                    log.warning(u"Error during handling the condition on HTTP header {!r} of policy {!r}: {!r}".format(
+                         key, policy['name'], exx
+                     ))
+                     raise PolicyError(
+-                        "Invalid comparison in the HTTP header conditions of policy {!r}".format(policy['name']))
++                        u"Invalid comparison in the HTTP header conditions of policy {!r}".format(policy['name']))
+             else:
+-                log.warning("Unknown HTTP header key referenced in condition of policy "
+-                            "{!r}: {!r}".format(policy["name"], key))
+-                log.warning("Available HTTP headers: {!r}".format(request_headers))
+-                raise PolicyError("Unknown HTTP header key referenced in condition of policy "
+-                                  "{!r}: {!r}".format(policy["name"], key))
++                log.warning(u"Unknown HTTP header key referenced in condition of policy "
++                            u"{!r}: {!r}".format(policy["name"], key))
++                log.warning(u"Available HTTP headers: {!r}".format(request_headers))
++                raise PolicyError(u"Unknown HTTP header key referenced in condition of policy "
++                                  u"{!r}: {!r}".format(policy["name"], key))
+         else:  # pragma: no cover
+-            log.error("Policy {!r} has conditions on HTTP headers, but HTTP header"
+-                      " is not available. This should not happen - possible "
+-                      "programming error {!s}.".format(policy["name"],
+-                                                       ''.join(traceback.format_stack())))
+-            raise PolicyError("Policy {!r} has conditions on headers {!r}, but HTTP header"
+-                              " is not available".format(policy["name"], key))
++            log.error(u"Policy {!r} has conditions on HTTP headers, but HTTP header"
++                      u" is not available. This should not happen - possible "
++                      u"programming error {!s}.".format(policy["name"],
++                                                        ''.join(traceback.format_stack())))
++            raise PolicyError(u"Policy {!r} has conditions on headers {!r}, but HTTP header"
++                              u" is not available".format(policy["name"], key))
+ 
+     @staticmethod
+     def _policy_matches_token_condition(policy, key, comparator, value, db_token):
+@@ -984,22 +924,22 @@ class PolicyClass(object):
+                 try:
+                     return compare_values(db_token.get(key), comparator, value)
+                 except Exception as exx:
+-                    log.warning("Error during handling the condition on token {!r} "
+-                                "of policy {!r}: {!r}".format(key, policy['name'], exx))
+-                    raise PolicyError("Invalid comparison in the 'token' "
+-                                      "conditions of policy {!r}".format(policy['name']))
++                    log.warning(u"Error during handling the condition on token {!r} "
++                                u"of policy {!r}: {!r}".format(key, policy['name'], exx))
++                    raise PolicyError(u"Invalid comparison in the 'token' "
++                                      u"conditions of policy {!r}".format(policy['name']))
+             else:
+-                log.warning("Unknown token column referenced in a "
+-                            "condition of policy {!r}: {!r}".format(policy['name'], key))
++                log.warning(u"Unknown token column referenced in a "
++                            u"condition of policy {!r}: {!r}".format(policy['name'], key))
+                 # If we do have token object but the referenced key is not an attribute of the token,
+                 # we have a misconfiguration and raise an error.
+-                raise PolicyError("Unknown key in the token conditions of policy {!r}".format(policy['name']))
++                raise PolicyError(u"Unknown key in the token conditions of policy {!r}".format(policy['name']))
+         else:  # pragma: no cover
+-            log.error("Policy {!r} has conditions on tokens, but a token object"
+-                      " is not available. This should not happen - possible programming "
+-                      "error: {!s}.".format(policy["name"], ''.join(traceback.format_stack())))
+-            raise PolicyError("Policy {!r} has conditions on tokens, but a token object"
+-                              " is not available".format(policy["name"]))
++            log.error(u"Policy {!r} has conditions on tokens, but a token object"
++                      u" is not available. This should not happen - possible programming "
++                      u"error: {!s}.".format(policy["name"], ''.join(traceback.format_stack())))
++            raise PolicyError(u"Policy {!r} has conditions on tokens, but a token object"
++                              u" is not available".format(policy["name"]))
+ 
+     @staticmethod
+     def _policy_matches_info_condition(policy, key, comparator, value, type, user_object=None, dbtoken=None):
+@@ -1026,29 +966,29 @@ class PolicyClass(object):
+                 try:
+                     return compare_values(info[key], comparator, value)
+                 except Exception as exx:
+-                    log.warning("Error during handling the condition on {!s} {!r} of policy {!r}: {!r}".format(
++                    log.warning(u"Error during handling the condition on {!s} {!r} of policy {!r}: {!r}".format(
+                         type, key, policy['name'], exx
+                     ))
+                     raise PolicyError(
+-                        "Invalid comparison in the {!s} conditions of policy {!r}".format(type, policy['name']))
++                        u"Invalid comparison in the {!s} conditions of policy {!r}".format(type, policy['name']))
+             else:
+-                log.warning("Unknown {!s} key referenced in a condition of policy {!r}: {!r}".format(
++                log.warning(u"Unknown {!s} key referenced in a condition of policy {!r}: {!r}".format(
+                     type, policy['name'], key
+                 ))
+                 # If we do have an user or token object, but the conditions of policies reference
+                 # an unknown userinfo or tokeninfo key, we have a misconfiguration and raise an error.
+-                raise PolicyError("Unknown key in the {!s} conditions of policy {!r}".format(
++                raise PolicyError(u"Unknown key in the {!s} conditions of policy {!r}".format(
+                     type, policy['name']
+                 ))
+         else:
+-            log.error("Policy {!r} has condition on {!s}, but the according object"
+-                      " is not available - possible programming error "
+-                      "{!s}.".format(policy['name'], type, ''.join(traceback.format_stack())))
++            log.error(u"Policy {!r} has condition on {!s}, but the according object"
++                      u" is not available - possible programming error "
++                      u"{!s}.".format(policy['name'], type, ''.join(traceback.format_stack())))
+             # If the policy specifies a userinfo or tokeninfo condition, but no object is available,
+             # the policy is misconfigured. We have to raise a PolicyError to ensure that
+             # the privacyIDEA server does not silently misbehave.
+             raise PolicyError(
+-                "Policy {!r} has condition on {!s}, but an according object is not available".format(
++                u"Policy {!r} has condition on {!s}, but an according object is not available".format(
+                     policy['name'], type
+                 ))
+ 
+@@ -1124,7 +1064,7 @@ class PolicyClass(object):
+         # Check if the policies with the highest priority agree on the action values
+         if unique and len(policy_values) > 1:
+             names = [p['name'] for p in policies]
+-            raise PolicyError("There are policies with conflicting actions: {!r}".format(names))
++            raise PolicyError(u"There are policies with conflicting actions: {!r}".format(names))
+         return policy_values
+ 
+     @log_with(log)
+@@ -1232,7 +1172,7 @@ class PolicyClass(object):
+             user_object = None
+             # During login of the admin there is no token, no tokeninfo and no user info available.
+             # Also, the http header is only passed down to the policy Match-class, but not in the get_rights method.
+-            # Thus, we can not check any extended conditions for admins at this point.
++            # Thus we can not check any extended conditions for admins at this point.
+             extended_condition_check = CONDITION_CHECK.DO_NOT_CHECK_AT_ALL
+         elif scope == SCOPE.USER:
+             admin_user = None
+@@ -1241,10 +1181,10 @@ class PolicyClass(object):
+             user_object = User(username, realm)
+             # During login of the admin there is no token and no tokeninfo available.
+             # Also, the http header is only passed down to the policy Match-class, but not in the get_rights method.
+-            # Thus, we can only check the extended condition "userinfo" for users at this point.
++            # Thus we can only check the extended condition "userinfo" for users at this point.
+             extended_condition_check = CONDITION_CHECK.ONLY_CHECK_USERINFO
+         else:
+-            raise PolicyError("Unknown scope: {}".format(scope))
++            raise PolicyError(u"Unknown scope: {}".format(scope))
+         pols = self.match_policies(scope=scope,
+                                    user_object=user_object,
+                                    adminrealm=admin_realm,
+@@ -1257,8 +1197,8 @@ class PolicyClass(object):
+                 if action_value:
+                     rights.add(action)
+                     # if the action has an actual non-boolean value, return it
+-                    if isinstance(action_value, str):
+-                        rights.add("{}={}".format(action, action_value))
++                    if isinstance(action_value, string_types):
++                        rights.add(u"{}={}".format(action, action_value))
+         # check if we have policies at all:
+         pols = self.list_policies(scope=scope, active=True)
+         if not pols:
+@@ -1300,7 +1240,7 @@ class PolicyClass(object):
+         """
+         enroll_types = {}
+         # In this case we do not distinguish the userobject as for whom an administrator would enroll a token
+-        # We simply want to know which tokentypes a user or an admin in generally allowed to enroll. This is
++        # We simply want to know, which tokentypes a user or an admin in generally allowed to enroll. This is
+         # why we pass an empty params.
+         (role, username, userrealm, adminuser, adminrealm) = determine_logged_in_userparams(logged_in_user, {})
+         user_object = None
+@@ -1313,24 +1253,25 @@ class PolicyClass(object):
+         for tokenclass in tokenclasses:
+             # Check if the tokenclass is ui enrollable for "user" or "admin"
+             if role in tokenclass.get_class_info("ui_enroll"):
+-                enroll_types[tokenclass.get_class_type()] = tokenclass.get_class_info("description")
++                enroll_types[tokenclass.get_class_type()] = \
++                    tokenclass.get_class_info("description")
+ 
+         if role == SCOPE.ADMIN:
+             extended_condition_check = CONDITION_CHECK.DO_NOT_CHECK_AT_ALL
+         else:
+             extended_condition_check = CONDITION_CHECK.ONLY_CHECK_USERINFO
+         if pols:
+-            # Admin policies or user policies are set, so we need to
++            # admin policies or user policies are set, so we need to
+             # test, which tokens are allowed to be enrolled for this user
+             filtered_enroll_types = {}
+             for tokentype in enroll_types.keys():
+-                # determine, if there is an enrollment policy for this very type
++                # determine, if there is a enrollment policy for this very type
+                 typepols = self.match_policies(scope=role, client=client,
+                                                user=username,
+                                                realm=userrealm,
+                                                user_object=user_object,
+                                                active=True,
+-                                               action="enroll" + tokentype.upper(),
++                                               action="enroll"+tokentype.upper(),
+                                                adminrealm=adminrealm,
+                                                adminuser=adminuser,
+                                                extended_condition_check=extended_condition_check)
+@@ -1342,18 +1283,18 @@ class PolicyClass(object):
+ 
+         return enroll_types
+ 
+-
+ # --------------------------------------------------------------------------
+ #
+ #  NEW STUFF
+ #
+ #
+ 
++
+ @log_with(log)
+ def set_policy(name=None, scope=None, action=None, realm=None, resolver=None,
+                user=None, time=None, client=None, active=True,
+                adminrealm=None, adminuser=None, priority=None, check_all_resolvers=False,
+-               conditions=None, pinode=None, description=None, user_case_insensitive=False):
++               conditions=None, pinode=None):
+     """
+     Function to set a policy.
+ 
+@@ -1380,22 +1321,17 @@ def set_policy(name=None, scope=None, action=None, realm=None, resolver=None,
+     :param check_all_resolvers: If all the resolvers of a user should be
+         checked with this policy
+     :type check_all_resolvers: bool
+-    :param user_case_insensitive: The username should be case-insensitive.
+-    :type user_case_insensitive: bool
+     :param conditions: A list of 5-tuples (section, key, comparator, value, active) of policy conditions
+     :param pinode: A privacyIDEA node or a list of privacyIDEA nodes.
+-    :param description: A description for the policy
+-    :type description: str
+-    :return: The database ID of the policy
++    :return: The database ID od the the policy
+     :rtype: int
+     """
+     active = is_true(active)
+-    if isinstance(priority, str):
++    if isinstance(priority, six.string_types):
+         priority = int(priority)
+     if priority is not None and priority <= 0:
+         raise ParameterError("Priority must be at least 1")
+     check_all_resolvers = is_true(check_all_resolvers)
+-    user_case_insensitive = is_true(user_case_insensitive)
+     if type(action) == dict:
+         action_list = []
+         for k, v in action.items():
+@@ -1431,13 +1367,13 @@ def set_policy(name=None, scope=None, action=None, realm=None, resolver=None,
+     if conditions is not None:
+         for condition in conditions:
+             if len(condition) != 5:
+-                raise ParameterError("Conditions must be 5-tuples: {!r}".format(condition))
+-            if not (isinstance(condition[0], str)
+-                    and isinstance(condition[1], str)
+-                    and isinstance(condition[2], str)
+-                    and isinstance(condition[3], str)
++                raise ParameterError(u"Conditions must be 5-tuples: {!r}".format(condition))
++            if not (isinstance(condition[0], six.string_types)
++                    and isinstance(condition[1], six.string_types)
++                    and isinstance(condition[2], six.string_types)
++                    and isinstance(condition[3], six.string_types)
+                     and isinstance(condition[4], bool)):
+-                raise ParameterError("Conditions must be 5-tuples of four strings and one boolean: {!r}".format(
++                raise ParameterError(u"Conditions must be 5-tuples of four strings and one boolean: {!r}".format(
+                     condition))
+     p1 = Policy.query.filter_by(name=name).first()
+     if p1:
+@@ -1466,7 +1402,6 @@ def set_policy(name=None, scope=None, action=None, realm=None, resolver=None,
+             p1.pinode = pinode
+         p1.active = active
+         p1.check_all_resolvers = check_all_resolvers
+-        p1.user_case_insensitive = user_case_insensitive
+         if conditions is not None:
+             p1.set_conditions(conditions)
+         save_config_timestamp()
+@@ -1479,31 +1414,19 @@ def set_policy(name=None, scope=None, action=None, realm=None, resolver=None,
+                      resolver=resolver, adminrealm=adminrealm,
+                      adminuser=adminuser, priority=priority,
+                      check_all_resolvers=check_all_resolvers,
+-                     conditions=conditions, pinode=pinode, user_case_insensitive=user_case_insensitive).save()
+-    if description:
+-        d1 = PolicyDescription.query.filter_by(object_id=ret, object_type="policy").first()
+-        if d1:
+-            d1.description = description
+-        else:
+-            PolicyDescription(object_id=ret, object_type="policy", description=description).save()
+-    db.session.commit()
++                     conditions=conditions, pinode=pinode).save()
+     return ret
+ 
+ 
+ @log_with(log)
+ def enable_policy(name, enable=True):
+     """
+-    Enable or disable the policy with the given name.
+-
+-    :param name: Name of the policy
+-    :type name: str
+-    :param enable: Set to True to enable the policy
+-    :type enable: bool
++    Enable or disable the policy with the given name
++    :param name:
+     :return: ID of the policy
+-    :rtype: int
+     """
+     if not Policy.query.filter(Policy.name == name).first():
+-        raise ResourceNotFoundError("The policy with name '{0!s}' does not exist".format(name))
++        raise ResourceNotFoundError(u"The policy with name '{0!s}' does not exist".format(name))
+ 
+     # Update the policy
+     p = set_policy(name=name, active=enable)
+@@ -1653,10 +1576,6 @@ def get_static_policy_definitions(scope=None):
+                              'Admin is allowed to set token properties.'),
+                          'mainmenu': [MAIN_MENU.TOKENS],
+                          'group': GROUP.TOKEN},
+-            ACTION.SETDESCRIPTION: {'type': 'bool',
+-                                    'desc': _('The admin is allowed to set the token description.'),
+-                                    'mainmenu': [MAIN_MENU.TOKENS],
+-                                    'group': GROUP.TOKEN},
+             ACTION.SETPIN: {'type': 'bool',
+                             'desc': _(
+                                 'Admin is allowed to set the OTP PIN of '
+@@ -1668,9 +1587,9 @@ def get_static_policy_definitions(scope=None):
+                                   'mainmenu': [MAIN_MENU.TOKENS],
+                                   'group': GROUP.TOKEN},
+             ACTION.SETTOKENINFO: {'type': 'bool',
+-                                  'desc': _('Admin is allowed to manually set and delete token info.'),
+-                                  'mainmenu': [MAIN_MENU.TOKENS],
+-                                  'group': GROUP.TOKEN},
++                               'desc': _('Admin is allowed to manually set and delete token info.'),
++                               'mainmenu': [MAIN_MENU.TOKENS],
++                               'group': GROUP.TOKEN},
+             ACTION.ENROLLPIN: {'type': 'bool',
+                                "desc": _("Admin is allowed to set the OTP "
+                                          "PIN during enrollment."),
+@@ -1686,7 +1605,7 @@ def get_static_policy_definitions(scope=None):
+                                'a token.'),
+                            'mainmenu': [MAIN_MENU.TOKENS],
+                            'group': GROUP.TOKEN},
+-            ACTION.REVOKE: {'type': 'bool',
++            ACTION.REVOKE: {'tpye': 'bool',
+                             'desc': _("Admin is allowed to revoke a token"),
+                             'mainmenu': [MAIN_MENU.TOKENS],
+                             'group': GROUP.TOKEN},
+@@ -1822,9 +1741,9 @@ def get_static_policy_definitions(scope=None):
+                                     "group": GROUP.SYSTEM,
+                                     'mainmenu': [MAIN_MENU.CONFIG]},
+             ACTION.RESOLVERREAD: {'type': 'bool',
+-                                  'desc': _("Admin is allowed to read resolvers."),
+-                                  'group': GROUP.SYSTEM,
+-                                  '   mainmenu': [MAIN_MENU.CONFIG]},
++                                   'desc': _("Admin is allowed to read resolvers."),
++                                   'group': GROUP.SYSTEM,
++                                '   mainmenu': [MAIN_MENU.CONFIG]},
+             ACTION.CACONNECTORWRITE: {'type': 'bool',
+                                       "desc": _("Admin is allowed to create new"
+                                                 " CA Connector definitions "
+@@ -1896,10 +1815,10 @@ def get_static_policy_definitions(scope=None):
+                                         "group": GROUP.SYSTEM,
+                                         'mainmenu': [MAIN_MENU.AUDIT]},
+             ACTION.AUDIT_DOWNLOAD: {'type': 'bool',
+-                                    "desc": _("The admin is allowed to download "
+-                                              "the complete auditlog."),
+-                                    "group": GROUP.SYSTEM,
+-                                    'mainmenu': [MAIN_MENU.AUDIT]},
++                               "desc": _("The admin is allowed to download "
++                                         "the complete auditlog."),
++                               "group": GROUP.SYSTEM,
++                               'mainmenu': [MAIN_MENU.AUDIT]},
+             ACTION.ADDUSER: {'type': 'bool',
+                              "desc": _("Admin is allowed to add users in a "
+                                        "userstore/UserIdResolver."),
+@@ -1963,8 +1882,8 @@ def get_static_policy_definitions(scope=None):
+             ACTION.PERIODICTASKWRITE: {'type': 'bool',
+                                        'desc': _("Admin is allowed to write "
+                                                  "periodic task definitions."),
+-                                       'mainmenu': [MAIN_MENU.CONFIG],
+-                                       'group': GROUP.SYSTEM},
++                                            'mainmenu': [MAIN_MENU.CONFIG],
++                                            'group': GROUP.SYSTEM},
+             ACTION.PERIODICTASKREAD: {'type': 'bool',
+                                       'desc': _("Admin is allowed to read "
+                                                 "periodic task definitions."),
+@@ -1974,8 +1893,8 @@ def get_static_policy_definitions(scope=None):
+                                     'desc': _("Admin is allowed to read statistics data."),
+                                     'group': GROUP.SYSTEM},
+             ACTION.STATISTICSDELETE: {'type': 'bool',
+-                                      'desc': _("Admin is allowed to delete statistics data."),
+-                                      'group': GROUP.SYSTEM},
++                                    'desc': _("Admin is allowed to delete statistics data."),
++                                    'group': GROUP.SYSTEM},
+             ACTION.EVENTHANDLINGWRITE: {'type': 'bool',
+                                         'desc': _("Admin is allowed to write "
+                                                   "and modify the event "
+@@ -2052,71 +1971,12 @@ def get_static_policy_definitions(scope=None):
+                 'desc': _("The Admin is allowed delete a tokengroup."),
+                 'mainmenu': [MAIN_MENU.CONFIG],
+                 'group': GROUP.TOKENGROUP},
+-            ACTION.SERVICEID_LIST: {
+-                'type': 'bool',
+-                'desc': _("The Admin is allowed list the available service ID definitions."),
+-                'mainmenu': [MAIN_MENU.CONFIG],
+-                'group': GROUP.SERVICEID},
+-            ACTION.SERVICEID_ADD: {
+-                'type': 'bool',
+-                'desc': _("The Admin is allowed to add a new service ID definition."),
+-                'mainmenu': [MAIN_MENU.CONFIG],
+-                'group': GROUP.SERVICEID},
+-            ACTION.SERVICEID_DELETE: {
+-                'type': 'bool',
+-                'desc': _("The Admin is allowed delete a service ID definition."),
+-                'mainmenu': [MAIN_MENU.CONFIG],
+-                'group': GROUP.SERVICEID},
+             ACTION.TOKENGROUPS: {
+                 'type': 'bool',
+                 'desc': _("The Admin is allowed to manage the tokengroups of a token."),
+                 'group': GROUP.TOKEN},
+-            # CONTAINER
+-            ACTION.CONTAINER_INFO: {'type': 'bool',
+-                                    'desc': _('Admin is allowed to edit the container info.'),
+-                                    'mainmenu': [MAIN_MENU.TOKENS],
+-                                    'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_STATE: {'type': 'bool',
+-                                     'desc': _('Admin is allowed to edit the container state.'),
+-                                     'mainmenu': [MAIN_MENU.TOKENS],
+-                                     'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_DESCRIPTION: {'type': 'bool',
+-                                           'desc': _('Admin is allowed to edit the container description.'),
+-                                           'mainmenu': [MAIN_MENU.TOKENS],
+-                                           'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_CREATE: {'type': 'bool',
+-                                      'desc': _('Admin is allowed to create containers.'),
+-                                      'mainmenu': [MAIN_MENU.TOKENS],
+-                                      'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_DELETE: {'type': 'bool',
+-                                      'desc': _('Admin is allowed to delete containers.'),
+-                                      'mainmenu': [MAIN_MENU.TOKENS],
+-                                      'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_ADD_TOKEN: {'type': 'bool',
+-                                         'desc': _('Admin is allowed to add tokens to containers.'),
+-                                         'mainmenu': [MAIN_MENU.TOKENS],
+-                                         'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_REMOVE_TOKEN: {'type': 'bool',
+-                                            'desc': _('Admin is allowed to remove tokens from containers.'),
+-                                            'mainmenu': [MAIN_MENU.TOKENS],
+-                                            'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_ASSIGN_USER: {'type': 'bool',
+-                                           'desc': _('Admin is allowed to assign users to containers.'),
+-                                           'mainmenu': [MAIN_MENU.TOKENS],
+-                                           'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_UNASSIGN_USER: {'type': 'bool',
+-                                             'desc': _('Admin is allowed to unassign users from containers.'),
+-                                             'mainmenu': [MAIN_MENU.TOKENS],
+-                                             'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_REALMS: {'type': 'bool',
+-                                      'desc': _('Admin is allowed to set the realm of containers.'),
+-                                      'mainmenu': [MAIN_MENU.TOKENS],
+-                                      'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_LIST: {'type': 'bool',
+-                                    'desc': _('Admin is allowed to list containers.'),
+-                                    'mainmenu': [MAIN_MENU.TOKENS],
+-                                    'group': GROUP.CONTAINER}
+         },
++
+         SCOPE.USER: {
+             ACTION.ASSIGN: {
+                 'type': 'bool',
+@@ -2201,6 +2061,7 @@ def get_static_policy_definitions(scope=None):
+                                               "(s)pecial. Use modifiers +/- or a list "
+                                               "of allowed characters [1234567890]"),
+                                     'group': GROUP.PIN},
++
+             ACTION.AUDIT: {
+                 'type': 'bool',
+                 'desc': _('Allow the user to view his own token history.'),
+@@ -2249,62 +2110,13 @@ def get_static_policy_definitions(scope=None):
+                 'desc': _('A whitespace-separated list of tokeninfo fields '
+                           'which are not displayed to the user.'),
+                 'group': GROUP.TOKEN
+-            },
+-            # CONTAINER
+-            ACTION.CONTAINER_STATE: {'type': 'bool',
+-                                     'desc': _('Users are allowed to edit the state of their own containers.'),
+-                                     'mainmenu': [MAIN_MENU.TOKENS],
+-                                     'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_DESCRIPTION: {'type': 'bool',
+-                                           'desc': _(
+-                                               'Users are allowed to edit the description of their own containers.'),
+-                                           'mainmenu': [MAIN_MENU.TOKENS],
+-                                           'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_CREATE: {'type': 'bool',
+-                                      'desc': _('Users are allowed to create containers.'),
+-                                      'mainmenu': [MAIN_MENU.TOKENS],
+-                                      'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_DELETE: {'type': 'bool',
+-                                      'desc': _('Users are allowed to delete their own containers.'),
+-                                      'mainmenu': [MAIN_MENU.TOKENS],
+-                                      'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_ADD_TOKEN: {'type': 'bool',
+-                                         'desc': _(
+-                                             'Users are allowed to add their own tokens to their own containers.'),
+-                                         'mainmenu': [MAIN_MENU.TOKENS],
+-                                         'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_REMOVE_TOKEN: {'type': 'bool',
+-                                            'desc': _('Users are allowed to remove their own tokens from their own '
+-                                                      'containers.'),
+-                                            'mainmenu': [MAIN_MENU.TOKENS],
+-                                            'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_ASSIGN_USER: {'type': 'bool',
+-                                           'desc': _('Users are allowed to assign themselves to containers without an '
+-                                                     'owner.'),
+-                                           'mainmenu': [MAIN_MENU.TOKENS],
+-                                           'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_UNASSIGN_USER: {'type': 'bool',
+-                                             'desc': _('Users are allowed to unassign themselves from containers.'),
+-                                             'mainmenu': [MAIN_MENU.TOKENS],
+-                                             'group': GROUP.CONTAINER},
+-            ACTION.CONTAINER_LIST: {'type': 'bool',
+-                                    'desc': _('Users are allowed to list their own containers.'),
+-                                    'mainmenu': [MAIN_MENU.TOKENS],
+-                                    'group': GROUP.CONTAINER}
++            }
+         },
+         SCOPE.ENROLL: {
+             ACTION.MAXTOKENREALM: {
+                 'type': 'int',
+                 'desc': _('Limit the number of allowed tokens in a realm.'),
+                 'group': GROUP.TOKEN},
+-            ACTION.REQUIRE_DESCRIPTION: {
+-                'type': 'str',
+-                'desc': _('During the rollout process, this policy makes the '
+-                          'description required for all selected tokentypes.'),
+-                'group': GROUP.ENROLLMENT,
+-                'multiple': True,
+-                'value': get_token_types()},
+-
+             ACTION.MAXTOKENUSER: {
+                 'type': 'int',
+                 'desc': _('Limit the number of tokens a user may have '
+@@ -2346,15 +2158,14 @@ def get_static_policy_definitions(scope=None):
+                 'group': GROUP.PIN},
+             ACTION.TOKENLABEL: {
+                 'type': 'str',
+-                'desc': _("The label for a new enrolled Smartphone token. "
+-                          "Possible tags are <code>{user}</code>, <code>{realm}</code>, "
+-                          "<code>{serial}</code>, <code>{givenname}</code> and <code>{surname}</code>."),
++                'desc': _("Set label for a new enrolled Google Authenticator. "
++                          "Possible tags are &lt;u&gt; (user), &lt;r&gt; ("
++                          "realm), &lt;s&gt; (serial)."),
+                 'group': GROUP.TOKEN},
+             ACTION.TOKENISSUER: {
+                 'type': 'str',
+-                'desc': _("The issuer label for new enrolled Smartphone token."
+-                          "Possible tags are <code>{user}</code>, <code>{realm}</code>, "
+-                          "<code>{serial}</code>, <code>{givenname}</code> and <code>{surname}</code>."),
++                'desc': _("This is the issuer label for new enrolled Google "
++                          "Authenticators."),
+                 'group': GROUP.TOKEN
+             },
+             ACTION.APPIMAGEURL: {
+@@ -2409,21 +2220,11 @@ def get_static_policy_definitions(scope=None):
+                           "(s)pecial. Use modifiers +/- or a list "
+                           "of allowed characters [1234567890]"),
+                 'group': GROUP.TOKEN},
+-            ACTION.EMAILVALIDATION: {
+-                'type': 'str',
+-                'desc': _("Specify the email validator that should be used to validate "
+-                          "email addresses during enrollment."),
+-                'group': GROUP.TOKEN,
+-                'value': list(get_email_validators().keys())},
+             ACTION.VERIFY_ENROLLMENT: {
+                 'type': 'str',
+-                'desc': _("Specify the list of token types, "
+-                          "that must be verified during enrollment."),
+-                'group': GROUP.TOKEN,
+-                'multiple': True,
+-                'value': [token_obj.get_class_type() for token_obj in get_token_classes() if
+-                          token_obj.can_verify_enrollment]
+-            }
++                'desc': _("Specify a white space separated list of token types, "
++                          "that should be verified during enrollment."),
++                'group': GROUP.TOKEN}
+         },
+         SCOPE.AUTH: {
+             ACTION.OTPPIN: {
+@@ -2435,18 +2236,13 @@ def get_static_policy_definitions(scope=None):
+                           'component.')},
+             ACTION.CHALLENGERESPONSE: {
+                 'type': 'str',
+-                'desc': _('Specify the list of token types, '
+-                          'that must be used with challenge response.'),
+-                'multiple': True,
+-                'value': [token_obj.get_class_type() for token_obj in get_token_classes() if
+-                          "challenge" in token_obj.mode and len(token_obj.mode) > 1]
++                'desc': _('This is a whitespace separated list of tokentypes, '
++                          'that can be used with challenge response.')
+             },
+             ACTION.CHALLENGETEXT: {
+                 'type': 'str',
+-                'desc': _('Use an alternative challenge text for telling the '
+-                          'user to enter an OTP value. You can also use '
+-                          'tags for automated replacement. Check out the '
+-                          'documentation for more details.')
++                'desc': _('Use an alternate challenge text for telling the '
++                          'user to enter an OTP value.')
+             },
+             ACTION.CHALLENGETEXT_HEADER: {
+                 'type': 'str',
+@@ -2474,10 +2270,6 @@ def get_static_policy_definitions(scope=None):
+                           "maximum number of tokens for a user is checked."),
+                 'value': [t.upper() for t in get_multichallenge_enrollable_tokentypes()]
+             },
+-            ACTION.ENROLL_VIA_MULTICHALLENGE_TEXT: {
+-                'type': 'str',
+-                'desc': _("Change the default text that is shown during enrolling a token.")
+-            },
+             ACTION.PASSTHRU: {
+                 'type': 'str',
+                 'value': radiusconfigs,
+@@ -2529,14 +2321,8 @@ def get_static_policy_definitions(scope=None):
+             ACTION.PREFERREDCLIENTMODE: {
+                 'type': 'str',
+                 'desc': _('You can set the client modes in the order that you prefer. '
+-                          'For example: "interactive webauthn poll u2f". Accepted '
+-                          'values are: <code>interactive webauthn poll u2f</code>')
+-            },
+-            ACTION.FORCE_CHALLENGE_RESPONSE: {
+-                'type': 'bool',
+-                'desc': _('When enabled, authentication attempts will be interpreted as either the PIN or '
+-                          'the answer to a challenge. PIN concatenated with OTP can not be used anymore! '
+-                          'Does only work when authenticating with a username.'),
++                          'For example: "interactive webauthn poll u2f". Accepted'
++                          ' values are:"interactive, webauthn, poll, u2f"')
+             }
+         },
+         SCOPE.AUTHZ: {
+@@ -2594,7 +2380,7 @@ def get_static_policy_definitions(scope=None):
+             ACTION.TOKENINFO: {
+                 'type': 'str',
+                 'desc': _("The user will only be authenticated if the tokeninfo "
+-                          "field matches the regexp (key/&lt;regexp&gt;/)."),
++                          "field matches the regexp. key/&lt;regexp&gt;/"),
+                 'group': GROUP.CONDITIONS,
+             },
+             ACTION.SETREALM: {
+@@ -2683,11 +2469,6 @@ def get_static_policy_definitions(scope=None):
+                 'desc': _("Set the time in seconds after which the user will "
+                           "be logged out from the WebUI. Default: 120")
+             },
+-            ACTION.JWTVALIDITY: {
+-                'type': 'int',
+-                'desc': _("privacyIDEA issues a JWT when the user or admins logs in to the WebUI. "
+-                          "The default validity is 1 hour. You can specify different validity times in seconds.")
+-            },
+             ACTION.TOKENPAGESIZE: {
+                 'type': 'int',
+                 'desc': _("Set how many tokens should be displayed in the "
+@@ -2728,9 +2509,9 @@ def get_static_policy_definitions(scope=None):
+                           "policy-templates /master/templates/)")
+             },
+             ACTION.LOGOUT_REDIRECT: {
+-                'type': 'str',
+-                'desc': _("The URL of an SSO provider for redirect at logout."
+-                          "(The URL must start with http:// or https://)")
++              'type': 'str',
++              'desc': _("The URL of an SSO provider for redirect at logout."
++                        "(The URL must start with http:// or https://)")
+             },
+             ACTION.TOKENWIZARD: {
+                 'type': 'bool',
+@@ -2775,11 +2556,6 @@ def get_static_policy_definitions(scope=None):
+                 'desc': _("Per default disabled actions result in disabled buttons. When"
+                           " checking this action, buttons of disabled actions are hidden.")
+             },
+-            ACTION.DELETION_CONFIRMATION: {
+-                'type': 'bool',
+-                'desc': _("If this is checked, there will be a confirmation prompt when "
+-                          "deleting policies, events, mresolver, resolver or periodic tasks!")
+-            },
+             ACTION.SHOW_SEED: {
+                 'type': 'bool',
+                 'desc': _("If this is checked, the seed "
+@@ -2812,6 +2588,7 @@ def get_static_policy_definitions(scope=None):
+             }
+         }
+ 
++
+     }
+     if scope:
+         ret = pol.get(scope, {})
+@@ -2833,7 +2610,7 @@ def get_action_values_from_options(scope, action, options):
+     g = options.get("g")
+     if g:
+         user_object = options.get("user")
+-        value = Match.user(g, scope=scope, action=action, user_object=user_object) \
++        value = Match.user(g, scope=scope, action=action, user_object=user_object)\
+             .action_values(unique=True, allow_white_space_in_action=True, write_to_audit_log=False)
+         if len(value) >= 1:
+             return list(value)[0]
+@@ -2909,7 +2686,6 @@ class Match(object):
+ 
+     In our case, this context object is usually the ``flask.g`` object.
+     """
+-
+     def __init__(self, g, **kwargs):
+         self._g = g
+         self._match_kwargs = kwargs
+@@ -3073,7 +2849,7 @@ class Match(object):
+         The client IP is matched implicitly.
+         From the token object we try to determine the user as the owner.
+         If the token has no owner, we try to determine the tokenrealm.
+-        We fall back to realm=None
++        We fallback to realm=None
+ 
+         :param g: context object
+         :param scope: the policy scope. SCOPE.ADMIN cannot be passed, ``admin``
+@@ -3144,7 +2920,7 @@ class Match(object):
+         elif scope == ROLE.USER:
+             if not user_obj:
+                 # If we have a user object (including resolver) in a request, we use this on.
+-                # Otherwise, we take the user from the logged-in user.
++                # Otherwise we take the user from the logged in user.
+                 username = g.logged_in_user["username"]
+                 userrealm = g.logged_in_user["realm"]
+         else:
+@@ -3155,10 +2931,9 @@ class Match(object):
+                    time=None, sort_by_priority=True, serial=g.serial)
+ 
+     @classmethod
+-    def generic(cls, g, scope: str = None, realm: str = None, resolver: str = None, user: str = None,
+-                user_object: User = None, client=None, action=None, adminrealm: str = None, adminuser: str = None,
+-                time=None, active: bool = True, sort_by_priority: bool = True, serial: str = None,
+-                extended_condition_check: list = None, additional_realms: list = None):
++    def generic(cls, g, scope=None, realm=None, resolver=None, user=None, user_object=None,
++                client=None, action=None, adminrealm=None, adminuser=None, time=None,
++                active=True, sort_by_priority=True, serial=None, extended_condition_check=None):
+         """
+         Low-level legacy policy matching interface: Search for active policies and return
+         them sorted by priority. All parameters that should be used for matching have to
+@@ -3176,8 +2951,7 @@ class Match(object):
+                    resolver=resolver, user=user, user_object=user_object,
+                    client=client, action=action, adminrealm=adminrealm,
+                    adminuser=adminuser, time=time, serial=serial,
+-                   sort_by_priority=sort_by_priority, extended_condition_check=extended_condition_check,
+-                   additional_realms=additional_realms)
++                   sort_by_priority=sort_by_priority, extended_condition_check=extended_condition_check)
+ 
+ 
+ def get_allowed_custom_attributes(g, user_obj):

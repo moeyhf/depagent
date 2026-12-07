@@ -1,0 +1,179 @@
+diff --git a/wemake_python_styleguide/violations/consistency.py b/wemake_python_styleguide/violations/consistency.py
+index 4b2a224..375d938 100644
+--- a/wemake_python_styleguide/violations/consistency.py
++++ b/wemake_python_styleguide/violations/consistency.py
+@@ -258,38 +258,43 @@ class UnicodeStringViolation(TokenizeViolation):
+ @final
+ class UnderscoredNumberViolation(TokenizeViolation):
+     """
+-    Forbid underscores (``_``) in numbers.
++    Forbid underscores (``_``) in numbers if they are not followed by exactly 3 digits.
+ 
+     Reasoning:
+-        It is possible to write ``1000`` in three different ways:
+-        ``1_000``, ``10_00``, and ``100_0``.
+-        And it would be still the same number.
+-        Count how many ways there are to write bigger numbers.
+-        Currently, it all depends on the cultural habits of the author.
+-        We enforce a single way to write numbers: without the underscore.
++        While it is possible to use underscores in numbers to improve readability,
++        they should only be used to separate groups of exactly 3 digits.
++        This ensures consistent formatting across the codebase.
++        
++        Valid patterns: ``1_000``, ``10_000``, ``100_000``, ``1_000_000``
++        Invalid patterns: ``1_00``, ``10_00``, ``1_0000``
+ 
+     Solution:
+-        Numbers should be written as numbers: ``1000``.
+-        If you have a very big number with a lot of zeros, use multiplication.
++        Use underscores only when followed by exactly 3 digits.
++        This applies to all number formats: decimal, float, hex, octal, binary.
+ 
+     Example::
+ 
+         # Correct:
+-        phone = 88313443
+-        million = 1000000
++        phone = 883_134_43
++        million = 1_000_000
++        hex_value = 0x123_456
++        binary = 0b1_000
+ 
+         # Wrong:
+         phone = 8_83_134_43
+         million = 100_00_00
++        hex_value = 0x12_34_56
++        binary = 0b1_00
+ 
+     .. versionadded:: 0.1.0
++    .. versionchanged:: 1.0.0
++       Now allows underscores when followed by exactly 3 digits.
+ 
+     """
+ 
+     code = 303
+     error_template = 'Found underscored number: {0}'
+ 
+-
+ @final
+ class PartialFloatViolation(TokenizeViolation):
+     """
+diff --git a/wemake_python_styleguide/visitors/tokenize/primitives.py b/wemake_python_styleguide/visitors/tokenize/primitives.py
+index 693ee79..85693d1 100644
+--- a/wemake_python_styleguide/visitors/tokenize/primitives.py
++++ b/wemake_python_styleguide/visitors/tokenize/primitives.py
+@@ -54,13 +54,113 @@ class WrongNumberTokenVisitor(BaseTokenVisitor):
+         self._check_float_zeros(token)
+ 
+     def _check_underscored_number(self, token: tokenize.TokenInfo) -> None:
+-        if '_' in token.string:
++        """Check that underscores are only followed by exactly 3 digits."""
++        if '_' not in token.string:
++            return
++        
++        number_str = token.string
++        
++        # Remove sign
++        if number_str.startswith(('+', '-')):
++            number_str = number_str[1:]
++        
++        # Check if underscore is at the beginning or end
++        if number_str.startswith('_') or number_str.endswith('_'):
+             self.add_violation(
+                 consistency.UnderscoredNumberViolation(
+                     token,
+                     text=token.string,
+                 ),
+             )
++            return
++        
++        # Handle exponent notation
++        has_exponent = False
++        if 'e' in number_str.lower():
++            has_exponent = True
++            # Split into base and exponent
++            parts = number_str.lower().split('e')
++            base = parts[0]
++            exponent = parts[1] if len(parts) > 1 else ''
++            
++            # Check if exponent has underscores
++            if '_' in exponent:
++                self.add_violation(
++                    consistency.UnderscoredNumberViolation(
++                        token,
++                        text=token.string,
++                    ),
++                )
++                return
++        
++        # Process the base part
++        base_to_check = base if has_exponent else number_str
++        
++        # Handle hex, octal, binary
++        if base_to_check.lower().startswith(('0x', '0o', '0b')):
++            # For these prefixes, we need to check the digits after the prefix
++            base_without_prefix = base_to_check[2:]  # Remove prefix
++            
++            # Check if underscore is at the beginning of the digits part
++            if base_without_prefix.startswith('_') or base_without_prefix.endswith('_'):
++                self.add_violation(
++                    consistency.UnderscoredNumberViolation(
++                        token,
++                        text=token.string,
++                    ),
++                )
++                return
++            
++            # Now check if each underscore has 3 digits to the right
++            parts = base_without_prefix.split('_')
++            
++            for i in range(1, len(parts)):
++                part_after_underscore = parts[i]
++                
++                if '.' in part_after_underscore:
++                    int_part, frac_part = part_after_underscore.split('.', 1)
++                    if len(int_part) != 3:
++                        self.add_violation(
++                            consistency.UnderscoredNumberViolation(
++                                token,
++                                text=token.string,
++                            ),
++                        )
++                        return
++                else:
++                    if len(part_after_underscore) != 3:
++                        self.add_violation(
++                            consistency.UnderscoredNumberViolation(
++                                token,
++                                text=token.string,
++                            ),
++                        )
++                        return
++        else:
++            parts = base_to_check.split('_')
++            
++            for i in range(1, len(parts)):
++                part_after_underscore = parts[i]
++                
++                if '.' in part_after_underscore:
++                    int_part, frac_part = part_after_underscore.split('.', 1)
++                    if len(int_part) != 3:
++                        self.add_violation(
++                            consistency.UnderscoredNumberViolation(
++                                token,
++                                text=token.string,
++                            ),
++                        )
++                        return
++                else:
++                    if len(part_after_underscore) != 3:
++                        self.add_violation(
++                            consistency.UnderscoredNumberViolation(
++                                token,
++                                text=token.string,
++                            ),
++                        )
++                        return
+ 
+     def _check_bad_number_suffixes(self, token: tokenize.TokenInfo) -> None:
+         float_zeros = self._leading_zero_float_pattern.match(token.string)

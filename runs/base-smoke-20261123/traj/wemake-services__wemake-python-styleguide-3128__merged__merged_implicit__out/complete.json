@@ -1,0 +1,11 @@
+{
+  "arm": "merged_implicit",
+  "cell": "mini-swe-agent__Qwen-Qwen3-Coder-Next",
+  "family": "merged",
+  "origin": "primary",
+  "prediction_published": true,
+  "report_published": true,
+  "run_status": "ok",
+  "schema_version": 1,
+  "task_id": "wemake-services__wemake-python-styleguide-3128"
+}

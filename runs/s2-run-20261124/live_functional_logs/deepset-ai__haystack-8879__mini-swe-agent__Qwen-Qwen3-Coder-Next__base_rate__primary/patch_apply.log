@@ -1,0 +1,2 @@
+error: patch failed: test/components/generators/chat/test_openai.py:597
+error: test/components/generators/chat/test_openai.py: patch does not apply

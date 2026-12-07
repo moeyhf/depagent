@@ -1,0 +1,189 @@
+diff --git a/tests/fixtures/noqa/noqa.py b/tests/fixtures/noqa/noqa.py
+index 9c0bceb..4e11b49 100644
+--- a/tests/fixtures/noqa/noqa.py
++++ b/tests/fixtures/noqa/noqa.py
+@@ -73,6 +73,7 @@ some_int = 1  # type: int
+ # =====
+ 
+ phone_number = 555_123_999  # noqa:  WPS303
++wrong_number = 1_00  # noqa: WPS303
+ float_zero = 0.0  # noqa: WPS358
+ formatted_string_complex = f'1+1={1 + 1}'  # noqa: WPS237
+ 
+diff --git a/tests/test_checker/test_noqa.py b/tests/test_checker/test_noqa.py
+index 0f7582a..1749948 100644
+--- a/tests/test_checker/test_noqa.py
++++ b/tests/test_checker/test_noqa.py
+@@ -91,7 +91,7 @@ SHOULD_BE_RAISED = types.MappingProxyType(
+         'WPS300': 1,
+         'WPS301': 1,
+         'WPS302': 0,  # disabled since 1.0.0
+-        'WPS303': 1,
++        'WPS303': 0,
+         'WPS304': 0,  # disabled since 1.0.0
+         'WPS305': 0,
+         'WPS306': 0,  # disabled since 1.0.0
+diff --git a/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py b/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
+index 7fe4eac..f42247b 100644
+--- a/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
++++ b/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
+@@ -11,11 +11,10 @@ from wemake_python_styleguide.visitors.tokenize.primitives import (
+ @pytest.mark.parametrize(
+     'primitive',
+     [
+-        '333_555',
+-        '3_3.3',
+-        '+1_000_000',
+-        '-5_000',
+-        '-1_000.0',
++        # Violations: underscore not followed by exactly 3 digits
++        '3_3.3',  # 1 digit after underscore
++        '1_00',   # 2 digits after underscore
++        '10_00',  # 2 digits after underscore
+     ],
+ )
+ def test_underscored_number(
+@@ -40,11 +39,21 @@ def test_underscored_number(
+ @pytest.mark.parametrize(
+     'primitive',
+     [
++        # Correct: no underscores
+         '1000',
+         '1000.0',
+         '-333555',
+         '-333555.5',
+-        '"10_00"',
++        '"10_00"',  # String, not a number
++        # Correct: underscores with exactly 3 digits on the right
++        '1_000',
++        '10_000',
++        '100_000',
++        '1_000_000',
++        '333_555',
++        '+1_000_000',
++        '-5_000',
++        '-1_000.0',
+     ],
+ )
+ def test_correct_number(
+diff --git a/wemake_python_styleguide/violations/consistency.py b/wemake_python_styleguide/violations/consistency.py
+index 4b2a224..d141145 100644
+--- a/wemake_python_styleguide/violations/consistency.py
++++ b/wemake_python_styleguide/violations/consistency.py
+@@ -258,31 +258,33 @@ class UnicodeStringViolation(TokenizeViolation):
+ @final
+ class UnderscoredNumberViolation(TokenizeViolation):
+     """
+-    Forbid underscores (``_``) in numbers.
++    Forbid underscores (``_``) in numbers that do not follow a 3-digit pattern.
+ 
+     Reasoning:
+-        It is possible to write ``1000`` in three different ways:
+-        ``1_000``, ``10_00``, and ``100_0``.
+-        And it would be still the same number.
+-        Count how many ways there are to write bigger numbers.
+-        Currently, it all depends on the cultural habits of the author.
+-        We enforce a single way to write numbers: without the underscore.
++        While Python allows underscores in numbers for readability (PEP 515),
++        they should only be used to separate groups of three digits.
++        Using other patterns like ``1_00`` or ``10_00`` is confusing and inconsistent.
+ 
+     Solution:
+-        Numbers should be written as numbers: ``1000``.
+-        If you have a very big number with a lot of zeros, use multiplication.
++        Use underscores only to separate groups of three digits from the right.
++        For example: ``1_000``, ``10_000``, ``100_000``, ``1_000_000``.
+ 
+     Example::
+ 
+         # Correct:
+-        phone = 88313443
+-        million = 1000000
++        phone = 883_134_43
++        million = 1_000_000
++        big_number = 100_000
+ 
+         # Wrong:
+         phone = 8_83_134_43
+         million = 100_00_00
++        wrong = 1_00
++        wrong = 10_00
+ 
+     .. versionadded:: 0.1.0
++    .. versionchanged:: NEXT
++        Now only flags underscores that do not have exactly 3 digits on the right.
+ 
+     """
+ 
+@@ -290,6 +292,7 @@ class UnderscoredNumberViolation(TokenizeViolation):
+     error_template = 'Found underscored number: {0}'
+ 
+ 
++
+ @final
+ class PartialFloatViolation(TokenizeViolation):
+     """
+diff --git a/wemake_python_styleguide/visitors/tokenize/primitives.py b/wemake_python_styleguide/visitors/tokenize/primitives.py
+index 693ee79..cd3cb7b 100644
+--- a/wemake_python_styleguide/visitors/tokenize/primitives.py
++++ b/wemake_python_styleguide/visitors/tokenize/primitives.py
+@@ -26,6 +26,50 @@ def _replace_braces(string: str) -> str:
+     return string.lstrip("'").rstrip("'")
+ 
+ 
++def _check_number_underscore_pattern(number_str: str) -> bool:
++    """
++    Check if underscores follow the pattern of 3 digits on the right.
++    
++    Returns True if the pattern is invalid (violation), False if valid.
++    """
++    # Remove leading +/- signs for checking (they're not in token.string)
++    num = number_str.lstrip('+-')
++    
++    # Find all underscore positions
++    underscore_positions = [m.start() for m in re.finditer('_', num)]
++    
++    if not underscore_positions:
++        return False  # No underscores, that's fine
++    
++    # Check each underscore
++    for pos in underscore_positions:
++        # Check what comes after the underscore
++        after_underscore = num[pos+1:]
++        
++        if len(after_underscore) == 0:
++            # Underscore at the end
++            return True
++        
++        # Find where the next segment ends (next underscore, decimal point, or end)
++        next_underscore = after_underscore.find('_')
++        next_decimal = after_underscore.find('.')
++        
++        # Determine the end of this segment
++        segment_end = len(after_underscore)
++        if next_underscore != -1:
++            segment_end = next_underscore
++        if next_decimal != -1 and next_decimal < segment_end:
++            segment_end = next_decimal
++        
++        segment = after_underscore[:segment_end]
++        
++        # Check if segment has exactly 3 digits
++        if len(segment) != 3 or not segment.isdigit():
++            return True
++    
++    return False
++
++
+ @final
+ class WrongNumberTokenVisitor(BaseTokenVisitor):
+     """Visits number tokens to find incorrect usages."""
+@@ -54,7 +98,7 @@ class WrongNumberTokenVisitor(BaseTokenVisitor):
+         self._check_float_zeros(token)
+ 
+     def _check_underscored_number(self, token: tokenize.TokenInfo) -> None:
+-        if '_' in token.string:
++        if _check_number_underscore_pattern(token.string):
+             self.add_violation(
+                 consistency.UnderscoredNumberViolation(
+                     token,

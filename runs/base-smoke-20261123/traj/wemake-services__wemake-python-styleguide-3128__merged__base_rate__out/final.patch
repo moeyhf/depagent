@@ -1,0 +1,152 @@
+diff --git a/wemake_python_styleguide/violations/consistency.py b/wemake_python_styleguide/violations/consistency.py
+index 4b2a224..b99067f 100644
+--- a/wemake_python_styleguide/violations/consistency.py
++++ b/wemake_python_styleguide/violations/consistency.py
+@@ -255,42 +255,44 @@ class UnicodeStringViolation(TokenizeViolation):
+     disabled_since = '1.0.0'
+ 
+ 
++@final
+ @final
+ class UnderscoredNumberViolation(TokenizeViolation):
+     """
+-    Forbid underscores (``_``) in numbers.
++    Forbid underscores (``_``) in numbers that do not follow digit grouping rules.
+ 
+     Reasoning:
+-        It is possible to write ``1000`` in three different ways:
+-        ``1_000``, ``10_00``, and ``100_0``.
+-        And it would be still the same number.
+-        Count how many ways there are to write bigger numbers.
+-        Currently, it all depends on the cultural habits of the author.
+-        We enforce a single way to write numbers: without the underscore.
++        While underscores can be used to improve readability of large numbers,
++        they should follow consistent grouping rules. The standard convention
++        is to group digits in chunks of 3 from the right, with the leftmost
++        group having 1-3 digits.
+ 
+     Solution:
+-        Numbers should be written as numbers: ``1000``.
+-        If you have a very big number with a lot of zeros, use multiplication.
++        Use underscores only to group digits in chunks of 3 from the right.
++        For example: ``1_000``, ``10_000``, ``100_000``, ``1_000_000``.
++        Avoid: ``1_00``, ``10_00``, ``1234_567``.
+ 
+     Example::
+ 
+         # Correct:
+-        phone = 88313443
+-        million = 1000000
++        phone = 883_134_43
++        million = 1_000_000
++        large = 123_456_789
+ 
+         # Wrong:
+         phone = 8_83_134_43
+         million = 100_00_00
++        wrong = 1_00
++        also_wrong = 10_00
+ 
+     .. versionadded:: 0.1.0
++    .. versionchanged:: X.X.X
++       Now allows underscores when they follow the 3-digit grouping rule.
+ 
+     """
+ 
+     code = 303
+     error_template = 'Found underscored number: {0}'
+-
+-
+-@final
+ class PartialFloatViolation(TokenizeViolation):
+     """
+     Forbid partial floats like ``.05`` or ``23.``.
+diff --git a/wemake_python_styleguide/visitors/tokenize/primitives.py b/wemake_python_styleguide/visitors/tokenize/primitives.py
+index 693ee79..d5df785 100644
+--- a/wemake_python_styleguide/visitors/tokenize/primitives.py
++++ b/wemake_python_styleguide/visitors/tokenize/primitives.py
+@@ -26,6 +26,74 @@ def _replace_braces(string: str) -> str:
+     return string.lstrip("'").rstrip("'")
+ 
+ 
++def _is_valid_underscored_number(number_str: str) -> bool:
++    """Check if an underscored number follows the valid grouping rule.
++    
++    The rule is:
++    - The first group (leftmost) can have 1-3 digits
++    - All other groups (after each underscore) must have exactly 3 digits
++    """
++    # Remove sign if present
++    cleaned = number_str.lstrip('+-')
++    
++    # Remove binary/octal/hex prefixes (0b, 0o, 0x) if present
++    if len(cleaned) >= 2 and cleaned[0] == '0' and cleaned[1].lower() == 'b':
++        cleaned = cleaned[2:]
++    elif len(cleaned) >= 2 and cleaned[0] == '0' and cleaned[1].lower() == 'o':
++        cleaned = cleaned[2:]
++    elif len(cleaned) >= 2 and cleaned[0] == '0' and cleaned[1].lower() == 'x':
++        cleaned = cleaned[2:]
++    
++    # Remove trailing non-digit characters except e/E for scientific notation
++    # and j/J for complex numbers. Keep underscores and dots.
++    # Strip from the end: j/J, then optional e/E with sign and digits
++    match = re.match(r'([0-9_.]+)([eE][+-]?[0-9]+)?([jJ])?', cleaned)
++    if match:
++        numeric_part = match.group(1)
++    else:
++        numeric_part = cleaned
++    
++    # Handle floats
++    if '.' in numeric_part:
++        parts = numeric_part.split('.')
++        int_part = parts[0]
++        frac_part = parts[1] if len(parts) > 1 else ''
++        
++        # Check both integer and fractional parts
++        return (_check_underscore_grouping(int_part) and 
++                _check_underscore_grouping(frac_part))
++    else:
++        # Integer only
++        return _check_underscore_grouping(numeric_part)
++
++
++def _check_underscore_grouping(part: str) -> bool:
++    """Check that underscore grouping is valid for a number part.
++    
++    Args:
++        part: A part of a number (integer or fractional) without the sign or prefix
++    
++    Returns:
++        True if the grouping is valid, False otherwise
++    """
++    if '_' not in part:
++        return True  # No underscores is fine
++    
++    # Split by underscore
++    parts = part.split('_')
++    
++    # First part can have 1-3 digits
++    if len(parts[0]) == 0 or len(parts[0]) > 3:
++        return False
++    
++    # All other parts must have exactly 3 digits
++    for p in parts[1:]:
++        if len(p) != 3:
++            return False
++    
++    return True
++
++
+ @final
+ class WrongNumberTokenVisitor(BaseTokenVisitor):
+     """Visits number tokens to find incorrect usages."""
+@@ -54,7 +122,8 @@ class WrongNumberTokenVisitor(BaseTokenVisitor):
+         self._check_float_zeros(token)
+ 
+     def _check_underscored_number(self, token: tokenize.TokenInfo) -> None:
+-        if '_' in token.string:
++        # Only check if underscored number is invalid
++        if '_' in token.string and not _is_valid_underscored_number(token.string):
+             self.add_violation(
+                 consistency.UnderscoredNumberViolation(
+                     token,

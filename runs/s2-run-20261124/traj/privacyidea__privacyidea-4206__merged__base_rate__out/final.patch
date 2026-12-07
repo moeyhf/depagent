@@ -1,0 +1,72 @@
+diff --git a/privacyidea/models.py b/privacyidea/models.py
+index 8b1390a..84bc175 100644
+--- a/privacyidea/models.py
++++ b/privacyidea/models.py
+@@ -71,6 +71,46 @@ SAFE_STORE = "PI_DB_SAFE_STORE"
+ db = SQLAlchemy()
+ 
+ 
++def _split_actions(action_str):
++    """
++    Parse an action string into a list of action parts.
++    
++    This splits the action string by commas, but not if the comma is inside quotes.
++    Each action part is in the format "key=value" or just "key".
++    
++    Examples:
++        "tokentype=totp hotp motp" -> ["tokentype=totp hotp motp"]
++        "emailtext='Hello, world'" -> ["emailtext='Hello, world'"]
++        "emailtext='Hello, world', smstext='Hi, there'" -> ["emailtext='Hello, world'", "smstext='Hi, there'"]
++    """
++    if not action_str:
++        return []
++    
++    result = []
++    current = ""
++    in_single_quote = False
++    in_double_quote = False
++    
++    for char in action_str:
++        if char == "'" and not in_double_quote:
++            in_single_quote = not in_single_quote
++            current += char
++        elif char == '"' and not in_single_quote:
++            in_double_quote = not in_double_quote
++            current += char
++        elif char == ',' and not in_single_quote and not in_double_quote:
++            result.append(current)
++            current = ""
++        else:
++            current += char
++    
++    if current:
++        result.append(current)
++    
++    return result
++
++
++
+ # Add fractions to the MySQL DataTime column type
+ @compiles(db.DateTime, "mysql")
+ def compile_datetime_mysql(type_, compiler, **kw):  # pragma: no cover
+@@ -1715,14 +1755,15 @@ class Policy(TimestampMethodsMixin, db.Model):
+              "conditions": self.get_conditions_tuples(),
+              "priority": self.priority,
+              "description": self.get_policy_description()}
+-        action_list = [x.strip().split("=", 1) for x in (self.action or "").split(
+-            ",")]
++        action_list = _split_actions(self.action)
+         action_dict = {}
+         for a in action_list:
+-            if len(a) > 1:
+-                action_dict[a[0]] = a[1]
++            a_stripped = a.strip()
++            parts = a_stripped.split("=", 1)
++            if len(parts) > 1:
++                action_dict[parts[0]] = parts[1]
+             else:
+-                action_dict[a[0]] = True
++                action_dict[parts[0]] = True
+         d["action"] = action_dict
+         if key:
+             ret = d.get(key)

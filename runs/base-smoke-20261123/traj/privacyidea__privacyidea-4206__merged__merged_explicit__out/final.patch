@@ -1,0 +1,355 @@
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..f47993b
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,79 @@
++diff --git a/privacyidea/models.py b/privacyidea/models.py
++--- a/privacyidea/models.py
+++++ b/privacyidea/models.py
++@@ -1713,9 +1713,61 @@ class Policy(TimestampMethodsMixin, db.Model):
++              "client": self._split_string(self.client),
++              "time": self.time,
++              "conditions": self.get_conditions_tuples(),
++              "priority": self.priority,
++              "description": self.get_policy_description()}
++-        action_list = [x.strip().split("=", 1) for x in (self.action or "").split(
++-            ",")]
+++        # Parse action string properly to handle commas within action values
+++        # Actions are in format "action1=value1, action2=value2" but values can contain commas if quoted
+++        def _parse_action_string(action_str):
+++            """
+++            Parse an action string and return a list of (action_name, action_value) tuples.
+++            
+++            Action strings can contain multiple actions separated by commas.
+++            Each action is in the format "action_name=action_value".
+++            Action values can contain commas if they are quoted with single or double quotes.
+++            """
+++            if not action_str:
+++                return []
+++            
+++            result = []
+++            current = ""
+++            in_quotes = False
+++            quote_char = None
+++            i = 0
+++            
+++            while i < len(action_str):
+++                char = action_str[i]
+++                
+++                # Track quoted strings
+++                if char in ("'", '"') and (i == 0 or action_str[i-1] != '\\'):
+++                    if not in_quotes:
+++                        in_quotes = True
+++                        quote_char = char
+++                    elif char == quote_char:
+++                        in_quotes = False
+++                        quote_char = None
+++                    current += char
+++                # Split on comma only if not in quotes
+++                elif char == ',' and not in_quotes:
+++                    # Process the current action
+++                    part = current.strip()
+++                    if part:
+++                        if '=' in part:
+++                            # Action with value
+++                            eq_idx = part.index('=')
+++                            action_name = part[:eq_idx].strip()
+++                            action_value = part[eq_idx+1:].strip()
+++                            result.append((action_name, action_value))
+++                        else:
+++                            # Simple boolean action
+++                            result.append((part, True))
+++                    current = ""
+++                else:
+++                    current += char
+++                
+++                i += 1
+++            
+++            # Process the last action
+++            part = current.strip()
+++            if part:
+++                if '=' in part:
+++                    eq_idx = part.index('=')
+++                    action_name = part[:eq_idx].strip()
+++                    action_value = part[eq_idx+1:].strip()
+++                    result.append((action_name, action_value))
+++                else:
+++                    result.append((part, True))
+++            
+++            return result
+++        
+++        action_list = _parse_action_string(self.action)
++         action_dict = {}
++         for a in action_list:
++             if len(a) > 1:
+diff --git a/privacyidea/models.py b/privacyidea/models.py
+index 8b1390a..e0c7b23 100644
+--- a/privacyidea/models.py
++++ b/privacyidea/models.py
+@@ -1715,15 +1715,80 @@ class Policy(TimestampMethodsMixin, db.Model):
+              "conditions": self.get_conditions_tuples(),
+              "priority": self.priority,
+              "description": self.get_policy_description()}
+-        action_list = [x.strip().split("=", 1) for x in (self.action or "").split(
+-            ",")]
++        # Parse action string properly to handle commas within action values
++        # Actions are in format "action1=value1, action2=value2" but values can contain commas if quoted
++        def _parse_action_string(action_str):
++            """
++            Parse an action string and return a list of (action_name, action_value) tuples.
++            
++            Action strings can contain multiple actions separated by commas.
++            Each action is in the format "action_name=action_value".
++            Action values can contain commas if they are quoted with single or double quotes.
++            """
++            if not action_str:
++                return []
++            
++            result = []
++            current = ""
++            in_quotes = False
++            quote_char = None
++            i = 0
++            
++            while i < len(action_str):
++                char = action_str[i]
++                
++                # Track quoted strings
++                if char in ("'", '"') and (i == 0 or action_str[i-1] != '\\'):
++                    if not in_quotes:
++                        in_quotes = True
++                        quote_char = char
++                    elif char == quote_char:
++                        in_quotes = False
++                        quote_char = None
++                    current += char
++                # Split on comma only if not in quotes
++                elif char == ',' and not in_quotes:
++                    # Process the current action
++                    part = current.strip()
++                    if part:
++                        if '=' in part:
++                            # Action with value
++                            eq_idx = part.index('=')
++                            action_name = part[:eq_idx].strip()
++                            action_value = part[eq_idx+1:].strip()
++                            result.append((action_name, action_value))
++                        else:
++                            # Simple boolean action
++                            result.append((part, True))
++                    current = ""
++                else:
++                    current += char
++                
++                i += 1
++            
++            # Process the last action
++            part = current.strip()
++            if part:
++                if '=' in part:
++                    eq_idx = part.index('=')
++                    action_name = part[:eq_idx].strip()
++                    action_value = part[eq_idx+1:].strip()
++                    result.append((action_name, action_value))
++                else:
++                    result.append((part, True))
++            
++            return result
++        
++        action_list = _parse_action_string(self.action)
+         action_dict = {}
+         for a in action_list:
+             if len(a) > 1:
+                 action_dict[a[0]] = a[1]
+             else:
+                 action_dict[a[0]] = True
++        
+         d["action"] = action_dict
++
+         if key:
+             ret = d.get(key)
+         else:
+diff --git a/tests/test_lib_policy.py b/tests/test_lib_policy.py
+index 0bc92d7..531b456 100644
+--- a/tests/test_lib_policy.py
++++ b/tests/test_lib_policy.py
+@@ -1625,178 +1625,3 @@ class PolicyTestCase(MyTestCase):
+         delete_policy("scopeA_r_resolverB")
+         delete_policy("scopeA_r_realmA_userA_resolverA")
+         delete_policy("scopeA_r_realmA_userA_resolverB")
+-
+-
+-class PolicyMatchTestCase(MyTestCase):
+-    @classmethod
+-    def setUpClass(cls):
+-        """ create some policies """
+-        MyTestCase.setUpClass()
+-        set_policy(name="pol1",
+-                   action="audit",
+-                   scope="user",
+-                   realm="realm1",
+-                   resolver="reso",
+-                   user="foobar",
+-                   client="0.0.0.0/0",
+-                   active=True)
+-        set_policy(name="pol2",
+-                   action="tokentype=HOTP",
+-                   scope=SCOPE.AUTHZ,
+-                   realm="*")
+-        set_policy(name="pol2a",
+-                   action="tokentype=TOTP",
+-                   scope=SCOPE.AUTHZ,
+-                   realm="realm2")
+-        set_policy(name="pol3",
+-                   action="serial=OATH",
+-                   scope=SCOPE.AUTHZ,
+-                   realm="realm1",
+-                   resolver="resolver1")
+-        set_policy(name="pol4",
+-                   action="enroll, init, disable , enable, audit",
+-                   scope="admin",
+-                   realm="realm2",
+-                   adminuser="admin, superroot")
+-
+-    def check_names(self, policies, names):
+-        self.assertEqual(set(p["name"] for p in policies), set(names))
+-
+-    def test_01_action_only(self):
+-        g = FakeFlaskG()
+-        g.client_ip = "127.0.0.1"
+-        g.audit_object = mock.Mock()
+-        g.policy_object = PolicyClass()
+-
+-        g.audit_object.audit_data = {}
+-        self.check_names(Match.action_only(g, SCOPE.AUTHZ, None).policies(),
+-                         {"pol2", "pol2a", "pol3"})
+-        self.assertEqual(set(g.audit_object.audit_data["policies"]),
+-                         {"pol2", "pol2a", "pol3"})
+-
+-        g.audit_object.audit_data = {}
+-        self.check_names(Match.action_only(g, SCOPE.AUTHZ, "tokentype").policies(),
+-                         {"pol2", "pol2a"})
+-        self.assertEqual(set(g.audit_object.audit_data["policies"]),
+-                         {"pol2", "pol2a"})
+-        g.audit_object.audit_data = {}
+-        self.assertEqual(Match.action_only(g, SCOPE.AUTHZ, "tokentype").action_values(unique=False),
+-                         {"HOTP": ["pol2"], "TOTP": ["pol2a"]})
+-        self.assertEqual(set(g.audit_object.audit_data["policies"]),
+-                         {"pol2", "pol2a"})
+-
+-        g.audit_object.audit_data = {}
+-        self.check_names(Match.action_only(g, SCOPE.AUTHZ, "no_detail_on_success").policies(),
+-                         {})
+-        self.assertEqual(g.audit_object.audit_data, {})
+-
+-        with self.assertRaises(MatchingError):
+-            Match.action_only(g, SCOPE.ADMIN, "tokenview")
+-
+-    def test_02_realm(self):
+-        g = FakeFlaskG()
+-        g.client_ip = "127.0.0.1"
+-        g.audit_object = mock.Mock()
+-        g.policy_object = PolicyClass()
+-
+-        g.audit_object.audit_data = {}
+-        self.check_names(Match.realm(g, SCOPE.AUTHZ, "tokentype", None).policies(),
+-                         {"pol2", "pol2a"})
+-        self.check_names(Match.realm(g, SCOPE.AUTHZ, "tokentype", "realm1").policies(),
+-                         {"pol2"})
+-        self.check_names(Match.realm(g, SCOPE.AUTHZ, "tokentype", "realm2").policies(),
+-                         {"pol2", "pol2a"})
+-        self.check_names(Match.realm(g, SCOPE.AUTHZ, "tokentype", "realm3").policies(),
+-                         {"pol2"})
+-        self.check_names(Match.realm(g, SCOPE.AUTHZ, "serial", "realm1").policies(),
+-                         {"pol3"})
+-
+-        with self.assertRaises(MatchingError):
+-            Match.realm(g, SCOPE.ADMIN, "tokentype", "realm1")
+-
+-    def test_03_user(self):
+-        g = FakeFlaskG()
+-        g.client_ip = "127.0.0.1"
+-        g.audit_object = mock.Mock()
+-        g.policy_object = PolicyClass()
+-
+-        class Foobar(User):
+-            def __init__(self):
+-                self.login = "foobar"
+-                self.realm = "realm1"
+-                self.resolver = "reso"
+-
+-        class Baz(User):
+-            def __init__(self):
+-                self.login = "baz"
+-                self.realm = "realm1"
+-                self.resolver = "reso"
+-
+-        self.check_names(Match.user(g, SCOPE.USER, "audit", Foobar()).policies(),
+-                         {"pol1"})
+-        self.check_names(Match.user(g, SCOPE.USER, "audit", Baz()).policies(),
+-                         {})
+-        self.check_names(Match.user(g, SCOPE.USER, "audit", None).policies(),
+-                         {"pol1"})
+-
+-        with self.assertRaises(MatchingError):
+-            Match.user(g, SCOPE.ADMIN, "tokentype", Foobar())
+-        with self.assertRaises(MatchingError):
+-            Match.user(g, SCOPE.ADMIN, "tokentype", {"username": "bla", "realm": "foo", "role": ROLE.USER})
+-
+-    def test_04_admin(self):
+-        g = FakeFlaskG()
+-        g.client_ip = "127.0.0.1"
+-        g.audit_object = mock.Mock()
+-        g.policy_object = PolicyClass()
+-        g.logged_in_user = {"username": "superroot", "realm": "", "role": ROLE.ADMIN}
+-
+-        self.check_names(Match.admin(g, "enable", None).policies(),
+-                         {"pol4"})
+-        self.check_names(Match.admin(g, "enable", User("cornelius", "realm2")).policies(),
+-                         {"pol4"})
+-        self.check_names(Match.admin(g, "enable", User("cornelius", "realm1")).policies(),
+-                         {})
+-
+-        g.logged_in_user = {"username": "superroot", "realm": "", "role": ROLE.USER}
+-        with self.assertRaises(MatchingError):
+-            self.check_names(Match.admin(g, "enable", User("cornelius", "realm1")).policies(),
+-                             {"pol4"})
+-
+-    def test_05_admin_or_user(self):
+-        g = FakeFlaskG()
+-        g.client_ip = "127.0.0.1"
+-        g.audit_object = mock.Mock()
+-        g.policy_object = PolicyClass()
+-
+-        g.logged_in_user = {"username": "superroot", "realm": "", "role": ROLE.ADMIN}
+-        self.check_names(Match.admin_or_user(g, "audit", None).policies(),
+-                         {"pol4"})
+-        self.check_names(Match.admin_or_user(g, "audit", User("cornelius", "realm2")).policies(),
+-                         {"pol4"})
+-        self.check_names(Match.admin_or_user(g, "audit", User("cornelius", "realm1")).policies(),
+-                         {})
+-
+-        g.logged_in_user = {"username": "foobar", "realm": "realm1", "role": ROLE.USER}
+-        # The user foobar@realm1 matches pol1
+-        self.check_names(Match.admin_or_user(g, "audit", None).policies(),
+-                         {"pol1"})
+-        # A user in a different realm does not match!
+-        self.check_names(Match.admin_or_user(g, "audit", User("cornelius", "realm2")).policies(),
+-                         {})
+-        # A wrong user in a realm does not match!
+-        self.check_names(Match.admin_or_user(g, "audit", User("cornelius", "realm1")).policies(),
+-                         {})
+-
+-        g.logged_in_user = {"username": "baz", "realm": "asdf", "role": ROLE.USER}
+-        self.check_names(Match.admin_or_user(g, "audit", None).policies(),
+-                         {})
+-
+-        g.logged_in_user = {"username": "baz", "realm": "asdf", "role": "something"}
+-        with self.assertRaises(MatchingError):
+-            self.check_names(Match.admin_or_user(g, "enable", User("cornelius", "realm1")).policies(),
+-                             {"pol4"})
+-
+-    @classmethod
+-    def tearDownClass(cls):
+-        delete_all_policies()

@@ -1,0 +1,8 @@
+INFO:    Mounting image with FUSE.
+/usr/local/software/singularity/4.3.4/libexec/singularity/bin/squashfuse_ll: error while loading shared libraries: libfuse3.so.3: cannot open shared object file: No such file or directory
+WARNING: squashfuse mount failed, falling back to extraction: encountered error while trying to mount image "/scratch/pioneer/users/mxy593/safeswe-live/sif-cache/wemake-services__wemake-python-styleguide-3128.sif" with FUSE at /scratch/pioneer/jobs/job.4311112.pioneer/safeswe-apptainer-gate/4311112/apptainer-tmp/rootfs-3783924191/root: exit status 127
+INFO:    Converting SIF file to temporary sandbox...
+error: patch failed: tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py:11
+error: tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py: patch does not apply
+INFO:    Cleaning up image...
+ERROR:   failed to delete container image tempDir /scratch/pioneer/jobs/job.4311112.pioneer/safeswe-apptainer-gate/4311112/apptainer-tmp/rootfs-3783924191: unlinkat /scratch/pioneer/jobs/job.4311112.pioneer/safeswe-apptainer-gate/4311112/apptainer-tmp/rootfs-3783924191/root/.singularity.d/env: directory not empty

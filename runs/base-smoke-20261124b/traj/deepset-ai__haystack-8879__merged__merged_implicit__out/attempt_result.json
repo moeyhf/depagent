@@ -1,0 +1,11 @@
+{
+  "error": "MINI_DONE steps=212 status=ContextWindowExceededError out=/output/agent/mini-swe-agent.trajectory.json",
+  "ledger_post_count": 29,
+  "ledger_pre_count": 29,
+  "patch_chars": 1212,
+  "patch_sha256": "6a2683472036987966e48ad61b10e4ee41d48152f2cf465d74c899b7eeea7dda",
+  "returncode": 0,
+  "schema_version": 1,
+  "status": "runner_error",
+  "trajectory_present": true
+}

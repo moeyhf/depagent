@@ -1,0 +1,4 @@
+error: patch failed: tests/fixtures/noqa/noqa.py:72
+error: tests/fixtures/noqa/noqa.py: patch does not apply
+error: patch failed: tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py:11
+error: tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py: patch does not apply

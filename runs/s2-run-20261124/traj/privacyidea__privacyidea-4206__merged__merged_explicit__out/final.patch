@@ -1,0 +1,64 @@
+diff --git a/privacyidea/models.py b/privacyidea/models.py
+index 8b1390a..c89502c 100644
+--- a/privacyidea/models.py
++++ b/privacyidea/models.py
+@@ -1691,6 +1691,45 @@ class Policy(TimestampMethodsMixin, db.Model):
+             ret = []
+         return ret
+ 
++    @staticmethod
++    def _split_action_string(action_str):
++        """
++        Split the action string at commas, but not inside quotes.
++        
++        The action string is formatted like:
++            action1, action2=value, action3='value with, comma'
++        
++        :param action_str: The action string to be parsed
++        :type action_str: basestring
++        :return: list of action parts
++        """
++        if not action_str:
++            return []
++        
++        result = []
++        current = ""
++        in_quote = None
++        i = 0
++        while i < len(action_str):
++            char = action_str[i]
++            if char in ("'", '"') and in_quote is None:
++                in_quote = char
++                current += char
++            elif char == in_quote:
++                in_quote = None
++                current += char
++            elif char == "," and in_quote is None:
++                result.append(current.strip())
++                current = ""
++            else:
++                current += char
++            i += 1
++        if current.strip():
++            result.append(current.strip())
++        
++        return result
++
++
+     def get(self, key=None):
+         """
+         Either returns the complete policy entry or a single value
+@@ -1715,8 +1754,8 @@ class Policy(TimestampMethodsMixin, db.Model):
+              "conditions": self.get_conditions_tuples(),
+              "priority": self.priority,
+              "description": self.get_policy_description()}
+-        action_list = [x.strip().split("=", 1) for x in (self.action or "").split(
+-            ",")]
++        action_parts = self._split_action_string(self.action)
++        action_list = [x.strip().split("=", 1) for x in action_parts]
+         action_dict = {}
+         for a in action_list:
+             if len(a) > 1:
+diff --git a/pytest_timeout_guard/__init__.py b/pytest_timeout_guard/__init__.py
+new file mode 100644
+index 0000000..e69de29

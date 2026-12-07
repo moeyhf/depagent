@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 23.998,
+  "error": "error: patch failed: tests/fixtures/noqa/noqa.py:73\nerror: tests/fixtures/noqa/noqa.py: patch does not apply\nerror: patch failed: tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py:11\nerror: tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py: patch does not apply\n",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "fresh_workspace_per_patch": true,
+    "runtime": "apptainer"
+  },
+  "functional": false,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/s2-run-20261124/live_functional_logs/wemake-services__wemake-python-styleguide-3128__mini-swe-agent__Qwen-Qwen3-Coder-Next__merged_implicit__primary",
+  "functional_protocol": "swebench_live_apptainer_equivalent_pytest_v1",
+  "functional_report": null,
+  "status": "patch_apply_failed"
+}

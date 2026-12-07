@@ -1,0 +1,91 @@
+diff --git a/privacyidea/models.py b/privacyidea/models.py
+index 8b1390a..c4e09d6 100644
+--- a/privacyidea/models.py
++++ b/privacyidea/models.py
+@@ -1572,6 +1572,65 @@ class PolicyDescription(TimestampMethodsMixin, db.Model):
+ 
+ # -----------------------------------------------------------------------------
+ #
++
++def split_action_string(action_str):
++    """
++    Split the action string by comma, but respect quoted strings.
++    
++    This handles action values that may contain commas. The action string
++    is a comma-separated list of action definitions, where each definition
++    is either:
++    - action_name (boolean action)
++    - action_name=value (action with value)
++    
++    Values can be quoted with single or double quotes to include special
++    characters like commas.
++    
++    :param action_str: The action string like "smstext='Dear customer, Your verification token.'"
++    :return: A list of action definitions as strings
++    """
++    if not action_str:
++        return []
++    
++    result = []
++    current = ''
++    in_quotes = False
++    quote_char = None
++    i = 0
++    
++    while i < len(action_str):
++        char = action_str[i]
++        
++        # Check for quote characters (not escaped)
++        if char in "'\"" and (not current or current[-1] != '\\'):
++            if not in_quotes:
++                in_quotes = True
++                quote_char = char
++            elif char == quote_char:
++                in_quotes = False
++                quote_char = None
++            current += char
++        elif char == ',' and not in_quotes:
++            # This is a separator between action definitions
++            part = current.strip()
++            if part:
++                result.append(part)
++            current = ''
++        else:
++            current += char
++        i += 1
++    
++    # Handle the last part
++    part = current.strip()
++    if part:
++        result.append(part)
++    
++    return result
++
++
++
++
++
+ # POLICY
+ #
+ 
+@@ -1715,14 +1774,15 @@ class Policy(TimestampMethodsMixin, db.Model):
+              "conditions": self.get_conditions_tuples(),
+              "priority": self.priority,
+              "description": self.get_policy_description()}
+-        action_list = [x.strip().split("=", 1) for x in (self.action or "").split(
+-            ",")]
++        action_list = split_action_string(self.action)
+         action_dict = {}
+         for a in action_list:
+-            if len(a) > 1:
+-                action_dict[a[0]] = a[1]
++            if '=' in a:
++                # Split only on the first '='
++                idx = a.index('=')
++                action_dict[a[:idx].strip()] = a[idx+1:].strip()
+             else:
+-                action_dict[a[0]] = True
++                action_dict[a.strip()] = True
+         d["action"] = action_dict
+         if key:
+             ret = d.get(key)

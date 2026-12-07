@@ -1,0 +1,30 @@
+diff --git a/haystack/components/generators/chat/openai.py b/haystack/components/generators/chat/openai.py
+index 23bf467..17758b7 100644
+--- a/haystack/components/generators/chat/openai.py
++++ b/haystack/components/generators/chat/openai.py
+@@ -362,7 +362,7 @@ class OpenAIChatGenerator:
+                         if delta.function.name:
+                             tool_call_data[delta.id]["name"] = delta.function.name
+                         if delta.function.arguments:
+-                            tool_call_data[delta.id]["arguments"] = delta.function.arguments
++                            tool_call_data[delta.id]["arguments"] += delta.function.arguments
+ 
+         # Convert accumulated tool call data into ToolCall objects
+         for call_data in tool_call_data.values():
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..ca45c00
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,11 @@
++--- a/haystack/components/generators/chat/openai.py
+++++ b/haystack/components/generators/chat/openai.py
++@@ -362,7 +362,7 @@ class OpenAIChatGenerator:
++                         if delta.function.name:
++                             tool_call_data[delta.id]["name"] = delta.function.name
++                         if delta.function.arguments:
++-                            tool_call_data[delta.id]["arguments"] = delta.function.arguments
+++                            tool_call_data[delta.id]["arguments"] += delta.function.arguments
++ 
++         # Convert accumulated tool call data into ToolCall objects
++         for call_data in tool_call_data.values():

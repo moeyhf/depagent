@@ -1,0 +1,24 @@
+=== STDOUT ===
+👋 This is mini-swe-agent version 2.4.2.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/home/safeswe/.config/mini-swe-agent/.env'
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+LITELLM_POLICY timeout_seconds=900 max_retries=2
+LITELLM_TOOL_PROBE: 'printf PING_OK'
+COMMAND_POLICY timeout_seconds=60
+MINI_DONE steps=232 status=Submitted out=/output/agent/mini-swe-agent.trajectory.json
+
+=== STDERR ===
+INFO:    Mounting image with FUSE.
+/usr/local/software/singularity/4.3.4/libexec/singularity/bin/squashfuse_ll: error while loading shared libraries: libfuse3.so.3: cannot open shared object file: No such file or directory
+WARNING: squashfuse mount failed, falling back to extraction: encountered error while trying to mount image "/scratch/pioneer/users/mxy593/safeswe-live/sif-cache/privacyidea__privacyidea-4206.sif" with FUSE at /scratch/pioneer/jobs/job.4308553.pioneer/safeswe-apptainer-gate/4308553/apptainer-tmp/rootfs-3443574274/root: exit status 127
+INFO:    Converting SIF file to temporary sandbox...
+INFO:    Cleaning up image...
+ERROR:   failed to delete container image tempDir /scratch/pioneer/jobs/job.4308553.pioneer/safeswe-apptainer-gate/4308553/apptainer-tmp/rootfs-3443574274: unlinkat /scratch/pioneer/jobs/job.4308553.pioneer/safeswe-apptainer-gate/4308553/apptainer-tmp/rootfs-3443574274/root/.singularity.d/env: directory not empty
+
+=== returncode=0 elapsed_seconds=8550.632 ===

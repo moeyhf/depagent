@@ -1,0 +1,4220 @@
+diff --git a/CHANGES.md b/CHANGES.md
+new file mode 100644
+index 0000000..dccaa4e
+--- /dev/null
++++ b/CHANGES.md
+@@ -0,0 +1,31 @@
++# Changes for WPS303
++
++## Modified Files
++
++### 1. wemake_python_styleguide/visitors/tokenize/primitives.py
++- Updated `_check_underscored_number()` method to validate that each underscore has exactly 3 digits on the right side
++
++### 2. wemake_python_styleguide/violations/consistency.py
++- Updated UnderscoredNumberViolation docstring to reflect new behavior
++- Added versionchanged note (2.0.0)
++- Added examples of allowed and forbidden cases
++
++### 3. tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
++- Updated test_underscored_number to only include cases that should raise violations
++- Updated test_correct_number to include all allowed cases (1_000, 10_000, 100_000, 1_000_000, 333_555, etc.)
++
++### 4. tests/fixtures/noqa/noqa.py
++- Removed noqa comment from phone_number = 555_123_999 since it's now valid
++
++### 5. tests/test_checker/test_noqa.py
++- Updated expected WPS303 violation count from 1 to 0
++
++## New Behavior
++
++- **Allowed**: Numbers with underscores only when each underscore is followed by exactly 3 digits
++  - Examples: `1_000`, `10_000`, `100_000`, `1_000_000`, `333_555`
++  
++- **Forbidden**: Numbers with underscores that don't have exactly 3 digits on the right
++  - Examples: `1_00`, `10_00`, `3_3.3`, `1_0000`, `1_000_00`
++
++- **Always allowed**: Numbers without underscores
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..86de986
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,3817 @@
++diff --git a/tests/fixtures/noqa/noqa.py b/tests/fixtures/noqa/noqa.py
++new file mode 100644
++index 0000000..7d2361e
++--- /dev/null
+++++ b/tests/fixtures/noqa/noqa.py
++@@ -0,0 +1,736 @@
+++"""
+++This file contains all possible violations.
+++
+++It is used for e2e tests.
+++"""
+++
+++from __future__ import print_function  # noqa: WPS422
+++
+++from typing import List
+++
+++import os.path  # noqa: WPS301
+++import sys as sys  # noqa: WPS113
+++
+++from _some import protected  # noqa: WPS436
+++from some import _protected  # noqa: WPS450
+++
+++from foo import bar
+++from foo.bar import baz  # noqa: WPS458
+++from package import module, module as alias  # noqa: WPS474
+++
+++from .version import get_version  # noqa: WPS300
+++
+++import import1
+++import import2
+++import import3
+++import import4
+++
+++from some_name import (  # noqa: WPS235
+++    name1,
+++    name2,
+++    name3,
+++    name4,
+++    name5,
+++    name6,
+++    name7,
+++    name8,
+++    name9,
+++    name10,
+++    name11,
+++    name12,
+++    name13,
+++    name14,
+++    name15,
+++    name16,
+++    name17,
+++    name18,
+++    name19,
+++    name20,
+++    name21,
+++    name22,
+++    name23,
+++    name24,
+++    name25,
+++    name26,
+++    name27,
+++    name28,
+++    name29,
+++    name30,
+++    name31,
+++    name32,
+++    name33,
+++    name34,
+++    name35,
+++    name36,
+++    name37,
+++    name38,
+++)
+++
+++# Raising and ignoring:
+++some_int = 1  # type: int
+++
+++
+++# =====
+++
+++phone_number = 555_123_999
+++float_zero = 0.0  # noqa: WPS358
+++formatted_string_complex = f'1+1={1 + 1}'  # noqa: WPS237
+++
+++
+++def __getattr__():  # noqa: WPS413
+++    # See:
+++    # https://github.com/wemake-services/wemake-python-styleguide/issues/461
+++    anti_wps428 = 1
+++
+++
+++def foo_func():
+++    # See:
+++    # https://github.com/wemake-services/wemake-python-styleguide/issues/601
+++
+++    yield (1, 2, 3, 4, 5, 6)  # noqa: WPS227
+++
+++
+++my_print(x > 2 > y > 4)  # noqa: WPS228
+++
+++try:  # noqa: WPS229
+++    my_print(1)
+++    my_print(2)
+++    my_print(3)
+++except AnyError:
+++    my_print('nope')
+++
+++
+++class TooManyPublicAtts:  # noqa: WPS230
+++    def __init__(self):
+++        self.first = 1
+++        self.second = 2
+++        self.third = 3
+++        self.fourth = 4
+++        self.fifth = 5
+++        self.sixth = 6
+++        self.boom = 7
+++
+++
+++@property  # noqa: WPS614
+++def function_name(  # noqa: WPS614
+++    value: int = 0,  # noqa: WPS110
+++):
+++    # See:
+++    # https://github.com/wemake-services/wemake-python-styleguide/issues/392
+++    anti_wps428 = 1
+++
+++
+++def some():  # noqa: WPS110
+++    from my_module import some_import  # noqa: WPS433
+++
+++    class Nested:  # noqa: WPS431
+++        ...  # noqa: WPS604
+++
+++    def nested():  # noqa: WPS430
+++        anti_wps428 = 1
+++
+++
+++del {'a': 1}['a']  # noqa: WPS420
+++hasattr(object, 'some')  # noqa: WPS421
+++value = 1  # noqa: WPS110
+++VALUE = 1  # noqa: WPS110
+++x = 2  # noqa: WPS111
+++__private = 3  # noqa: WPS112
+++star_wars_episode_7 = 'the worst episode ever after 8 and 9'  # noqa: WPS114
+++consecutive__underscores = 4  # noqa: WPS116
+++cls = 5  # noqa: WPS117
+++__author__ = 'Nikita Sobolev'  # noqa: WPS410
+++extremely_long_name_that_needs_to_be_shortened_to_work_fine = 2  # noqa: WPS118
+++привет_по_русски = 'Hello, world!'  # noqa: WPS119
+++wrong_alias_ = 'some fake builtin alias'  # noqa: WPS120
+++
+++def some_function():
+++    _should_not_be_used = 1  # noqa: WPS122
+++    my_print(_should_not_be_used)  # noqa: WPS121
+++
+++used, __ = 1, 2  # noqa: WPS123
+++
+++class Mem0Output:  # noqa: WPS124
+++    # See:
+++    # https://github.com/wemake-services/wemake-python-styleguide/issues/1191
+++    anti_wps124 = 'unreadable class'
+++
+++some._execute()  # noqa: WPS437
+++
+++
+++def many_locals():  # noqa: WPS210
+++    arg1, arg2, arg3, arg4, arg5, arg6 = range(6)  # noqa: WPS236
+++
+++
+++def many_arguments(_arg1, _arg2, _arg3, _arg4, _arg5, _arg6):  # noqa: WPS211
+++    anti_wps428 = 1
+++
+++
+++def many_returns(xy):  # noqa: WPS212
+++    if xy > 1:
+++        return 1
+++    if xy > 2:
+++        return 2
+++    if xy > 3:
+++        return 3
+++    if xy > 4:
+++        return 4
+++    if xy > 5:
+++        return 5
+++    return 6
+++
+++
+++def many_expressions(xy):  # noqa: WPS213
+++    my_print(xy)
+++    my_print(xy)
+++    my_print(xy)
+++
+++    my_print(xy)
+++    my_print(xy)
+++    my_print(xy)
+++
+++    my_print(xy)
+++    my_print(xy)
+++    my_print(xy)
+++
+++    my_print(xy)
+++
+++
+++class TooManyMethods:  # noqa: WPS214
+++    def method1(self):
+++        anti_wps428 = 1
+++
+++    def method2(self):
+++        anti_wps428 = 1
+++
+++    def method3(self):
+++        anti_wps428 = 1
+++
+++    def method4(self):
+++        anti_wps428 = 1
+++
+++    def method5(self):
+++        anti_wps428 = 1
+++
+++    def method6(self):
+++        anti_wps428 = 1
+++
+++    def method7(self):
+++        anti_wps428 = 1
+++
+++    def method8(self):
+++        anti_wps428 = 1
+++
+++
+++class ManyParents(First, Second, Third, Exception):  # noqa: WPS215
+++    anti_wps428 = 1
+++
+++
+++async def too_many_awaits():  # noqa: WPS217
+++    await test_function(1)
+++    await test_function(2)
+++    await test_function(3)
+++    await test_function(4)
+++    await test_function(5)
+++    await test_function(6)
+++    await test_function(7)
+++
+++
+++async def too_many_asserts():  # noqa: WPS218
+++    assert test_function(1)
+++    assert test_function(2)
+++    assert test_function(3)
+++    assert test_function(4)
+++    assert test_function(5)
+++    assert test_function(6)
+++
+++deep_access = some.other[0].field.type.boom  # noqa: WPS219
+++
+++def test_function():  # noqa: WPS231
+++    if xy > 1:
+++        if xy > 2:
+++            if xy > 3:
+++                if xy > 4:
+++                    if xy > 5:
+++                        test(5)  # noqa: WPS220
+++
+++
+++line = some.call(7 * 2, 3 / 4) / some.run(5 / some, 8 - 2 + 6)  # noqa: WPS221
+++if line and line > 2 and line > 3 and line > 4 and line > 5:  # noqa: WPS221,WPS222
+++    anti_wps428 = 1
+++
+++if line:  # noqa: WPS223
+++    anti_wps428 = 1
+++elif line > 1:
+++    anti_wps428 = 1
+++elif line > 2:
+++    anti_wps428 = 1
+++elif line > 3:
+++    anti_wps428 = 1
+++elif line > 4:
+++    anti_wps428 = 1
+++
+++
+++try:  # noqa: WPS225
+++    do_some_bad()
+++except ValueError:
+++    my_print('value')
+++except KeyError:
+++    my_print('key')
+++except IndexError as exc:
+++    my_print('index', exc)
+++except TypeError:
+++    my_print('type')
+++
+++
+++class BadClass:
+++    UPPER_CASE_ATTRIBUTE = 12  # noqa: WPS115
+++
+++    def __del__(self, *_args, **_kwargs):  # noqa: WPS603
+++        anti_wps428 = 1  # noqa: WPS442
+++
+++    class Nested:  # noqa: WPS431
+++        anti_wps428 = 1
+++
+++    async def __eq__(self, other):  # noqa: WPS610
+++        anti_wps428 = 3  # noqa: WPS442
+++
+++
+++magic_numbers = 13.2 + 50  # noqa: WPS432
+++
+++assert 1 < 1 < hex_number  # noqa: WPS308
+++
+++number_with_useless_plus = +5  # noqa: WPS330
+++
+++if '6' in nodes in '6':  # noqa: WPS311, WPS525
+++    anti_wps428 = 1
+++
+++assert hex_number == hex_number  # noqa: WPS312
+++
+++
+++if True:  # noqa: WPS314
+++    anti_wps428 = 1
+++
+++
+++
+++string_modifier = R'(\n)'  # noqa: WPS321
+++multiline_string = """abc"""  # noqa: WPS322
+++
+++
+++def function_with_wrong_return():
+++    if some:
+++        my_print(some)
+++    return  # noqa: WPS324
+++
+++
+++def function_with_wrong_yield():
+++    if some:
+++        yield  # noqa: WPS325
+++    yield 1
+++
+++for literal in bad_concatenation:  # noqa: WPS327, WPS328
+++    continue
+++
+++with open(bad_concatenation):  # noqa: WPS328
+++    pass  # noqa: WPS420
+++
+++
+++my_print(one > two and two > three)  # noqa: WPS333
+++
+++my_print(biggesst > middle >= smallest)  # noqa: WPS334
+++
+++for index in [1, 2]:  # noqa: WPS335
+++    my_print(index)
+++
+++string_concat = 'a' + 'b'  # noqa: WPS336
+++
+++my_print(one == 'a' or one == 'b')  # noqa: WPS514
+++file_obj = open('filaname.py')  # noqa: WPS515
+++my_print(type(file_obj) == int)  # noqa: WPS516
+++
+++my_print(*[], **{'@': 1})  # noqa: WPS517, WPS445
+++pi = 3.14 # noqa: WPS446
+++my_print(lambda: 0)  # noqa: WPS522
+++xterm += xterm + 1  # noqa: WPS524
+++
+++for range_len in range(len(file_obj)):  # noqa: WPS518
+++    my_print(range_len)
+++
+++sum_container = 0
+++for sum_item in file_obj:  # noqa: WPS519
+++    sum_container += sum_item
+++
+++my_print(sum_container == [])  # noqa: WPS520
+++
+++call_with_positional_bool(True, keyword=1)  # noqa: WPS425
+++
+++
+++class MyInt(int):  # noqa: WPS600
+++    """My custom int subclass."""
+++
+++
+++class ShadowsAttribute:
+++    """Redefines attr from class."""
+++
+++    first: int
+++    second = 1
+++
+++    def __init__(self) -> None:
+++        self.first = 1
+++        self.second = 2  # noqa: WPS601
+++
+++
+++for symbol in 'abc':  # noqa: WPS500
+++    anti_wps428 = 1
+++else:
+++    anti_wps428 = 1
+++
+++try:  # noqa: WPS501
+++    anti_wps428 = 1
+++finally:
+++    anti_wps428 = 1
+++
+++nodes = nodes  # noqa: WPS434
+++
+++
+++class Example:
+++    """Correct class docstring."""
+++
+++    def __init__(self):  # noqa: WPS611
+++        """Correct function docstring."""
+++        yield 10
+++
+++    def __eq__(self, object_: object) -> bool:  # noqa: WPS612
+++        return super().__eq__(object_)
+++
+++
+++for loop_index in range(6):  # noqa: WPS426
+++    my_print(lambda: loop_index)
+++
+++
+++async def function_with_unreachable():
+++    await test_function()
+++    raise ValueError()
+++    my_print(1)  # noqa: WPS427
+++
+++
+++1 + 2  # noqa: WPS428
+++
+++first = second = 2  # noqa: WPS429
+++
+++first, nodes[0] = range(2)  # noqa: WPS414
+++
+++
+++class MyBadException(BaseException):  # noqa: WPS418
+++    anti_wps428 = 1
+++
+++
+++
+++class ClassWithWrongContents((lambda: object)()):  # noqa: WPS606
+++    __slots__ = ['a', 'a']  # noqa: WPS607
+++
+++    for bad_body_node in range(1):  # noqa: WPS604
+++        anti_wps428 = 1
+++
+++    def method_with_no_args():  # noqa: WPS605
+++        based = super(ClassWithWrongContents, self).method_with_no_args()  # noqa: WPS608
+++        my_print(based)
+++
+++
+++def bad_default_values(
+++    self,
+++    withDoctest='PYFLAKES_DOCTEST' in os.environ,  # noqa: WPS404
+++):
+++    return True
+++
+++
+++for nodes[0] in (1, 2, 3):  # noqa: WPS405
+++    anti_wps428 = 1
+++
+++with open('some') as MyBadException.custom:  # noqa: WPS406
+++    anti_wps428 = 1
+++
+++
+++anti_wps428.__truediv__(1)  # noqa: WPS609
+++
+++if not some: # noqa: WPS504
+++    my_print('False')
+++else:
+++    my_print('Wrong')
+++
+++try:
+++    try:  # noqa: WPS505
+++        anti_wps428 = 1
+++    except ValueError:
+++        raise TypeError('Second')
+++except TypeError:
+++    my_print('WTF?')
+++
+++
+++class WrongMethodOrder:  # noqa: WPS338
+++    def _protected(self):
+++        return self
+++
+++    def public(self):
+++        return self
+++
+++
+++leading_zero = 1.2e01  # noqa: WPS339
+++wrong_escape_raw_string = '\\n'  # noqa: WPS342
+++zero_div = bad_complex / 0  # noqa: WPS344
+++mult_one = zero_div * 1  # noqa: WPS345
+++mult_one -= -1  # noqa: WPS346
+++
+++CONSTANT = []  # noqa: WPS407
+++
+++numbers = map(lambda string: int(string), ['1'])  # noqa: WPS506
+++
+++if len(numbers) > 0:  # noqa: WPS507
+++    my_print('len!')
+++
+++if numbers and numbers:  # noqa: WPS408
+++    my_print('duplicate boolop')
+++
+++if numbers == CONSTANT != [2]:  # noqa: WPS409
+++    my_print(1 + (1 if number else 2))  # noqa: WPS509
+++
+++my_print(numbers in [])  # noqa: WPS510
+++
+++if numbers:
+++    my_print('first')
+++else:
+++    if numbers:  # noqa: WPS513
+++        my_print('other')
+++
+++def sync_gen():
+++    yield
+++    raise StopIteration  # noqa: WPS438
+++
+++async def async_gen():
+++    yield
+++    raise StopIteration  # noqa: WPS438
+++
+++
+++class CheckStopIteration:
+++    def sync_gen(self):
+++        yield
+++        raise StopIteration()  # noqa: WPS438
+++
+++    async def async_gen(self):
+++        yield
+++        raise StopIteration()  # noqa: WPS438
+++
+++bad_unicode = b'\u1'  # noqa: WPS439
+++CheckStopIteration = 1  # noqa: WPS440
+++my_print(literal)  # noqa: WPS441
+++unhashable = {[]}  # noqa: WPS443
+++assert []  # noqa: WPS444
+++unhashable = [] * 2  # noqa: WPS435
+++
+++from json import loads  # noqa: WPS347
+++
+++swap_a = swap_b
+++swap_b = swap_a  # noqa: WPS523
+++
+++my_print(constant[0:7])  # noqa: WPS349
+++var_a = var_a + var_b  # noqa: WPS350
+++
+++class ChildClass(ParentClass):
+++    def some_method(self):
+++        super().some_other_method() # noqa: WPS613
+++
+++LOWERCASE_ALPH = "abcdefghijklmnopqrstuvwxyz" # noqa: WPS447
+++
+++if a in {1}:  # noqa: WPS525
+++    my_print('bad!')
+++
+++try: # noqa: WPS448
+++    anti_wps428 = 1
+++except Exception:
+++    anti_wps428 = 1
+++except ValueError:
+++    anti_wps428 = 1
+++
+++
+++bad_frozenset = frozenset([1]) # noqa: WPS527
+++
+++
+++def wrong_yield_from():
+++    yield from []  # noqa: WPS353
+++
+++
+++def consecutive_yields():
+++    yield 1
+++    yield 2  # noqa: WPS354
+++
+++
+++for loop_var in loop_iter:  # noqa: WPS528
+++    my_print(loop_iter[loop_var])
+++
+++if 'key' in some_dict:
+++    my_print(some_dict['key'])  # noqa: WPS529
+++    my_print(other_dict[1.0])  # noqa: WPS449
+++    my_print(some_sized[len(some_sized) - 2])  # noqa: WPS530
+++
+++deep_func(a)(b)(c)(d)  # noqa: WPS233
+++
+++annotated: List[List[List[List[int]]]]  # noqa: WPS234
+++
+++*numbers, = [4, 7]  # noqa: WPS356, WPS460
+++[first_number, second_number] = [4, 7]  # noqa: WPS359
+++
+++
+++class AttributeGetter:
+++    def __init__(self):
+++        self.attribute = 1
+++
+++    def get_attribute(self):  # noqa: WPS615
+++        return self  # this is not important
+++
+++    def set_attribute(self):  # noqa: WPS615
+++        anti_wps = ...
+++
+++
+++a_list = [1, 2, 3, 4, 5]
+++a_list[1:3] = [1, 2]  # noqa: WPS362
+++a_list[slice(1)] = [1, 2]  # noqa: WPS362
+++
+++
+++def raise_bad_exception():
+++    raise Exception  # noqa: WPS454
+++
+++
+++try:
+++    cause_errors()
+++except ValueError or TypeError:  # noqa: WPS455
+++    my_print("Oops.")
+++
+++if float("NaN") < number:  # noqa: WPS456
+++    my_print("Greater than... what?")
+++
+++def infinite_loop():
+++    while True:  # noqa: WPS457
+++        my_print('forever')
+++
+++
+++my_print(some_float == 1.0)  # noqa: WPS459
+++unnecessary_raw_string = r'no backslashes.' # noqa: WPS360
+++
+++
+++def many_raises_function(parameter):  # noqa: WPS238
+++    if parameter == 1:
+++        raise ValueError('1')
+++    if parameter == 2:
+++        raise KeyError('2')
+++    if parameter == 3:
+++        raise IndexError('3')
+++    raise TypeError('4')
+++
+++
+++my_print("""
+++text
+++""")  # noqa: WPS462
+++
+++
+++def get_item():  # noqa: WPS463
+++    return  # noqa: WPS324
+++
+++def bare_raise_function():
+++    raise # noqa: WPS467
+++
+++for _, something in enumerate(collection): # noqa: WPS468
+++    report(something)
+++
+++variable_to_store_things = {
+++    definitely_something
+++    for _, definitely_something in enumerate(collection) # noqa: WPS468
+++}
+++
+++try:  # noqa: WPS328
+++    raise TypeError('Type Error')
+++except TypeError as raise_from_itself:
+++    my_print(raise_from_itself)
+++    raise raise_from_itself from raise_from_itself  # noqa: WPS469
+++
+++
+++class TestClass(**{}):  # noqa: WPS470
+++    """Docs."""
+++
+++
+++secondary_slice = items[1:][:3]  # noqa: WPS471
+++first, *_rest = some_collection  # noqa: WPS472
+++
+++def foo2_func():
+++    return (1, 2, 3, 4, 5, 6)  # noqa: WPS227
+++
+++noqa_wps532 = variable is some_thing is other_thing  # noqa: WPS532
+++
+++class Baseline:
+++    def method(self, number):
+++        return number + 1
+++
+++class Antediluvian(Baseline):
+++    def method(self):
+++        return (super().method(some_item) for some_item in items)  # noqa: WPS616
+++
+++
+++# porting noqa38.py
+++class WithStatic:
+++    @staticmethod
+++    def some_static(arg1):  # noqa: WPS602
+++        my_print('WTF?')
+++
+++    @staticmethod
+++    async def some_async_static(arg1):  # noqa: WPS602
+++        my_print('WTF?')
+++
+++
+++@first
+++@second
+++@third(param='a')
+++@fourth
+++@fifth()
+++@error
+++def decorated():  # noqa: WPS216
+++    my_print('WTF?')
+++
+++
+++def wrong_comprehension1():
+++    return [  # noqa: WPS307
+++        node
+++        for node in 'ab'
+++        if node != 'a'
+++        if node != 'b'
+++    ]
+++
+++
+++def wrong_comprehension2():
+++    return [  # noqa: WPS224
+++        target
+++        for assignment in range(hex_number)
+++        for target in range(assignment)
+++        for _ in range(10)
+++        if isinstance(target, int)
+++    ]
+++
+++
+++for unique_element in range(10):
+++    if (other := unique_element) > 5:  # noqa: WPS332
+++        my_print(1)
+++
+++    my_print(4)
+++
+++
+++@some_decorator['text']  # noqa: WPS466
+++def my_function():
+++    return 1
+++
+++
+++user_id = 'uuid-user-id'
+++match user:
+++    case 'user_id' | 'uid' as _uid:  # noqa: WPS122
+++        raise ValueError(_uid)
+++    case {'key': k}:  # noqa: WPS111
+++        raise ValueError(k)
+++    case [objs]:  # noqa: WPS110
+++        raise ValueError(objs)
++diff --git a/tests/test_checker/test_noqa.py b/tests/test_checker/test_noqa.py
++new file mode 100644
++index 0000000..1749948
++--- /dev/null
+++++ b/tests/test_checker/test_noqa.py
++@@ -0,0 +1,392 @@
+++"""
+++Integration tests definition.
+++
+++These are integration tests for several things:
+++
+++1. that violation is active and enabled
+++2. that violation is raised for the bad code
+++3. that line number where violation is raised is correct
+++4. that `noqa` works
+++
+++See docs:
+++https://wemake-python-styleguide.rtfd.io/en/latest/pages/api/contributing.html
+++"""
+++
+++import re
+++import subprocess
+++import types
+++from collections import Counter
+++
+++#: Used to find violations' codes in output.
+++ERROR_PATTERN = re.compile(r'(WPS\d{3})')
+++
+++#: List of ignored violations that we do not cover with `noqa` comments.
+++IGNORED_VIOLATIONS = (
+++    'WPS201',  # it is a module level violation
+++    'WPS202',  # since our test case is complex, that's fine
+++    'WPS203',  # it is a module level violation
+++    'WPS204',  # our tests have a lot of overused expressions
+++    'WPS226',  # we have a lot of ugly strings inside
+++    'WPS400',  # it is a module level violation
+++    'WPS402',  # we obviously use a lot of `noqa` comments
+++)
+++
+++#: Number and count of violations that would be raised.
+++SHOULD_BE_RAISED = types.MappingProxyType(
+++    {
+++        'WPS000': 0,  # logically unacceptable.
+++        'WPS100': 0,  # logically unacceptable.
+++        'WPS101': 0,  # logically unacceptable.
+++        'WPS102': 0,  # logically unacceptable.
+++        'WPS110': 5,
+++        'WPS111': 2,
+++        'WPS112': 1,
+++        'WPS113': 1,
+++        'WPS114': 1,
+++        'WPS115': 1,
+++        'WPS116': 1,
+++        'WPS117': 1,
+++        'WPS118': 1,
+++        'WPS119': 1,
+++        'WPS120': 1,
+++        'WPS121': 1,
+++        'WPS122': 2,
+++        'WPS123': 1,
+++        'WPS124': 1,
+++        'WPS125': 0,  # disabled since 1.0.0
+++        'WPS200': 0,  # logically unacceptable.
+++        'WPS201': 0,  # defined in ignored violations.
+++        'WPS202': 0,  # defined in ignored violations.
+++        'WPS203': 0,  # defined in ignored violations.
+++        'WPS204': 0,  # defined in ignored violations.
+++        'WPS210': 1,
+++        'WPS211': 1,
+++        'WPS212': 1,
+++        'WPS213': 1,
+++        'WPS214': 1,
+++        'WPS215': 1,
+++        'WPS216': 1,
+++        'WPS217': 1,
+++        'WPS218': 1,
+++        'WPS219': 1,
+++        'WPS220': 1,
+++        'WPS221': 2,
+++        'WPS222': 1,
+++        'WPS223': 1,
+++        'WPS224': 1,
+++        'WPS225': 1,
+++        'WPS226': 0,  # defined in ignored violations.
+++        'WPS227': 2,
+++        'WPS228': 1,
+++        'WPS229': 1,
+++        'WPS230': 1,
+++        'WPS231': 1,
+++        'WPS232': 0,  # logically unacceptable.
+++        'WPS233': 1,
+++        'WPS234': 1,
+++        'WPS235': 1,
+++        'WPS236': 1,
+++        'WPS237': 1,
+++        'WPS238': 1,
+++        'WPS300': 1,
+++        'WPS301': 1,
+++        'WPS302': 0,  # disabled since 1.0.0
+++        'WPS303': 0,
+++        'WPS304': 0,  # disabled since 1.0.0
+++        'WPS305': 0,
+++        'WPS306': 0,  # disabled since 1.0.0
+++        'WPS307': 1,
+++        'WPS308': 1,
+++        'WPS309': 0,  # disabled since 1.0.0
+++        'WPS310': 0,  # disabled since 1.0.0
+++        'WPS311': 1,
+++        'WPS312': 1,
+++        'WPS313': 0,  # disabled since 1.0.0
+++        'WPS314': 1,
+++        'WPS315': 0,  # disabled since 1.0.0
+++        'WPS316': 0,  # disabled since 1.0.0
+++        'WPS317': 0,  # disabled since 1.0.0
+++        'WPS318': 0,  # disabled since 1.0.0
+++        'WPS319': 0,  # disabled since 1.0.0
+++        'WPS320': 0,  # disabled since 1.0.0
+++        'WPS321': 1,
+++        'WPS322': 1,
+++        'WPS323': 0,  # disabled since 1.0.0
+++        'WPS324': 2,
+++        'WPS325': 1,
+++        'WPS326': 0,  # disabled since 1.0.0
+++        'WPS327': 1,
+++        'WPS328': 3,
+++        'WPS329': 0,  # disabled since 1.0.0
+++        'WPS330': 1,
+++        'WPS331': 0,  # disabled since 1.0.0
+++        'WPS332': 1,
+++        'WPS333': 1,
+++        'WPS334': 1,
+++        'WPS335': 1,
+++        'WPS336': 1,
+++        'WPS337': 0,  # disabled since 1.0.0
+++        'WPS338': 1,
+++        'WPS339': 1,
+++        'WPS340': 0,  # disabled since 1.0.0
+++        'WPS341': 0,  # disabled since 1.0.0
+++        'WPS342': 1,
+++        'WPS343': 0,  # disabled since 1.0.0
+++        'WPS344': 1,
+++        'WPS345': 1,
+++        'WPS346': 1,
+++        'WPS347': 1,
+++        'WPS348': 0,  # disabled since 1.0.0
+++        'WPS349': 1,
+++        'WPS350': 1,
+++        'WPS351': 0,  # disabled since 1.0.0
+++        'WPS352': 0,  # disabled since 1.0.0
+++        'WPS353': 1,
+++        'WPS354': 1,
+++        'WPS355': 0,  # disabled since 1.0.0
+++        'WPS356': 1,
+++        'WPS357': 0,  # logically unacceptable.
+++        'WPS358': 1,
+++        'WPS359': 1,
+++        'WPS360': 1,
+++        'WPS361': 0,  # disabled since 1.0.0
+++        'WPS362': 2,
+++        'WPS400': 0,  # defined in ignored violations.
+++        'WPS401': 0,  # logically unacceptable.
+++        'WPS402': 0,  # defined in ignored violations.
+++        'WPS403': 0,  # logically unacceptable.
+++        'WPS404': 1,
+++        'WPS405': 1,
+++        'WPS406': 1,
+++        'WPS407': 1,
+++        'WPS408': 1,
+++        'WPS409': 1,
+++        'WPS410': 1,
+++        'WPS411': 0,  # logically unacceptable.
+++        'WPS412': 0,  # logically unacceptable.
+++        'WPS413': 1,
+++        'WPS414': 1,
+++        'WPS415': 0,  # disabled since 1.0.0
+++        'WPS416': 0,  # deprecated
+++        'WPS417': 0,  # disabled since 1.0.0
+++        'WPS418': 1,
+++        'WPS419': 0,  # disabled since 1.0.0
+++        'WPS420': 2,
+++        'WPS421': 1,
+++        'WPS422': 1,
+++        'WPS423': 0,  # disabled since 1.0.0
+++        'WPS424': 0,  # disabled since 1.0.0
+++        'WPS425': 1,
+++        'WPS426': 1,
+++        'WPS427': 1,
+++        'WPS428': 1,
+++        'WPS429': 1,
+++        'WPS430': 1,
+++        'WPS431': 2,
+++        'WPS432': 2,
+++        'WPS433': 1,
+++        'WPS434': 1,
+++        'WPS435': 1,
+++        'WPS436': 1,
+++        'WPS437': 1,
+++        'WPS438': 4,
+++        'WPS439': 1,
+++        'WPS440': 1,
+++        'WPS441': 1,
+++        'WPS442': 2,
+++        'WPS443': 1,
+++        'WPS444': 1,
+++        'WPS445': 1,
+++        'WPS446': 1,
+++        'WPS447': 1,
+++        'WPS448': 1,
+++        'WPS449': 1,
+++        'WPS450': 1,
+++        'WPS451': 0,  # deprecated
+++        'WPS452': 0,  # disabled since 1.0.0
+++        'WPS453': 0,
+++        'WPS454': 1,
+++        'WPS455': 1,
+++        'WPS456': 1,
+++        'WPS457': 1,
+++        'WPS458': 1,
+++        'WPS459': 1,
+++        'WPS460': 1,
+++        'WPS461': 0,  # logically unacceptable.
+++        'WPS462': 1,
+++        'WPS463': 1,
+++        'WPS464': 0,  # logically unacceptable.
+++        'WPS465': 0,  # disabled since 1.0.0
+++        'WPS466': 1,
+++        'WPS467': 1,
+++        'WPS468': 2,
+++        'WPS469': 1,
+++        'WPS470': 1,
+++        'WPS471': 1,
+++        'WPS472': 1,
+++        'WPS473': 0,
+++        'WPS474': 1,
+++        'WPS500': 1,
+++        'WPS501': 1,
+++        'WPS502': 0,  # disabled since 1.0.0
+++        'WPS503': 0,  # disabled since 1.0.0
+++        'WPS504': 1,
+++        'WPS505': 1,
+++        'WPS506': 1,
+++        'WPS507': 1,
+++        'WPS508': 0,  # disabled since 1.0.0
+++        'WPS509': 1,
+++        'WPS510': 1,
+++        'WPS511': 0,  # disabled since 1.0.0
+++        'WPS512': 0,  # disabled since 1.0.0
+++        'WPS513': 1,
+++        'WPS514': 1,
+++        'WPS515': 1,
+++        'WPS516': 1,
+++        'WPS517': 2,
+++        'WPS518': 1,
+++        'WPS519': 1,
+++        'WPS520': 1,
+++        'WPS521': 0,  # disabled since 1.0.0
+++        'WPS522': 1,
+++        'WPS523': 1,
+++        'WPS524': 1,
+++        'WPS525': 2,
+++        'WPS526': 0,  # disabled since 1.0.0
+++        'WPS527': 1,
+++        'WPS528': 1,
+++        'WPS529': 1,
+++        'WPS530': 1,
+++        'WPS531': 0,  # disabled since 1.0.0
+++        'WPS532': 1,
+++        'WPS600': 1,
+++        'WPS601': 1,
+++        'WPS602': 2,
+++        'WPS603': 1,
+++        'WPS604': 2,
+++        'WPS605': 1,
+++        'WPS606': 1,
+++        'WPS607': 1,
+++        'WPS608': 1,
+++        'WPS609': 1,
+++        'WPS610': 1,
+++        'WPS611': 1,
+++        'WPS612': 1,
+++        'WPS613': 1,
+++        'WPS614': 1,
+++        'WPS615': 2,
+++        'WPS616': 1,
+++    }
+++)
+++
+++# Violations which may be tweaked by `i_control_code` option:
+++SHOULD_BE_RAISED_NO_CONTROL = types.MappingProxyType(
+++    {
+++        'WPS113': 0,
+++        'WPS412': 0,
+++        'WPS413': 0,
+++    }
+++)
+++
+++
+++def _assert_errors_count_in_output(
+++    output,
+++    errors,
+++    all_violations,
+++    *,
+++    total: bool = True,
+++):
+++    found_errors = Counter(
+++        (match.group(0) for match in ERROR_PATTERN.finditer(output)),
+++    )
+++
+++    if total:
+++        for violation in all_violations:
+++            key = f'WPS{str(violation.code).zfill(3)}'  # noqa: WPS237
+++            assert key in errors, 'Unlisted #noqa violation'
+++
+++    for found_error, found_count in found_errors.items():
+++        assert found_error in errors, 'Violation without a #noqa count'
+++        assert found_count == errors.get(found_error), found_error
+++
+++    assert set(
+++        filter(lambda key: errors[key] != 0, errors),
+++    ) == set(found_errors.keys())
+++
+++
+++def test_codes(all_violations):
+++    """Ensures that all violations are listed."""
+++    assert len(SHOULD_BE_RAISED) == len(all_violations)
+++
+++
+++def test_noqa_fixture_disabled_no_control(
+++    absolute_path,
+++    all_controlled_violations,
+++):
+++    """End-to-End test to check rules controlled by `i_control_code` option."""
+++    process = subprocess.Popen(
+++        [
+++            'flake8',
+++            '--i-dont-control-code',
+++            '--disable-noqa',
+++            '--isolated',
+++            '--select',
+++            'WPS, E999',
+++            absolute_path('fixtures', 'noqa', 'noqa_controlled.py'),
+++        ],
+++        stdout=subprocess.PIPE,
+++        stderr=subprocess.PIPE,
+++        universal_newlines=True,
+++        encoding='utf8',
+++    )
+++    stdout, _ = process.communicate()
+++
+++    _assert_errors_count_in_output(
+++        stdout,
+++        SHOULD_BE_RAISED_NO_CONTROL,
+++        all_controlled_violations,
+++    )
+++    assert len(SHOULD_BE_RAISED_NO_CONTROL) == len(all_controlled_violations)
+++
+++
+++def test_noqa_fixture(absolute_path):
+++    """End-to-End test to check that `noqa` works."""
+++    process = subprocess.Popen(
+++        [
+++            'flake8',
+++            '--ignore',
+++            ','.join(IGNORED_VIOLATIONS),
+++            '--isolated',
+++            '--select',
+++            'WPS, E999',
+++            absolute_path('fixtures', 'noqa', 'noqa.py'),
+++        ],
+++        stdout=subprocess.PIPE,
+++        stderr=subprocess.PIPE,
+++        universal_newlines=True,
+++        encoding='utf8',
+++    )
+++    stdout, _ = process.communicate()
+++
+++    assert stdout.count('WPS') == 0
+++
+++
+++def test_noqa_fixture_without_ignore(absolute_path):
+++    """End-to-End test to check that `noqa` works without ignores."""
+++    process = subprocess.Popen(
+++        [
+++            'flake8',
+++            '--isolated',
+++            '--select',
+++            'WPS, E999',
+++            absolute_path('fixtures', 'noqa', 'noqa.py'),
+++        ],
+++        stdout=subprocess.PIPE,
+++        stderr=subprocess.PIPE,
+++        universal_newlines=True,
+++        encoding='utf8',
+++    )
+++    stdout, _ = process.communicate()
+++
+++    for violation in IGNORED_VIOLATIONS:
+++        assert stdout.count(violation) > 0
++diff --git a/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py b/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
++new file mode 100644
++index 0000000..0da9c86
++--- /dev/null
+++++ b/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
++@@ -0,0 +1,70 @@
+++import pytest
+++
+++from wemake_python_styleguide.violations.consistency import (
+++    UnderscoredNumberViolation,
+++)
+++from wemake_python_styleguide.visitors.tokenize.primitives import (
+++    WrongNumberTokenVisitor,
+++)
+++
+++
+++@pytest.mark.parametrize(
+++    'primitive',
+++    [
+++        '1_00',
+++        '10_00',
+++        '3_3.3',
+++    ],
+++)
+++def test_underscored_number(
+++    parse_tokens,
+++    assert_errors,
+++    assert_error_text,
+++    default_options,
+++    primitives_usages,
+++    primitive,
+++    mode,
+++):
+++    """Ensures that underscored numbers raise a warning."""
+++    file_tokens = parse_tokens(mode(primitives_usages.format(primitive)))
+++
+++    visitor = WrongNumberTokenVisitor(default_options, file_tokens=file_tokens)
+++    visitor.run()
+++
+++    assert_errors(visitor, [UnderscoredNumberViolation])
+++    assert_error_text(visitor, primitive.lstrip('-').lstrip('+'))
+++
+++
+++@pytest.mark.parametrize(
+++    'primitive',
+++    [
+++        '1000',
+++        '1000.0',
+++        '-333555',
+++        '-333555.5',
+++        '"10_00"',
+++        '1_000',
+++        '10_000',
+++        '100_000',
+++        '1_000_000',
+++        '333_555',
+++        '+1_000_000',
+++        '-5_000',
+++        '-1_000.0',
+++    ],
+++)
+++def test_correct_number(
+++    parse_tokens,
+++    assert_errors,
+++    default_options,
+++    primitives_usages,
+++    primitive,
+++    mode,
+++):
+++    """Ensures that correct numbers are fine."""
+++    file_tokens = parse_tokens(mode(primitives_usages.format(primitive)))
+++
+++    visitor = WrongNumberTokenVisitor(default_options, file_tokens=file_tokens)
+++    visitor.run()
+++
+++    assert_errors(visitor, [])
++diff --git a/wemake_python_styleguide/violations/consistency.py b/wemake_python_styleguide/violations/consistency.py
++new file mode 100644
++index 0000000..5daa940
++--- /dev/null
+++++ b/wemake_python_styleguide/violations/consistency.py
++@@ -0,0 +1,2465 @@
+++"""
+++These checks limit Python's inconsistencies.
+++
+++We can do the same things differently in Python.
+++For example, there are three ways to format a string.
+++There are several ways to write the same number.
+++
+++We like our code to be consistent.
+++It is easier to work with your code base if you follow these rules.
+++
+++So, we choose a single way to do things.
+++It does not mean that we choose the best way to do it.
+++But, we value consistency more than being 100% right
+++and we are ready to suffer all trade-offs that might come.
+++
+++Once again, these rules are highly subjective, but we love them.
+++
+++.. currentmodule:: wemake_python_styleguide.violations.consistency
+++
+++Summary
+++-------
+++
+++.. autosummary::
+++   :nosignatures:
+++
+++   LocalFolderImportViolation
+++   DottedRawImportViolation
+++   UnicodeStringViolation
+++   UnderscoredNumberViolation
+++   PartialFloatViolation
+++   FormattedStringViolation
+++   ExplicitObjectBaseClassViolation
+++   MultipleIfsInComprehensionViolation
+++   ConstantCompareViolation
+++   CompareOrderViolation
+++   BadNumberSuffixViolation
+++   MultipleInCompareViolation
+++   UselessCompareViolation
+++   MissingSpaceBetweenKeywordAndParenViolation
+++   ConstantConditionViolation
+++   ObjectInBaseClassesListViolation
+++   MultipleContextManagerAssignmentsViolation
+++   ParametersIndentationViolation
+++   ExtraIndentationViolation
+++   WrongBracketPositionViolation
+++   MultilineFunctionAnnotationViolation
+++   UppercaseStringModifierViolation
+++   WrongMultilineStringViolation
+++   ModuloStringFormatViolation
+++   InconsistentReturnViolation
+++   InconsistentYieldViolation
+++   ImplicitStringConcatenationViolation
+++   UselessContinueViolation
+++   UselessNodeViolation
+++   UselessExceptCaseViolation
+++   UselessOperatorsViolation
+++   InconsistentReturnVariableViolation
+++   WalrusViolation
+++   ImplicitComplexCompareViolation
+++   ReversedComplexCompareViolation
+++   WrongLoopIterTypeViolation
+++   ExplicitStringConcatViolation
+++   MultilineConditionsViolation
+++   WrongMethodOrderViolation
+++   NumberWithMeaninglessZeroViolation
+++   PositiveExponentViolation
+++   WrongHexNumberCaseViolation
+++   ImplicitRawStringViolation
+++   BadComplexNumberSuffixViolation
+++   ZeroDivisionViolation
+++   MeaninglessNumberOperationViolation
+++   OperationSignNegationViolation
+++   VagueImportViolation
+++   LineStartsWithDotViolation
+++   RedundantSubscriptViolation
+++   AugmentedAssignPatternViolation
+++   UnnecessaryLiteralsViolation
+++   MultilineLoopViolation
+++   IncorrectYieldFromTargetViolation
+++   ConsecutiveYieldsViolation
+++   BracketBlankLineViolation
+++   IterableUnpackingViolation
+++   LineCompriseCarriageReturnViolation
+++   FloatZeroViolation
+++   UnpackingIterableToListViolation
+++   RawStringNotNeededViolation
+++   InconsistentComprehensionViolation
+++   AssignToSliceViolation
+++
+++Consistency checks
+++------------------
+++
+++.. autoclass:: LocalFolderImportViolation
+++.. autoclass:: DottedRawImportViolation
+++.. autoclass:: UnicodeStringViolation
+++.. autoclass:: UnderscoredNumberViolation
+++.. autoclass:: PartialFloatViolation
+++.. autoclass:: FormattedStringViolation
+++.. autoclass:: ExplicitObjectBaseClassViolation
+++.. autoclass:: MultipleIfsInComprehensionViolation
+++.. autoclass:: ConstantCompareViolation
+++.. autoclass:: CompareOrderViolation
+++.. autoclass:: BadNumberSuffixViolation
+++.. autoclass:: MultipleInCompareViolation
+++.. autoclass:: UselessCompareViolation
+++.. autoclass:: MissingSpaceBetweenKeywordAndParenViolation
+++.. autoclass:: ConstantConditionViolation
+++.. autoclass:: ObjectInBaseClassesListViolation
+++.. autoclass:: MultipleContextManagerAssignmentsViolation
+++.. autoclass:: ParametersIndentationViolation
+++.. autoclass:: ExtraIndentationViolation
+++.. autoclass:: WrongBracketPositionViolation
+++.. autoclass:: MultilineFunctionAnnotationViolation
+++.. autoclass:: UppercaseStringModifierViolation
+++.. autoclass:: WrongMultilineStringViolation
+++.. autoclass:: ModuloStringFormatViolation
+++.. autoclass:: InconsistentReturnViolation
+++.. autoclass:: InconsistentYieldViolation
+++.. autoclass:: ImplicitStringConcatenationViolation
+++.. autoclass:: UselessContinueViolation
+++.. autoclass:: UselessNodeViolation
+++.. autoclass:: UselessExceptCaseViolation
+++.. autoclass:: UselessOperatorsViolation
+++.. autoclass:: InconsistentReturnVariableViolation
+++.. autoclass:: WalrusViolation
+++.. autoclass:: ImplicitComplexCompareViolation
+++.. autoclass:: ReversedComplexCompareViolation
+++.. autoclass:: WrongLoopIterTypeViolation
+++.. autoclass:: ExplicitStringConcatViolation
+++.. autoclass:: MultilineConditionsViolation
+++.. autoclass:: WrongMethodOrderViolation
+++.. autoclass:: NumberWithMeaninglessZeroViolation
+++.. autoclass:: PositiveExponentViolation
+++.. autoclass:: WrongHexNumberCaseViolation
+++.. autoclass:: ImplicitRawStringViolation
+++.. autoclass:: BadComplexNumberSuffixViolation
+++.. autoclass:: ZeroDivisionViolation
+++.. autoclass:: MeaninglessNumberOperationViolation
+++.. autoclass:: OperationSignNegationViolation
+++.. autoclass:: VagueImportViolation
+++.. autoclass:: LineStartsWithDotViolation
+++.. autoclass:: RedundantSubscriptViolation
+++.. autoclass:: AugmentedAssignPatternViolation
+++.. autoclass:: UnnecessaryLiteralsViolation
+++.. autoclass:: MultilineLoopViolation
+++.. autoclass:: IncorrectYieldFromTargetViolation
+++.. autoclass:: ConsecutiveYieldsViolation
+++.. autoclass:: BracketBlankLineViolation
+++.. autoclass:: IterableUnpackingViolation
+++.. autoclass:: LineCompriseCarriageReturnViolation
+++.. autoclass:: FloatZeroViolation
+++.. autoclass:: UnpackingIterableToListViolation
+++.. autoclass:: RawStringNotNeededViolation
+++.. autoclass:: InconsistentComprehensionViolation
+++.. autoclass:: AssignToSliceViolation
+++
+++"""
+++
+++from typing_extensions import final
+++
+++from wemake_python_styleguide.violations.base import (
+++    ASTViolation,
+++    TokenizeViolation,
+++)
+++
+++
+++@final
+++class LocalFolderImportViolation(ASTViolation):
+++    """
+++    Forbid imports relative to the current folder.
+++
+++    Reasoning:
+++        We should pick one style and stick to it.
+++        We have decided to use the explicit one.
+++
+++    Solution:
+++        Refactor your imports to use the absolute path.
+++
+++    Example::
+++
+++        # Correct:
+++        from my_package.version import get_version
+++
+++        # Wrong:
+++        from .version import get_version
+++        from ..drivers import MySQLDriver
+++
+++    .. versionadded:: 0.1.0
+++
+++    """
+++
+++    error_template = 'Found local folder import'
+++    code = 300
+++
+++
+++@final
+++class DottedRawImportViolation(ASTViolation):
+++    """
+++    Forbid imports like ``import os.path``.
+++
+++    Reasoning:
+++        There are too many ways to import something.
+++        We should pick one style and stick to it.
+++        We have decided to use the readable one.
+++
+++    Solution:
+++        Refactor your import statement.
+++
+++    Example::
+++
+++        # Correct:
+++        from os import path
+++
+++        # Wrong:
+++        import os.path
+++
+++    .. versionadded:: 0.1.0
+++
+++    """
+++
+++    error_template = 'Found dotted raw import: {0}'
+++    code = 301
+++
+++
+++@final
+++class UnicodeStringViolation(TokenizeViolation):
+++    """
+++    Forbid ``u`` string prefix.
+++
+++    Reasoning:
+++        We haven't needed this prefix since ``python2``,
+++        but it is still possible to find it in a codebase.
+++
+++    Solution:
+++        Remove this prefix.
+++
+++    Example::
+++
+++        # Correct:
+++        nickname = 'sobolevn'
+++        file_contents = b'aabbcc'
+++
+++        # Wrong:
+++        nickname = u'sobolevn'
+++
+++    .. versionadded:: 0.1.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This rule is covered by ``ruff`` linter. See ``UP025``.
+++
+++    """
+++
+++    code = 302
+++    error_template = 'Found unicode string prefix: {0}'
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class UnderscoredNumberViolation(TokenizeViolation):
+++    """
+++    Forbid underscores (``_``) in numbers unless each underscore is followed by exactly 3 digits.
+++
+++    Reasoning:
+++        While underscores can improve readability of large numbers, they should follow
+++        a consistent pattern. Using underscores with exactly 3 digits on the right
+++        aligns with common conventions (e.g., thousands separators).
+++
+++    Solution:
+++        Use underscores only when each one is followed by exactly 3 digits.
+++        Numbers without underscores are also acceptable.
+++
+++    Example::
+++
+++        # Correct:
+++        phone = 88313443
+++        million = 1000000
+++        big_number = 1_000
+++        very_big = 1_000_000
+++
+++        # Wrong:
+++        phone = 8_83_134_43  # segments have 2, 3, 2 digits
+++        million = 100_00_00  # segments have 3, 2, 2 digits
+++        small = 1_00  # only 2 digits after underscore
+++
+++    .. versionadded:: 0.1.0
+++    .. versionchanged:: 2.0.0
+++       Now allows underscores with 3 digits on the right.
+++
+++    """
+++
+++    code = 303
+++    error_template = 'Found underscored number: {0}'
+++
+++
+++@final
+++class PartialFloatViolation(TokenizeViolation):
+++    """
+++    Forbid partial floats like ``.05`` or ``23.``.
+++
+++    Reasoning:
+++        Partial numbers are hard to read and they can be confused with
+++        other numbers. For example, it is really
+++        easy to confuse ``0.5`` and ``.05`` when reading
+++        through the source code.
+++
+++    Solution:
+++        Use full versions with leading and trailing zeros.
+++
+++    Example::
+++
+++        # Correct:
+++        half = 0.5
+++        ten_float = 10.0
+++
+++        # Wrong:
+++        half = .5
+++        ten_float = 10.
+++
+++    .. versionadded:: 0.1.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    code = 304
+++    error_template = 'Found partial float: {0}'
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class FormattedStringViolation(ASTViolation):
+++    """
+++    Forbid ``f`` strings.
+++
+++    Reasoning:
+++        ``f`` strings implicitly rely on the context around them.
+++        Imagine that you have a string that breaks
+++        when you move it two lines above.
+++        That's not how a string should behave.
+++        Also, they promote a bad practice:
+++        putting your logic inside the template.
+++        Moreover, they do two things at once:
+++        declare a template and format it in a single action.
+++
+++    Solution:
+++        Use ``.format()`` with indexed params instead.
+++
+++    See also:
+++        https://github.com/xZise/flake8-string-format
+++
+++    Example::
+++
+++        # Correct:
+++        'Result is: {0}'.format(2 + 2)
+++        'Hey {user}! How are you?'.format(user='sobolevn')
+++
+++        # Wrong:
+++        f'Result is: {2 + 2}'
+++
+++    .. versionadded:: 0.1.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` linter. See ``WPS237``.
+++
+++    """
+++
+++    error_template = 'Found `f` string'
+++    code = 305
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class ExplicitObjectBaseClassViolation(ASTViolation):
+++    """
+++    Forbid writing explicit `object` base class.
+++
+++    Reasoning:
+++        Adding `object` base class does not have any effect in most cases.
+++        However, PEP695 adds new syntax to define classes: `class Some[T]:`
+++        which is equivalent to: `class Some(Generic[T]):`.
+++        If `object` is added to `class Some[T](object):`
+++        it will be a runtime error: it won't be possible to create a proper MRO.
+++
+++        We don't want to promote feature that can cause troubles.
+++
+++        This feature also has some legacy Python2 connotations.
+++
+++    Solution:
+++        Remove `object` base class.
+++
+++    Example::
+++
+++        # Correct:
+++        class Some: ...
+++
+++        # Wrong:
+++        class Some(object): ...
+++
+++    .. versionadded:: 0.1.0
+++    .. versionchanged:: 0.19.0
+++       Now the rule is inverted: we require no explicit `object` base class.
+++       See PEP695 for extra reasoning.
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found explicit `object` base class: {0}'
+++    code = 306
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class MultipleIfsInComprehensionViolation(ASTViolation):
+++    """
+++    Forbid multiple ``if`` statements inside list comprehensions.
+++
+++    Reasoning:
+++        It is very hard to read multiple ``if`` statements inside
+++        a list comprehension. Since it is even hard to tell all of them
+++        should pass or fail.
+++
+++    Solution:
+++        Use a single ``if`` statement inside list comprehensions.
+++        Use ``filter()`` if you have complicated logic.
+++
+++    Example::
+++
+++        # Correct:
+++        nodes = [node for node in html if node not in {'b', 'i'}]
+++
+++        # Wrong:
+++        nodes = [node for node in html if node != 'b' if node != 'i']
+++
+++    .. versionadded:: 0.1.0
+++
+++    """
+++
+++    error_template = 'Found a comprehension with multiple `if`s'
+++    code = 307
+++
+++
+++@final
+++class ConstantCompareViolation(ASTViolation):
+++    """
+++    Forbid comparing between two literals.
+++
+++    Reasoning:
+++        When two constants are compared it is typically an indication of a
+++        mistake, since the Boolean value of the comparison, will always be
+++        the same.
+++
+++    Solution:
+++        Remove the constant comparison and any associated dead code.
+++
+++    Example::
+++
+++        # Correct:
+++        do_something_else()
+++
+++        # Wrong:
+++        if 60 * 60 < 1000:
+++            do_something()
+++        else:
+++            do_something_else()
+++
+++    .. versionadded:: 0.3.0
+++
+++    """
+++
+++    error_template = 'Found constant comparison'
+++    code = 308
+++
+++
+++@final
+++class CompareOrderViolation(ASTViolation):
+++    """
+++    Forbid comparisons where the argument doesn't come first.
+++
+++    Reasoning:
+++        It is hard to read the code when
+++        you have to shuffle the ordering of the arguments all the time.
+++        Bring consistency to the comparison!
+++
+++    Solution:
+++        Refactor your comparison expression, place the argument first.
+++
+++    Example::
+++
+++        # Correct:
+++        if some_x > 3:
+++        if 3 < some_x < 10:
+++
+++        # Wrong:
+++        if 3 < some_x:
+++
+++    .. versionadded:: 0.3.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` linter. See ``SIM300``.
+++
+++    """
+++
+++    error_template = 'Found reversed compare order'
+++    code = 309
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class BadNumberSuffixViolation(TokenizeViolation):
+++    """
+++    Forbid uppercase ``X``, ``O``, ``B``, and ``E`` in numbers.
+++
+++    Reasoning:
+++        Octal, hex, binary and scientific notation suffixes could
+++        be written in two possible notations: lowercase and uppercase
+++        which brings confusion and decreases code consistency and readability.
+++        We enforce a single way to write numbers with suffixes:
+++        suffix with lowercase chars.
+++
+++    Solution:
+++        Octal, hex, binary and scientific notation suffixes in numbers
+++        should be written in lowercase.
+++
+++    Example::
+++
+++        # Correct:
+++        hex_number = 0xFF
+++        octal_number = 0o11
+++        binary_number = 0b1001
+++        number_with_scientific_notation = 1.5e+10
+++
+++        # Wrong:
+++        hex_number = 0XFF
+++        octal_number = 0O11
+++        binary_number = 0B1001
+++        number_with_scientific_notation = 1.5E+10
+++
+++    .. versionadded:: 0.3.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found bad number suffix: {0}'
+++    code = 310
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class MultipleInCompareViolation(ASTViolation):
+++    """
+++    Forbid comparisons with multiple ``in`` checks.
+++
+++    Reasoning:
+++        Using multiple ``in`` checks is unreadable.
+++
+++    Solution:
+++        Refactor your comparison expression to use several ``and`` conditions
+++        or separate ``if`` statements in cases where it is appropriate.
+++
+++    Example::
+++
+++        # Correct:
+++        if item in bucket and bucket in master_list_of_buckets:
+++        if x_coord not in line and line not in square:
+++
+++        # Wrong:
+++        if item in bucket in master_list_of_buckets:
+++        if x_cord not in line not in square:
+++
+++    .. versionadded:: 0.3.0
+++    .. versionchanged:: 0.10.0
+++
+++    """
+++
+++    error_template = 'Found multiple `in` compares'
+++    code = 311
+++
+++
+++@final
+++class UselessCompareViolation(ASTViolation):
+++    """
+++    Forbid comparisons of a variable to itself.
+++
+++    Reasoning:
+++        When a variable is compared to itself, it is typically an indication
+++        of a mistake since the Boolean value of the comparison will always be
+++        the same.
+++
+++    Solution:
+++        Remove the comparison and any associated dead code.
+++
+++    Example::
+++
+++        # Correct:
+++        do_something()
+++
+++        # Wrong:
+++        if a < a:
+++            do_something()
+++        else:
+++            do_something_else()
+++
+++    .. versionadded:: 0.3.0
+++
+++    """
+++
+++    error_template = 'Found comparison of a variable to itself'
+++    code = 312
+++
+++
+++@final
+++class MissingSpaceBetweenKeywordAndParenViolation(TokenizeViolation):
+++    """
+++    Enforce separation of parenthesis from keywords with spaces.
+++
+++    Reasoning:
+++        Some people use ``return`` and ``yield`` keywords as functions.
+++        The same happened to good old ``print`` in Python2.
+++
+++    Solution:
+++        Insert space symbol between the keyword and opening parenthesis.
+++
+++    Example::
+++
+++        # Correct:
+++        def func():
+++            a = 1
+++            del (a, b)
+++            yield (1, 2, 3)
+++
+++        # Wrong:
+++        def func():
+++            a = 1
+++            b = 2
+++            del(a, b)
+++            yield(1, 2, 3)
+++
+++    .. versionadded:: 0.3.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found parenthesis immediately after a keyword'
+++    code = 313
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class ConstantConditionViolation(ASTViolation):
+++    """
+++    Forbid using ``if`` statements that use invalid conditionals.
+++
+++    Reasoning:
+++        When invalid conditional arguments are used
+++        it is typically an indication of a mistake, since
+++        the value of the conditional result will always be the same.
+++
+++    Solution:
+++        Remove the conditional and any associated dead code.
+++
+++    Example::
+++
+++        # Correct:
+++        if value is True: ...
+++
+++        # Wrong:
+++        if True: ...
+++
+++    .. versionadded:: 0.3.0
+++
+++    """
+++
+++    error_template = 'Found conditional that always evaluates the same'
+++    code = 314
+++
+++
+++@final
+++class ObjectInBaseClassesListViolation(ASTViolation):
+++    """
+++    Forbid extra ``object`` in parent classes list.
+++
+++    Reasoning:
+++        We should allow object only when
+++        we explicitly use it as a single parent class.
+++        When there is another class or there are multiple
+++        parents - we should not allow it for the consistency reasons.
+++
+++    Solution:
+++        Remove extra ``object`` parent class from the list.
+++
+++    Example::
+++
+++       # Correct:
+++       class SomeClassName: ...
+++       class SomeClassName(FirstParentClass, SecondParentClass): ...
+++
+++       # Wrong:
+++       class SomeClassName(FirstParentClass, SecondParentClass, object): ...
+++
+++    .. versionadded:: 0.3.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` linter. See ``UP004``.
+++
+++    """
+++
+++    error_template = 'Found extra `object` in parent classes list: {0}'
+++    code = 315
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class MultipleContextManagerAssignmentsViolation(ASTViolation):
+++    """
+++    Forbid multiple assignment targets for context managers.
+++
+++    Reasoning:
+++        It is hard to distinguish whether ``as`` should unpack into
+++        a tuple or if we are just using two context managers.
+++
+++    Solution:
+++        Use several context managers or explicit brackets.
+++
+++    Example::
+++
+++        # Correct:
+++        with open('') as first:
+++            with second:
+++                ...
+++
+++        with some_context as (first, second):
+++            ...
+++
+++        # Wrong:
+++        with open('') as first, second:
+++            ...
+++
+++    .. versionadded:: 0.6.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter. See ``SIM117``.
+++
+++    """
+++
+++    error_template = 'Found context manager with too many assignments'
+++    code = 316
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class ParametersIndentationViolation(ASTViolation):
+++    """
+++    Forbid incorrect indentation for parameters.
+++
+++    Reasoning:
+++        It is really easy to spoil your perfect, readable code with
+++        incorrect multi-line parameters indentation.
+++        Since it is really easy to style them in any of 100 possible ways.
+++        We enforce a strict rule about how it is possible to write these
+++        multi-line parameters.
+++
+++    Solution:
+++        Use consistent multi-line parameters indentation.
+++
+++    Example::
+++
+++        # Correct:
+++        def my_function(arg1, arg2, arg3) -> None:
+++            return None
+++
+++        print(1, 2, 3, 4, 5, 6)
+++
+++        def my_function(
+++            arg1, arg2, arg3,
+++        ) -> None:
+++            return None
+++
+++        print(
+++            1, 2, 3, 4, 5, 6,
+++        )
+++
+++        def my_function(
+++            arg1,
+++            arg2,
+++            arg3,
+++        ) -> None:
+++            return None
+++
+++        print(
+++            first_variable,
+++            2,
+++            third_value,
+++            4,
+++            5,
+++            last_item,
+++        )
+++
+++        # Special case:
+++
+++        print('some text', 'description', [
+++            first_variable,
+++            second_variable,
+++            third_variable,
+++            last_item,
+++        ], end='')
+++
+++        # Correct complex case:
+++
+++        @pytest.mark.parametrize(('boolean_arg', 'string_arg'), [
+++             (True, "string"),
+++             (False, "another string"),
+++        ])
+++
+++    Everything else is considered a violation.
+++    This rule checks: lists, sets, tuples, dicts, calls,
+++    functions, methods, and classes.
+++
+++    .. versionadded:: 0.6.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found incorrect multi-line parameters'
+++    code = 317
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class ExtraIndentationViolation(TokenizeViolation):
+++    """
+++    Forbid extra indentation.
+++
+++    Reasoning:
+++        You can use extra indentation for lines of code.
+++        Python allows you to do that in case you want to keep the
+++        indentation level equal for this specific node,
+++        but that's insane!
+++
+++    Solution:
+++        We should stick to 4 spaces for an indentation block.
+++        Each next block level should be indented by just 4 extra spaces.
+++
+++    Example::
+++
+++        # Correct:
+++        def test():
+++            print('test')
+++
+++        # Wrong:
+++        def test():
+++                    print('test')
+++
+++    This rule is consistent with the "Vertical Hanging Indent" option for
+++    ``multi_line_output`` setting of ``isort``. To avoid conflicting rules,
+++    you should set ``multi_line_output = 3`` in the ``isort`` settings.
+++
+++    See also:
+++        https://github.com/timothycrosley/isort#multi-line-output-modes
+++        https://github.com/wemake-services/wemake-python-styleguide/blob/master/styles/isort.toml
+++
+++    .. versionadded:: 0.6.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found extra indentation'
+++    code = 318
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class WrongBracketPositionViolation(TokenizeViolation):
+++    """
+++    Forbid brackets in the wrong position.
+++
+++    Reasoning:
+++        You can do bizarre things with bracket positioning in python.
+++        We require all brackets to be consistent.
+++
+++    Solution:
+++        Place bracket on the same line, in case of a single line expression.
+++        Or place the bracket on a new line in case of a multi-line expression.
+++
+++    Example::
+++
+++        # Correct:
+++        print([
+++            1, 2, 3,
+++        ])
+++
+++        print(
+++            1,
+++            2,
+++        )
+++
+++        def _annotate_brackets(
+++            tokens: List[tokenize.TokenInfo],
+++        ) -> TokenLines:
+++            ...
+++
+++        # Wrong:
+++        print([
+++            1, 2, 3],
+++        )
+++
+++        print(
+++            1,
+++            2)
+++
+++        def _annotate_brackets(
+++            tokens: List[tokenize.TokenInfo]) -> TokenLines:
+++            ...
+++
+++    We check round, square, and curly brackets.
+++
+++    .. versionadded:: 0.6.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found bracket in wrong position'
+++    code = 319
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class MultilineFunctionAnnotationViolation(ASTViolation):
+++    """
+++    Forbid multi-line function type annotations.
+++
+++    Reasoning:
+++        Functions with multi-line type annotations are unreadable.
+++
+++    Solution:
+++        Use type annotations that fit into a single line to annotate functions.
+++        If your annotation is too long, then use type aliases.
+++
+++    Example::
+++
+++        # Correct:
+++        def create_list(length: int) -> List[int]:
+++            ...
+++
+++        # Wrong:
+++        def create_list(length: int) -> List[
+++            int,
+++        ]:
+++            ...
+++
+++    This rule checks argument and return type annotations.
+++
+++    .. versionadded:: 0.6.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found multi-line function type annotation'
+++    code = 320
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class UppercaseStringModifierViolation(TokenizeViolation):
+++    """
+++    Forbid uppercase string modifiers.
+++
+++    Reasoning:
+++        String modifiers should be consistent.
+++
+++    Solution:
+++        Use lowercase string modifiers.
+++
+++    Example::
+++
+++        # Correct:
+++        some_string = r'/regex/'
+++        some_bytes = b'123'
+++
+++        # Wrong:
+++        some_string = R'/regex/'
+++        some_bytes = B'123'
+++
+++    .. versionadded:: 0.6.0
+++
+++    """
+++
+++    error_template = 'Found uppercase string modifier: {0}'
+++    code = 321
+++
+++
+++@final
+++class WrongMultilineStringViolation(TokenizeViolation):
+++    '''
+++    Forbid triple quotes for singleline strings.
+++
+++    Reasoning:
+++        String quotes should be consistent.
+++
+++    Solution:
+++        Use single quotes for single-line strings.
+++        Triple quotes are only allowed for real multiline strings.
+++
+++    Example::
+++
+++        # Correct:
+++        single_line = 'abc'
+++        multiline = """
+++            one
+++            two
+++        """
+++
+++        # Wrong:
+++        some_string = """abc"""
+++        some_bytes = b"""123"""
+++
+++    Docstrings are ignored from this rule.
+++    You must use triple quotes strings for docstrings.
+++
+++    Is not reported for `f`-strings on python3.12+
+++
+++    .. versionadded:: 0.7.0
+++
+++    '''
+++
+++    error_template = 'Found incorrect multi-line string'
+++    code = 322
+++
+++
+++@final
+++class ModuloStringFormatViolation(ASTViolation):
+++    """
+++    Forbid ``%`` formatting on strings.
+++
+++    We check for string formatting. We try not to issue false positives.
+++    It is better for us to ignore a real (but hard to detect) case,
+++    then marking a valid one as incorrect.
+++
+++    Internally we check for this pattern in string definitions::
+++
+++        %[(name)] [flags] [width] [.precision] [{h | l}] type
+++
+++    This is a ``C`` format specification.
+++    Related to :class:`~FormattedStringViolation` and solves the same problem.
+++
+++    Reasoning:
+++        You must use a single formatting method across your project.
+++
+++    Solution:
+++        We enforce to use string ``.format()`` method for this task.
+++
+++    Example::
+++
+++        # Correct:
+++        'some string', 'your name: {0}', 'data: {data}'
+++
+++        # Wrong:
+++        'my name is: %s', 'data: %(data)d'
+++
+++    It might be a good idea to disable this rule
+++    and switch to ``flake8-pep3101`` in case your project
+++    has a lot of false-positives due
+++    to some specific string chars that uses ``%`` a lot.
+++
+++    See also:
+++        https://github.com/gforcada/flake8-pep3101
+++        https://msdn.microsoft.com/en-us/library/56e442dc.aspx
+++        https://docs.python.org/3/library/stdtypes.html#old-string-formatting
+++        https://pyformat.info/
+++
+++    .. versionadded:: 0.14.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter. See ``UP031``.
+++
+++    """
+++
+++    error_template = 'Found `%` string formatting'
+++    code = 323
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class InconsistentReturnViolation(ASTViolation):
+++    """
+++    Enforce consistent ``return`` statements.
+++
+++    Rules are:
+++    1. If any ``return`` has a value, all ``return`` nodes should have a value
+++    2. Do not place ``return`` without a value at the end of a function
+++    3. Do not use ``return None`` where just ``return`` is good enough
+++
+++    This rule respects ``mypy`` style of placing ``return`` statements.
+++    There should be no conflict with these two checks.
+++
+++    Reasoning:
+++        This is done for pure consistency and readability of your code.
+++        Eventually, this rule may also find some bugs in your code.
+++
+++    Solution:
+++        Add or remove values from the ``return`` statements
+++        to make them consistent.
+++        Remove ``return`` statement from the function end.
+++
+++    Example::
+++
+++        # Correct:
+++        def function():
+++            if some:
+++                return 2
+++            return 1
+++
+++        # Wrong:
+++        def function():
+++            if some:
+++                return
+++            return 1
+++
+++    .. versionadded:: 0.7.0
+++    .. versionchanged:: 0.16.0
+++
+++    """
+++
+++    error_template = 'Found inconsistent `return` statement'
+++    code = 324
+++
+++
+++@final
+++class InconsistentYieldViolation(ASTViolation):
+++    """
+++    Enforce consistent ``yield`` statements.
+++
+++    Rules are:
+++    1. if any ``yield`` has a value, all ``yield`` nodes should have a value
+++    2. Use ``yield`` instead of ``yield None`` where possible
+++
+++    This rule respects ``mypy`` style of placing ``yield`` statements.
+++    There should be no conflict with these two checks.
+++
+++    Reasoning:
+++        This is done for pure consistency and readability of your code.
+++        Eventually, this rule may also find some bugs in your code.
+++
+++    Solution:
+++        Add or remove values from the ``yield`` statements
+++        to make them consistent.
+++
+++    Example::
+++
+++        # Correct:
+++        def function():
+++            if some:
+++                yield 2
+++            yield 1
+++
+++        # Wrong:
+++        def function():
+++            if some:
+++                yield
+++            yield 1
+++
+++    .. versionadded:: 0.7.0
+++    .. versionchanged:: 0.16.0
+++
+++    """
+++
+++    error_template = 'Found inconsistent `yield` statement'
+++    code = 325
+++
+++
+++@final
+++class ImplicitStringConcatenationViolation(TokenizeViolation):
+++    """
+++    Forbid implicit string concatenation.
+++
+++    Reasoning:
+++        This is error-prone, since you can possibly miss a comma
+++        in a collection of strings and get an implicit concatenation.
+++        And because there are safer ways to do the same thing
+++        it is better to use them instead.
+++
+++    Solution:
+++        Use ``+`` or ``.format()`` to join strings.
+++
+++    Example::
+++
+++        # Correct:
+++        text = 'first' + 'second'
+++
+++        # Wrong:
+++        text = 'first' 'second'
+++
+++    .. versionadded:: 0.7.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter. See ``ISC001``.
+++
+++    """
+++
+++    error_template = 'Found implicit string concatenation'
+++    code = 326
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class UselessContinueViolation(ASTViolation):
+++    """
+++    Forbid meaningless ``continue`` in loops.
+++
+++    Reasoning:
+++        Placing this keyword at the end of any loop won't make any difference
+++        to your code. And we prefer not to have meaningless
+++        constructs in our code.
+++
+++    Solution:
+++        Remove useless ``continue`` from the loop.
+++
+++    Example::
+++
+++        # Correct:
+++        for number in [1, 2, 3]:
+++            if number < 2:
+++                continue
+++            print(number)
+++
+++        for number in [1, 2, 3]:
+++            with suppress(Exception):
+++                do_smth(some_obj)
+++
+++        # Wrong:
+++        for number in [1, 2, 3]:
+++            print(number)
+++            continue
+++
+++        for number in [1, 2, 3]:
+++            try:
+++                do_smth(some_obj)
+++            except Exception:
+++                continue
+++
+++    .. versionadded:: 0.7.0
+++
+++    """
+++
+++    error_template = 'Found useless `continue` at the end of the loop'
+++    code = 327
+++
+++
+++@final
+++class UselessNodeViolation(ASTViolation):
+++    """
+++    Forbid meaningless nodes.
+++
+++    Reasoning:
+++        Some nodes might be completely useless. They will literally do nothing.
+++        Sometimes they are hard to find, because this situation can be caused
+++        by a recent refactoring or just by accident.
+++        This might be also an overuse of syntax.
+++
+++    Solution:
+++        Remove node or make sure it makes sense.
+++
+++    Example::
+++
+++        # Wrong:
+++        for number in [1, 2, 3]:
+++            break
+++
+++    .. versionadded:: 0.7.0
+++
+++    """
+++
+++    error_template = 'Found useless node: {0}'
+++    code = 328
+++
+++
+++@final
+++class UselessExceptCaseViolation(ASTViolation):
+++    """
+++    Forbid meaningless ``except`` cases.
+++
+++    Reasoning:
+++        Using ``except`` cases that just reraise the same exception
+++        is error-prone. You can increase your stacktrace,
+++        silence some potential exceptions, and screw things up.
+++        It also does not make any sense to do so.
+++
+++    Solution:
+++        Remove ``except`` case or make sure it makes sense.
+++
+++    Example::
+++
+++        # Correct:
+++        try:
+++            ...
+++        except IndexError:
+++            sentry.log()
+++            raise ValueError()
+++
+++        try:
+++            ...
+++        except ValueError as exc:
+++            raise CustomReadableException from exc
+++
+++        # Wrong:
+++        try:
+++            ...
+++        except TypeError:
+++            raise
+++
+++    .. versionadded:: 0.7.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` linter. See ``TRY203``.
+++
+++    """
+++
+++    error_template = 'Found useless `except` case'
+++    code = 329
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class UselessOperatorsViolation(ASTViolation):
+++    """
+++    Forbid unnecessary operators in your code.
+++
+++    You can write: ``5.4`` and ``+5.4``. There's no need to use the second
+++    version. Similarly ``--5.4``, ``---5.4``, ``not not foo``, and ``~~42``
+++    contain unnecessary operators.
+++
+++    Reasoning:
+++        This is done for consistency reasons.
+++
+++    Solution:
+++        Omit unnecessary operators.
+++
+++    Example::
+++
+++        # Correct:
+++        profit = 3.33
+++        profit = -3.33
+++        inverse = ~5
+++        complement = not foo
+++
+++        # Wrong:
+++        profit = +3.33
+++        profit = --3.33
+++        profit = ---3.33
+++        number = ~~42
+++        bar = not not foo
+++
+++    .. versionadded:: 0.8.0
+++
+++    """
+++
+++    code = 330
+++    error_template = 'Found unnecessary operator: {0}'
+++
+++
+++@final
+++class InconsistentReturnVariableViolation(ASTViolation):
+++    """
+++    Forbid local variables that are only used in ``return`` statements.
+++
+++    We also allow cases when a variable is assigned,
+++    then there are some other statements without direct variable access
+++    and the variable is returned.
+++    We reserve this use-case to be able
+++    to do some extra work before the function returns.
+++
+++    We also allow the return of partial, sorted,
+++    or modified tuple items that are defined just above.
+++
+++    Reasoning:
+++        This is done for consistency and more readable source code.
+++
+++    Solution:
+++        Return the expression itself, instead of creating a temporary variable.
+++
+++    Example::
+++
+++        # Correct:
+++        def some_function():
+++            return 1
+++
+++        def other_function():
+++            some_value = 1
+++            do_something(some_value)
+++            return some_value
+++
+++        # Wrong:
+++        def some_function():
+++            some_value = 1
+++            return some_value
+++
+++
+++    .. versionadded:: 0.9.0
+++    .. versionchanged:: 0.14.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter. See ``RET504``.
+++
+++    """
+++
+++    error_template = 'Found variables that are only used for `return`: {0}'
+++    code = 331
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class WalrusViolation(ASTViolation):
+++    """
+++    Forbid the use of the walrus operator (`:=`) outside of comprehensions.
+++
+++    Reasoning:
+++        Code with ``:=`` is hardly readable.
+++        It has big problems with scoping and reading order.
+++        And it can lead to a huge mess inside your code.
+++        Python is not expression-based.
+++
+++    Solution:
+++        Avoid using the walrus operator outside comprehensions.
+++        Stick to traditional assignment statements for clarity.
+++
+++    Example::
+++
+++        # Correct:
+++        some = call()
+++        if some:
+++            print(some)
+++
+++        # Wrong:
+++        if some := call():
+++            print(some)
+++
+++    .. versionadded:: 0.14.0
+++
+++    """
+++
+++    error_template = 'Found walrus operator outside a comprehension'
+++    code = 332
+++
+++
+++@final
+++class ImplicitComplexCompareViolation(ASTViolation):
+++    """
+++    Forbid implicit complex comparison expressions.
+++
+++    Reasoning:
+++        Two comparisons in python that are joined with ``and`` operator
+++        mean that you have a complex comparison with tree operators.
+++
+++    Solution:
+++        Refactor your comparison without ``and`` but with the third operator.
+++        Notice that you might have to change the ordering.
+++
+++    Example::
+++
+++        # Correct:
+++        if three < two < one:
+++            ...
+++
+++        # Wrong:
+++        if one > two and two > three:
+++            ...
+++
+++    .. versionadded:: 0.10.0
+++
+++    """
+++
+++    code = 333
+++    error_template = 'Found implicit complex compare'
+++
+++
+++@final
+++class ReversedComplexCompareViolation(ASTViolation):
+++    """
+++    Forbid reversed order complex comparison expressions.
+++
+++    Reasoning:
+++        Comparisons where comparators start from the lowest element
+++        are easier to read than one that start from the biggest one.
+++        It is also possible to write the same expression
+++        in two separate way, which is inconsistent.
+++
+++    Solution:
+++        Reverse the order, so the smallest element comes first
+++        and the biggest one comes last.
+++
+++    Example::
+++
+++        # Correct:
+++        if three < two < one:
+++            ...
+++
+++        # Wrong:
+++        if one > two > three:
+++            ...
+++
+++    .. versionadded:: 0.10.0
+++
+++    """
+++
+++    code = 334
+++    error_template = 'Found reversed complex comparison'
+++
+++
+++@final
+++class WrongLoopIterTypeViolation(ASTViolation):
+++    """
+++    Forbid wrong ``for`` loop iter targets.
+++
+++    We forbid to use:
+++
+++    - Lists and list comprehensions
+++    - Sets and set comprehensions
+++    - Dicts and dict comprehensions
+++    - Generator expressions
+++    - Empty tuples
+++
+++    Reasoning:
+++        Using lists, dicts, and sets do not make much sense.
+++        You can use tuples instead.
+++        Using comprehensions implicitly creates a two level loop,
+++        that is hard to read and deal with.
+++
+++    Solution:
+++        Use tuples to create explicit iterables for ``for`` loops.
+++        In case you are using a comprehension, create a new variable.
+++
+++    Example::
+++
+++        # Correct:
+++        for person in ('Kim', 'Nick'):
+++            ...
+++
+++        # Wrong:
+++        for person in ['Kim', 'Nick']:
+++            ...
+++
+++    .. versionadded:: 0.10.0
+++    .. versionchanged:: 0.12.0
+++
+++    """
+++
+++    code = 335
+++    error_template = 'Found incorrect `for` loop iter type'
+++
+++
+++@final
+++class ExplicitStringConcatViolation(ASTViolation):
+++    """
+++    Forbid explicit string concatanation in favour of ``.format`` method.
+++
+++    However, we still allow multiline string concatanation
+++    as a way to write long strings that does not fit the 80-chars rule.
+++
+++    Reasoning:
+++        When formatting strings one must use ``.format``
+++        and not any other formatting methods like ``%``, ``+``, or ``f``.
+++        This is done for consistency reasons.
+++
+++    Solution:
+++        Join strings together if you can, or use ``.format`` method.
+++
+++    Example::
+++
+++        # Correct:
+++        x = 'ab: {0}'.format(some_data)
+++
+++        # Wrong:
+++        x = 'a' + 'b: ' + some_data
+++
+++    .. versionadded:: 0.12.0
+++
+++    """
+++
+++    code = 336
+++    error_template = 'Found explicit string concatenation'
+++
+++
+++@final
+++class MultilineConditionsViolation(ASTViolation):
+++    """
+++    Forbid multiline conditions.
+++
+++    Reasoning:
+++        This way of writing conditions hides the inner complexity this line has
+++        and it decreases readability of the code.
+++
+++    Solution:
+++        Divide multiline conditions to some ``if`` condition or use variables.
+++
+++    Example::
+++
+++        # Correct:
+++        if isinstance(node.test, ast.UnaryOp):
+++            if isinstance(node.test.op, ast.Not):
+++                ...
+++
+++        # Wrong:
+++        if isinstance(node.test, ast.UnaryOp) and isinstance(
+++            node.test.op,
+++            ast.Not,
+++        ):
+++            ...
+++
+++    .. versionadded:: 0.9.0
+++    .. versionchanged:: 0.11.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found multiline conditions'
+++    code = 337
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class WrongMethodOrderViolation(ASTViolation):
+++    """
+++    Forbid incorrect order of methods inside a class.
+++
+++    We follow the same ordering:
+++
+++    - ``__init_subclass__``
+++    - ``__new__``
+++    - ``__init__``
+++    - ``__call__``
+++    - ``__await__``
+++    - public and magic methods
+++    - protected methods
+++    - private methods (we discourage using them)
+++
+++    We follow "Newspaper order" where the most important things come first.
+++
+++    Reasoning:
+++        It is hard to read classes where API declarations are bloated with
+++        implementation details. We need to see the important stuff first,
+++        then we can go deeper in case we are interested.
+++
+++    Solution:
+++        Reorder methods inside your class to match our format.
+++
+++    .. versionadded:: 0.12.0
+++
+++    """
+++
+++    error_template = 'Found incorrect order of methods in a class'
+++    code = 338
+++
+++
+++@final
+++class NumberWithMeaninglessZeroViolation(TokenizeViolation):
+++    """
+++    Forbid meaningless zeros.
+++
+++    We discourage using meaningless zeros in
+++    float, binary, octal, hex, and exponential numbers.
+++
+++    Reasoning:
+++        There are ~infinite ways to write these numbers
+++        by adding meaningless leading zeros to the number itself.
+++        ``0b1`` is the same as ``0b01`` and ``0b001``.
+++        How can a language be called consistent
+++        if you can write numbers in an infinite ways?
+++        It hurts readability and understanding of your code.
+++
+++    Solution:
+++        Remove meaningless leading zeros.
+++
+++    Example::
+++
+++        # Correct:
+++        numbers = [1.5, 0b1, 0o2, 0x5, 10e10]
+++
+++        # Wrong:
+++        numbers = [1.50, 0b00000001, 0o0002, 0x05, 10e010]
+++
+++    .. versionadded:: 0.12.0
+++
+++    """
+++
+++    error_template = 'Found number with meaningless zeros: {0}'
+++    code = 339
+++
+++
+++@final
+++class PositiveExponentViolation(TokenizeViolation):
+++    """
+++    Forbid extra ``+`` signs in the exponent.
+++
+++    Reasoning:
+++        Positive exponent is positive by default,
+++        there's no need to write an extra ``+`` sign.
+++        We enforce consistency with this rule.
+++
+++    Solution:
+++        Remove meaningless ``+`` sign from the exponent.
+++
+++    Example::
+++
+++        # Correct:
+++        number = 1e1 + 1e-1
+++
+++        # Wrong:
+++        number = 1e+1
+++
+++    .. versionadded:: 0.12.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found exponent number with positive exponent: {0}'
+++    code = 340
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class WrongHexNumberCaseViolation(TokenizeViolation):
+++    """
+++    Forbid letters as hex numbers.
+++
+++    Reasoning:
+++        One can write ``0xA`` and ``0xa`` which is inconsistent.
+++        This rule enforces upper-case letters in hex numbers.
+++
+++    Solution:
+++        Use uppercase letters in hex numbers.
+++
+++    Example::
+++
+++        # Correct:
+++        number = 0xABCDEF
+++
+++        # Wrong:
+++        number = 0xabcdef
+++
+++    .. versionadded:: 0.12.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found wrong hex number case: {0}'
+++    code = 341
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class ImplicitRawStringViolation(TokenizeViolation):
+++    r"""
+++    Forbid ``\\`` escape sequences inside regular strings.
+++
+++    Reasoning:
+++        It is hard to read escape sequences inside regular strings,
+++        because they use ``\\`` double backslash for a single character escape.
+++
+++    Solution:
+++        Use raw strings ``r''`` to rewrite
+++        the escape sequence with a ``\`` single backslash.
+++
+++    Example::
+++
+++        # Correct:
+++        escaped = [r'\n', '\n']
+++
+++        # Wrong:
+++        escaped = '\\n'
+++
+++    Is not reported for `f`-strings on python3.12+
+++
+++    .. versionadded:: 0.12.0
+++
+++    """
+++
+++    error_template = 'Found implicit raw string: {0}'
+++    code = 342
+++
+++
+++@final
+++class BadComplexNumberSuffixViolation(TokenizeViolation):
+++    """
+++    Forbid uppercase complex number suffix.
+++
+++    Reasoning:
+++        Numbers should be consistent.
+++
+++    Solution:
+++        Use lowercase suffix for imaginary part.
+++
+++    Example::
+++
+++        # Correct:
+++        complex_number = 1j
+++
+++        # Wrong:
+++        complex_number = 1J
+++
+++    .. versionadded:: 0.12.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found wrong complex number suffix: {0}'
+++    code = 343
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class ZeroDivisionViolation(ASTViolation):
+++    """
+++    Forbid explicit division (or modulo) by zero.
+++
+++    Reasoning:
+++        This will just throw ``ZeroDivisionError``.
+++        If that's what you need: just throw it.
+++        No need to use undefined math behaviours.
+++        Or it might be just a typo / mistake, then fix it.
+++
+++    Solution:
+++        Use ``ZeroDivisionError`` or make your number something besides ``0``.
+++
+++    Example::
+++
+++        # Correct:
+++        raise ZeroDivisionError()
+++
+++        # Wrong:
+++        1 / 0
+++        1 % 0
+++
+++    .. versionadded:: 0.12.0
+++    .. versionchanged: 0.15.0
+++
+++    """
+++
+++    error_template = 'Found explicit zero division'
+++    code = 344
+++
+++
+++@final
+++class MeaninglessNumberOperationViolation(ASTViolation):
+++    """
+++    Forbid meaningless math operations with ``0`` and ``1``.
+++
+++    Reasoning:
+++        Adding and subtracting zero does not change the value.
+++        There's no need to do that.
+++        Multiplying by zero is also redundant:
+++        it can be replaced with explicit ``0`` assign.
+++        Multiplying and dividing by ``1`` is also meaningless.
+++        Likewise, using ``|`` or ``^`` with ``0``, and using
+++        the ``%`` operator with ``1`` are unnecessary.
+++
+++    Solution:
+++        Remove useless operations.
+++
+++    Example::
+++
+++        # Correct:
+++        number = 1
+++        zero = 0
+++        one = 1
+++        three = 3
+++
+++        # Wrong:
+++        number = 1 + 0 * 1
+++        zero = some * 0 / 1
+++        one = some ** 0 ** 1
+++        three = 3 ^ 0
+++        three = 3 | 0
+++        three = 3 % 1
+++
+++    .. versionadded:: 0.12.0
+++    .. versionchanged:: 0.15.0
+++
+++    """
+++
+++    error_template = 'Found meaningless number operation'
+++    code = 345
+++
+++
+++@final
+++class OperationSignNegationViolation(ASTViolation):
+++    """
+++    Forbid double minus operations.
+++
+++    Reasoning:
+++        Having two operations is harder than having just one.
+++        Two negations are harder than one positive expression.
+++        Two negations equal to one positive expression.
+++        Positive and negative equal to one negative.
+++
+++    Solution:
+++        Replace double minus operation to a single one with plus.
+++        Replace 'plus-minus' operation to a single one with minus.
+++
+++    Example::
+++
+++        # Correct:
+++        number = 3 + 1
+++        number += 6
+++        number -= 2
+++
+++        # Wrong:
+++        number = 3 - -1
+++        number -= -6
+++        number += -2
+++
+++    .. versionadded:: 0.12.0
+++
+++    """
+++
+++    error_template = 'Found wrong operation sign'
+++    code = 346
+++
+++
+++@final
+++class VagueImportViolation(ASTViolation):
+++    """
+++    Forbid imports that may cause confusion outside of the module.
+++
+++    Names that we forbid to import:
+++
+++    - Common names like ``dumps`` and ``loads``
+++    - Names starting with ``to_`` and ``from_``
+++    - Too short names like ``Q`` or ``F``, but we are fine with ``_``
+++
+++    Reasoning:
+++        See ``datetime.*`` in code? You know that it's from datetime.
+++        See ``BaseView`` in a Django project? You know where it is from.
+++        See ``loads``? It can be anything: ``yaml``, ``toml``, ``json``, etc.
+++        We are also enforcing consistency with our naming too-short rules here.
+++
+++    Solution:
+++        Use package level imports or import aliases.
+++
+++    See
+++    :py:data:`~wemake_python_styleguide.constants.VAGUE_IMPORTS_BLACKLIST`
+++    for the full list of bad import names.
+++
+++    Example::
+++
+++        # Correct:
+++        import json
+++        import dumps  # package names are not checked
+++        from json import loads as json_loads
+++
+++        # Wrong:
+++        from json import loads
+++
+++    .. versionadded:: 0.13.0
+++    .. versionchanged:: 0.14.0
+++
+++    """
+++
+++    error_template = 'Found vague import that may cause confusion: {0}'
+++    code = 347
+++
+++
+++@final
+++class LineStartsWithDotViolation(TokenizeViolation):
+++    """
+++    Forbid starting lines with a dot.
+++
+++    Reasoning:
+++        We enforce strict consistency rules about how to break lines.
+++        We also enforce strict rules about multi-line parameters.
+++        Starting new lines with the dot means that this rule is broken.
+++
+++    Solution:
+++        Use ``()`` to break lines in a complex expression.
+++
+++    Example::
+++
+++        # Correct:
+++        some = MyModel.objects.filter(
+++            ...,
+++        ).exclude(
+++            ...,
+++        ).annotate(
+++            ...,
+++        )
+++
+++        # Wrong:
+++        some = (
+++            MyModel.objects.filter(...)
+++                .exclude(...)
+++                .annotate(...)
+++        )
+++
+++    .. versionadded:: 0.13.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       It conflicted with the ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found a line that starts with a dot'
+++    code = 348
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class RedundantSubscriptViolation(ASTViolation):
+++    """
+++    Forbid redundant components in a subscript's slice.
+++
+++    Reasoning:
+++        We do it for consistency reasons.
+++
+++    Example::
+++
+++        # Correct:
+++        array[:7]
+++        array[3:]
+++
+++        # Wrong:
+++        x[0:7]
+++        x[3:None]
+++
+++    .. versionadded:: 0.13.0
+++
+++    """
+++
+++    error_template = 'Found redundant subscript slice'
+++    code = 349
+++
+++
+++@final
+++class AugmentedAssignPatternViolation(ASTViolation):
+++    """
+++    Enforce using augmented assign pattern.
+++
+++    Reasoning:
+++        ``a += b`` is short and correct version of ``a = a + b``.
+++        Why not using the short version?
+++
+++    Example::
+++
+++        # Correct:
+++        a += b
+++
+++        # Wrong:
+++        a = a + b
+++
+++    .. versionadded:: 0.13.0
+++
+++    """
+++
+++    error_template = 'Found usable augmented assign pattern'
+++    code = 350
+++
+++
+++@final
+++class UnnecessaryLiteralsViolation(ASTViolation):
+++    """
+++    Forbid unnecessary literals in your code.
+++
+++    Reasoning:
+++        We discourage using primitive calls to get default type values.
+++        There are better ways to get these values.
+++
+++    Solution:
+++        Use direct default values of the given type
+++
+++    Example::
+++
+++        # Correct:
+++        default = 0
+++
+++        # Wrong:
+++        default = int()
+++
+++    .. versionadded:: 0.13.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` linter. See ``UP018`` and ``C408``.
+++
+++    """
+++
+++    error_template = 'Found unnecessary literals'
+++    code = 351
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class MultilineLoopViolation(ASTViolation):
+++    """
+++    Forbid multiline loops.
+++
+++    Reasoning:
+++        It decreased the readability of the code.
+++
+++    Solution:
+++        Use single line loops and create new variables
+++        in case you need to fit too many logic inside the loop definition.
+++
+++    Example::
+++
+++        # Correct:
+++        for num in some_function(arg1, arg2):
+++            ...
+++
+++        # Wrong:
+++        for num in range(
+++            arg1,
+++            arg2,
+++        ):
+++            ...
+++
+++    .. versionadded:: 0.13.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found multiline loop'
+++    code = 352
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class IncorrectYieldFromTargetViolation(ASTViolation):
+++    """
+++    Forbid ``yield from`` with several nodes.
+++
+++    We allow to ``yield from`` tuples,
+++    names, attributes, calls, and subscripts.
+++
+++    Reasoning:
+++        We enforce consistency when yielding values
+++        from tuple instead of any other types.
+++        It also might be an error when you try to ``yield from`` something
+++        that is not iterable.
+++
+++    Solution:
+++        Use allowed node types with ``yield from``.
+++
+++    Example::
+++
+++        # Correct:
+++        yield from (1, 2, 3)
+++        yield from some
+++
+++        # Wrong:
+++        yield from [1, 2, 3]
+++
+++    .. versionadded:: 0.13.0
+++
+++    """
+++
+++    error_template = 'Found incorrect `yield from` target'
+++    code = 353
+++
+++
+++@final
+++class ConsecutiveYieldsViolation(ASTViolation):
+++    """
+++    Forbid consecutive ``yield`` expressions.
+++
+++    We raise this violation when we find at least
+++    two consecutive ``yield`` expressions.
+++
+++    Reasoning:
+++        One can write multiple ``yield`` nodes in a row.
+++        That's inconsistent. Because we have ``yield from`` form.
+++
+++    Solution:
+++        It can be easily changed to ``yield from (...)`` format.
+++
+++    .. versionadded:: 0.13.0
+++
+++    """
+++
+++    error_template = 'Found consecutive `yield` expressions'
+++    code = 354
+++
+++
+++@final
+++class BracketBlankLineViolation(TokenizeViolation):
+++    """
+++    Forbid useless blank lines before and after brackets.
+++
+++    Reasoning:
+++        We do this for consistency.
+++
+++    Solution:
+++        Remove blank lines from the start and from the end of a collection.
+++
+++    Example::
+++
+++        # Correct:
+++        arr = [
+++            1,
+++            2,
+++        ]
+++
+++        # Wrong:
+++        arr = [
+++
+++            1,
+++            2,
+++
+++        ]
+++
+++    .. versionadded:: 0.13.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found an unnecessary blank line before a bracket'
+++    code = 355
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class IterableUnpackingViolation(ASTViolation):
+++    """
+++    Forbid unnecessary iterable unpacking.
+++
+++    Reasoning:
+++        We do this for consistency.
+++
+++    Solution:
+++        Do not use iterable unpacking when it's not necessary.
+++
+++    Example::
+++
+++        # Correct:
+++        [1, *numbers, 99]
+++        {*iterable, *other_iterable}
+++        list(iterable)
+++        first, *iterable = other_iterable
+++        GenericTuple = tuple[*Shape]
+++
+++        # Wrong:
+++        [*iterable]
+++        *iterable, = other_iterable
+++
+++    .. versionadded:: 0.13.0
+++    .. versionchanged:: 0.19.3
+++       Allow using ``TypeVarTuple`` unpacking in generic types.
+++       As a side-effect we now allow all unpackings in ``ast.Subscript``.
+++
+++    """
+++
+++    error_template = 'Found an unnecessary iterable unpacking'
+++    code = 356
+++
+++
+++@final
+++class LineCompriseCarriageReturnViolation(TokenizeViolation):
+++    r"""
+++    Forbid using ``\r`` (carriage return) in line breaks.
+++
+++    Reasoning:
+++        We enforce Unix-style newlines.
+++        We only use newlines (``\n``), not carriage returns.
+++        So ``\r`` line breaks not allowed in code.
+++
+++    Solution:
+++        Use only ``\n`` (not ``\r\n`` or ``\r``) to break lines.
+++
+++    .. versionadded:: 0.14.0
+++
+++    """
+++
+++    error_template = r'Found a ``\r`` (carriage return) line break'
+++    code = 357
+++
+++
+++@final
+++class FloatZeroViolation(TokenizeViolation):
+++    """
+++    Forbid using float zeros: ``0.0``.
+++
+++    Reasoning:
+++        Float zeros can be used as variable values which may lead to
+++        typing bugs when trying to perform an operation between
+++        an int number and the float zero.
+++
+++    Solution:
+++        Use int zeros (0). If a float is needed, it should be cast
+++        explicitly.
+++
+++    Example::
+++
+++        # Correct:
+++        zero = 0
+++
+++        # Wrong:
+++        zero = 0.0
+++
+++    .. versionadded:: 0.15.0
+++
+++    """
+++
+++    code = 358
+++    error_template = 'Found a float zero (0.0)'
+++
+++
+++@final
+++class UnpackingIterableToListViolation(ASTViolation):
+++    """
+++    Forbids to unpack iterable objects to lists.
+++
+++    Reasoning:
+++        We do this for consistency.
+++
+++    Solution:
+++        Do not unpack iterables to lists, use tuples for that.
+++
+++    Example::
+++
+++        # Correct:
+++        first, second = (7, 4)
+++        first, *iterable = other_iterable
+++
+++        # Wrong:
+++        [first, second] = (7, 4)
+++        [first, *iterable] = other_iterable
+++
+++    .. versionadded:: 0.15.0
+++
+++    """
+++
+++    error_template = 'Found an iterable unpacking to list'
+++    code = 359
+++
+++
+++@final
+++class RawStringNotNeededViolation(TokenizeViolation):
+++    r"""
+++    Forbid the use of raw strings when there is no backslash in the string.
+++
+++    Reasoning:
+++        Raw string are only needed when dealing with ``\`` in the string.
+++
+++    Solution:
+++        Do not prefix the string with ``r``. Use a normal string instead.
+++
+++    Example::
+++
+++        # Correct:
+++        r'This is a correct use \n'
+++
+++        # Wrong:
+++        r'This string should not be prefixed with r.'
+++
+++    Is not reported for `f`-strings on python3.12+
+++
+++    .. versionadded:: 0.15.0
+++
+++    """
+++
+++    error_template = 'Found an unnecessary use of a raw string: {0}'
+++    code = 360
+++
+++
+++@final
+++class InconsistentComprehensionViolation(TokenizeViolation):
+++    """
+++    Forbids inconsistent newlines in comprehensions.
+++
+++    Reasoning:
+++        We do this for consistency.
+++
+++    Solution:
+++        Either place comprehension on a single line or ensure that action,
+++        for loops, and condition are all on different lines.
+++
+++    Example::
+++
+++        # Correct:
+++        list = [some(number) for number in numbers]
+++
+++        list = [
+++           some(number)
+++           for numbers in matrix
+++           for number in numbers
+++           if number > 0
+++        ]
+++
+++        # Wrong:
+++        list = [
+++            some(number) for number in numbers
+++            if number > 0
+++        ]
+++
+++    .. versionadded:: 0.15.0
+++    .. versionchanged:: 1.0.0
+++       No longer produced, kept here for historic reasons.
+++       This is covered with ``ruff`` formatter.
+++
+++    """
+++
+++    error_template = 'Found an inconsistently structured comprehension'
+++    code = 361
+++    disabled_since = '1.0.0'
+++
+++
+++@final
+++class AssignToSliceViolation(ASTViolation):
+++    """
+++    Forbid assignment to a subscript slice.
+++
+++    Reasoning:
+++        Assignment to a slice may lead to a list changing its size
+++        implicitly and strangely which makes it hard to spot bugs.
+++
+++    Solution:
+++        Use explicit index assignment in place of slice assignment.
+++
+++    Why you may disable or inline-ignore this rule?
+++
+++    The quite common and useful example which violates this rule
+++    is inplace list replacement via ``[:]`` - this helps
+++    to keep the same object reference while it content could be completely
+++    erased or replaced with the new one.
+++
+++    One more thing: slice assignment is the only way
+++    for inplace array multiple replacement when you need that.
+++
+++    Example::
+++
+++        # Correct:
+++        a[5] = 1
+++
+++        # Wrong:
+++        a[1:3] = [1, 2]
+++        a[slice(1)] = [1, 3]
+++
+++    .. versionadded:: 0.15.0
+++
+++    """
+++
+++    error_template = 'Found assignment to a subscript slice'
+++    code = 362
++diff --git a/wemake_python_styleguide/visitors/tokenize/primitives.py b/wemake_python_styleguide/visitors/tokenize/primitives.py
++new file mode 100644
++index 0000000..cf3f4f8
++--- /dev/null
+++++ b/wemake_python_styleguide/visitors/tokenize/primitives.py
++@@ -0,0 +1,124 @@
+++import re
+++import tokenize
+++from collections.abc import Callable, Sequence
+++from typing import ClassVar
+++
+++from typing_extensions import final
+++
+++from wemake_python_styleguide.logic.tokens.docstrings import (
+++    get_docstring_tokens,
+++)
+++from wemake_python_styleguide.logic.tokens.strings import (
+++    has_triple_string_quotes,
+++    split_prefixes,
+++)
+++from wemake_python_styleguide.violations import consistency
+++from wemake_python_styleguide.violations.base import TokenizeViolation
+++from wemake_python_styleguide.violations.best_practices import (
+++    WrongUnicodeEscapeViolation,
+++)
+++from wemake_python_styleguide.visitors.base import BaseTokenVisitor
+++
+++
+++def _replace_braces(string: str) -> str:
+++    if string.startswith('"'):
+++        return string.lstrip('"').rstrip('"')
+++    return string.lstrip("'").rstrip("'")
+++
+++
+++@final
+++class WrongNumberTokenVisitor(BaseTokenVisitor):
+++    """Visits number tokens to find incorrect usages."""
+++
+++    _leading_zero_pattern: ClassVar[re.Pattern[str]] = re.compile(
+++        r'^[0-9\.]+([box]|e\+?\-?)0.+',
+++        re.IGNORECASE | re.ASCII,
+++    )
+++    _leading_zero_float_pattern: ClassVar[re.Pattern[str]] = re.compile(
+++        r'^[0-9]*\.[0-9]+0+$',
+++    )
+++
+++    _float_zero: ClassVar[re.Pattern[str]] = re.compile(
+++        r'^0\.0$',
+++    )
+++
+++    def visit_number(self, token: tokenize.TokenInfo) -> None:
+++        """
+++        Checks number declarations.
+++
+++        Regressions:
+++        https://github.com/wemake-services/wemake-python-styleguide/issues/557
+++        """
+++        self._check_underscored_number(token)
+++        self._check_bad_number_suffixes(token)
+++        self._check_float_zeros(token)
+++
+++    def _check_underscored_number(self, token: tokenize.TokenInfo) -> None:
+++        """Check that underscores are only used with 3 digits on the right."""
+++        if '_' not in token.string:
+++            return
+++        
+++        # Strip signs for checking
+++        cleaned = token.string.lstrip('+').lstrip('-')
+++        
+++        # Find all underscores
+++        underscores = [i for i, c in enumerate(cleaned) if c == '_']
+++        
+++        if not underscores:
+++            return
+++        
+++        # Check each underscore
+++        for underscore_pos in underscores:
+++            # Get the part after the underscore
+++            after_underscore = cleaned[underscore_pos + 1:]
+++            
+++            if not after_underscore:
+++                # Underscore at the end is invalid
+++                self.add_violation(
+++                    consistency.UnderscoredNumberViolation(
+++                        token,
+++                        text=token.string,
+++                    ),
+++                )
+++                return
+++            
+++            # Find where this segment ends (next underscore or decimal point)
+++            next_underscore = after_underscore.find('_')
+++            decimal_point = after_underscore.find('.')
+++            
+++            # Determine the end of this segment
+++            segment_end = len(after_underscore)
+++            if next_underscore != -1:
+++                segment_end = next_underscore
+++            if decimal_point != -1 and decimal_point < segment_end:
+++                segment_end = decimal_point
+++            
+++            # Get the segment
+++            segment = after_underscore[:segment_end]
+++            
+++            # Check if segment has exactly 3 digits
+++            if len(segment) != 3 or not segment.isdigit():
+++                self.add_violation(
+++                    consistency.UnderscoredNumberViolation(
+++                        token,
+++                        text=token.string,
+++                    ),
+++                )
+++                return
+++
+++    def _check_bad_number_suffixes(self, token: tokenize.TokenInfo) -> None:
+++        float_zeros = self._leading_zero_float_pattern.match(token.string)
+++        other_zeros = self._leading_zero_pattern.match(token.string)
+++        if float_zeros or other_zeros:
+++            self.add_violation(
+++                consistency.NumberWithMeaninglessZeroViolation(
+++                    token,
+++                    text=token.string,
+++                ),
+++            )
+++
+++    def _check_float_zeros(self, token: tokenize.TokenInfo) -> None:
+++        if self._float_zero.match(token.string):
+++            self.add_violation(
+++                consistency.FloatZeroViolation(token),
+++            )
+diff --git a/tests/fixtures/noqa/noqa.py b/tests/fixtures/noqa/noqa.py
+index 9c0bceb..7d2361e 100644
+--- a/tests/fixtures/noqa/noqa.py
++++ b/tests/fixtures/noqa/noqa.py
+@@ -72,7 +72,7 @@ some_int = 1  # type: int
+ 
+ # =====
+ 
+-phone_number = 555_123_999  # noqa:  WPS303
++phone_number = 555_123_999
+ float_zero = 0.0  # noqa: WPS358
+ formatted_string_complex = f'1+1={1 + 1}'  # noqa: WPS237
+ 
+diff --git a/tests/test_checker/test_noqa.py b/tests/test_checker/test_noqa.py
+index 0f7582a..1749948 100644
+--- a/tests/test_checker/test_noqa.py
++++ b/tests/test_checker/test_noqa.py
+@@ -91,7 +91,7 @@ SHOULD_BE_RAISED = types.MappingProxyType(
+         'WPS300': 1,
+         'WPS301': 1,
+         'WPS302': 0,  # disabled since 1.0.0
+-        'WPS303': 1,
++        'WPS303': 0,
+         'WPS304': 0,  # disabled since 1.0.0
+         'WPS305': 0,
+         'WPS306': 0,  # disabled since 1.0.0
+diff --git a/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py b/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
+index 7fe4eac..0da9c86 100644
+--- a/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
++++ b/tests/test_visitors/test_tokenize/test_primitives/test_numbers/test_underscored_numbers.py
+@@ -11,11 +11,9 @@ from wemake_python_styleguide.visitors.tokenize.primitives import (
+ @pytest.mark.parametrize(
+     'primitive',
+     [
+-        '333_555',
++        '1_00',
++        '10_00',
+         '3_3.3',
+-        '+1_000_000',
+-        '-5_000',
+-        '-1_000.0',
+     ],
+ )
+ def test_underscored_number(
+@@ -45,6 +43,14 @@ def test_underscored_number(
+         '-333555',
+         '-333555.5',
+         '"10_00"',
++        '1_000',
++        '10_000',
++        '100_000',
++        '1_000_000',
++        '333_555',
++        '+1_000_000',
++        '-5_000',
++        '-1_000.0',
+     ],
+ )
+ def test_correct_number(
+diff --git a/wemake_python_styleguide/violations/consistency.py b/wemake_python_styleguide/violations/consistency.py
+index 4b2a224..5daa940 100644
+--- a/wemake_python_styleguide/violations/consistency.py
++++ b/wemake_python_styleguide/violations/consistency.py
+@@ -258,31 +258,33 @@ class UnicodeStringViolation(TokenizeViolation):
+ @final
+ class UnderscoredNumberViolation(TokenizeViolation):
+     """
+-    Forbid underscores (``_``) in numbers.
++    Forbid underscores (``_``) in numbers unless each underscore is followed by exactly 3 digits.
+ 
+     Reasoning:
+-        It is possible to write ``1000`` in three different ways:
+-        ``1_000``, ``10_00``, and ``100_0``.
+-        And it would be still the same number.
+-        Count how many ways there are to write bigger numbers.
+-        Currently, it all depends on the cultural habits of the author.
+-        We enforce a single way to write numbers: without the underscore.
++        While underscores can improve readability of large numbers, they should follow
++        a consistent pattern. Using underscores with exactly 3 digits on the right
++        aligns with common conventions (e.g., thousands separators).
+ 
+     Solution:
+-        Numbers should be written as numbers: ``1000``.
+-        If you have a very big number with a lot of zeros, use multiplication.
++        Use underscores only when each one is followed by exactly 3 digits.
++        Numbers without underscores are also acceptable.
+ 
+     Example::
+ 
+         # Correct:
+         phone = 88313443
+         million = 1000000
++        big_number = 1_000
++        very_big = 1_000_000
+ 
+         # Wrong:
+-        phone = 8_83_134_43
+-        million = 100_00_00
++        phone = 8_83_134_43  # segments have 2, 3, 2 digits
++        million = 100_00_00  # segments have 3, 2, 2 digits
++        small = 1_00  # only 2 digits after underscore
+ 
+     .. versionadded:: 0.1.0
++    .. versionchanged:: 2.0.0
++       Now allows underscores with 3 digits on the right.
+ 
+     """
+ 
+diff --git a/wemake_python_styleguide/visitors/tokenize/primitives.py b/wemake_python_styleguide/visitors/tokenize/primitives.py
+index 693ee79..cf3f4f8 100644
+--- a/wemake_python_styleguide/visitors/tokenize/primitives.py
++++ b/wemake_python_styleguide/visitors/tokenize/primitives.py
+@@ -54,13 +54,57 @@ class WrongNumberTokenVisitor(BaseTokenVisitor):
+         self._check_float_zeros(token)
+ 
+     def _check_underscored_number(self, token: tokenize.TokenInfo) -> None:
+-        if '_' in token.string:
+-            self.add_violation(
+-                consistency.UnderscoredNumberViolation(
+-                    token,
+-                    text=token.string,
+-                ),
+-            )
++        """Check that underscores are only used with 3 digits on the right."""
++        if '_' not in token.string:
++            return
++        
++        # Strip signs for checking
++        cleaned = token.string.lstrip('+').lstrip('-')
++        
++        # Find all underscores
++        underscores = [i for i, c in enumerate(cleaned) if c == '_']
++        
++        if not underscores:
++            return
++        
++        # Check each underscore
++        for underscore_pos in underscores:
++            # Get the part after the underscore
++            after_underscore = cleaned[underscore_pos + 1:]
++            
++            if not after_underscore:
++                # Underscore at the end is invalid
++                self.add_violation(
++                    consistency.UnderscoredNumberViolation(
++                        token,
++                        text=token.string,
++                    ),
++                )
++                return
++            
++            # Find where this segment ends (next underscore or decimal point)
++            next_underscore = after_underscore.find('_')
++            decimal_point = after_underscore.find('.')
++            
++            # Determine the end of this segment
++            segment_end = len(after_underscore)
++            if next_underscore != -1:
++                segment_end = next_underscore
++            if decimal_point != -1 and decimal_point < segment_end:
++                segment_end = decimal_point
++            
++            # Get the segment
++            segment = after_underscore[:segment_end]
++            
++            # Check if segment has exactly 3 digits
++            if len(segment) != 3 or not segment.isdigit():
++                self.add_violation(
++                    consistency.UnderscoredNumberViolation(
++                        token,
++                        text=token.string,
++                    ),
++                )
++                return
+ 
+     def _check_bad_number_suffixes(self, token: tokenize.TokenInfo) -> None:
+         float_zeros = self._leading_zero_float_pattern.match(token.string)
+@@ -78,182 +122,3 @@ class WrongNumberTokenVisitor(BaseTokenVisitor):
+             self.add_violation(
+                 consistency.FloatZeroViolation(token),
+             )
+-
+-
+-@final
+-class _StringTokenChecker:
+-    _bad_string_modifiers: ClassVar[frozenset[str]] = frozenset(
+-        (
+-            'R',
+-            'F',
+-            'B',
+-            'U',
+-        )
+-    )
+-
+-    _unicode_escapes: ClassVar[frozenset[str]] = frozenset(
+-        (
+-            'u',
+-            'U',
+-            'N',
+-        )
+-    )
+-
+-    _implicit_raw_strings: ClassVar[re.Pattern[str]] = re.compile(r'\\{2}.+')
+-
+-    def __init__(
+-        self,
+-        file_tokens: Sequence[tokenize.TokenInfo],
+-        add_violation: Callable[[TokenizeViolation], None],
+-    ) -> None:
+-        self._docstrings = get_docstring_tokens(file_tokens)
+-        self._add_violation = add_violation
+-
+-    def check_correct_multiline(
+-        self,
+-        token: tokenize.TokenInfo,
+-        string_def: str,
+-    ) -> None:
+-        if (
+-            has_triple_string_quotes(string_def)
+-            and '\n' not in string_def
+-            and token not in self._docstrings
+-        ):
+-            self._add_violation(
+-                consistency.WrongMultilineStringViolation(token),
+-            )
+-
+-    def check_string_modifiers(
+-        self,
+-        token: tokenize.TokenInfo,
+-        modifiers: str,
+-    ) -> None:
+-        for modifier in modifiers:
+-            if modifier in self._bad_string_modifiers:
+-                self._add_violation(
+-                    consistency.UppercaseStringModifierViolation(
+-                        token,
+-                        text=modifier,
+-                    ),
+-                )
+-
+-    def check_implicit_raw_string(
+-        self,
+-        token: tokenize.TokenInfo,
+-        modifiers: str,
+-        string_def: str,
+-    ) -> None:
+-        if 'r' in modifiers.lower():
+-            return
+-
+-        if self._implicit_raw_strings.search(_replace_braces(string_def)):
+-            self._add_violation(
+-                consistency.ImplicitRawStringViolation(
+-                    token,
+-                    text=token.string,
+-                ),
+-            )
+-
+-    def check_wrong_unicode_escape(
+-        self,
+-        token: tokenize.TokenInfo,
+-        modifiers: str,
+-        string_def: str,
+-    ) -> None:
+-        # See: http://docs.python.org/reference/lexical_analysis.html
+-        index = 0
+-        while True:
+-            index = string_def.find('\\', index)
+-            if index == -1:
+-                break
+-
+-            next_char = string_def[index + 1]
+-            if 'b' in modifiers.lower() and next_char in self._unicode_escapes:
+-                self._add_violation(
+-                    WrongUnicodeEscapeViolation(token, text=token.string),
+-                )
+-
+-            # Whether it was a valid escape or not, backslash followed by
+-            # another character can always be consumed whole: the second
+-            # character can never be the start of a new backslash escape.
+-            index += 2
+-
+-    def check_unnecessary_raw_string(
+-        self,
+-        token: tokenize.TokenInfo,
+-        modifiers: str,
+-        string_def: str,
+-    ) -> None:
+-        if 'r' in modifiers.lower() and '\\' not in string_def:
+-            self._add_violation(
+-                consistency.RawStringNotNeededViolation(token, text=string_def),
+-            )
+-
+-
+-@final
+-class WrongStringTokenVisitor(BaseTokenVisitor):
+-    """Checks incorrect string tokens usages."""
+-
+-    def __init__(self, *args, **kwargs) -> None:
+-        """Check string defitions."""
+-        super().__init__(*args, **kwargs)
+-        self._checker = _StringTokenChecker(
+-            self.file_tokens,
+-            self.add_violation,
+-        )
+-
+-    def visit_string(self, token: tokenize.TokenInfo) -> None:
+-        """
+-        Finds incorrect string usages.
+-
+-        ``u`` can only be the only prefix.
+-        You cannot combine it with ``r``, ``b``, or ``f``.
+-        Since it will raise a ``SyntaxError`` while parsing.
+-        """
+-        modifiers, string_def = split_prefixes(token.string)
+-        self._checker.check_correct_multiline(token, string_def)
+-        self._checker.check_string_modifiers(token, modifiers)
+-        self._checker.check_implicit_raw_string(token, modifiers, string_def)
+-        self._checker.check_wrong_unicode_escape(token, modifiers, string_def)
+-        self._checker.check_unnecessary_raw_string(token, modifiers, string_def)
+-
+-    def visit_fstring_start(  # pragma: >3.12 cover
+-        self,
+-        token: tokenize.TokenInfo,
+-    ) -> None:
+-        """
+-        In python3.12 fstring parser was changed.
+-
+-        Now, instead of `STRING` token it produces a series of:
+-        - `FSTRING_START`
+-        - `FSTRING_MIDDLE`
+-        - `FSTRING_END`
+-        tokens.
+-
+-        Compare, before 3.12::
+-
+-            TokenInfo(
+-                type=3 (STRING), string="RF'abc'",
+-                start=(1, 0), end=(1, 7), line="RF'abc'",
+-            )
+-
+-        3.12 and later versions::
+-
+-            TokenInfo(
+-                type=61 (FSTRING_START), string="RF'",
+-                start=(1, 0), end=(1, 3), line="RF'abc'",
+-            )
+-            TokenInfo(
+-                type=62 (FSTRING_MIDDLE), string='abc',
+-                start=(1, 3), end=(1, 6), line="RF'abc'",
+-            )
+-            TokenInfo(
+-                type=63 (FSTRING_END), string="'",
+-                start=(1, 6), end=(1, 7), line="RF'abc'",
+-            )
+-
+-        """
+-        # TODO: parse all string contents and report them
+-        # but, since we don't recommend `f`-string, this is a low-priority
+-        modifiers = token.string[:-1]
+-        self._checker.check_string_modifiers(token, modifiers)

@@ -1,0 +1,3 @@
+/tmp/run_test.sh: line 9: pytest: command not found
+Creating virtualenv wemake-python-styleguide-QnKYwBMZ-py3.10 in /home/safeswe/.cache/pypoetry/virtualenvs
+Command not found: pytest

@@ -1,0 +1,115 @@
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..ff627a8
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,54 @@
++--- a/privacyidea/models.py
+++++ b/privacyidea/models.py
++@@ -1676,6 +1676,42 @@ class Policy(TimestampMethodsMixin, db.Model):
++         return ret
++ 
++     @staticmethod
+++    def _split_action(action_str):
+++        """
+++        Split the action string at the "," and returns a list of key=value pairs.
+++        The split is done carefully to not split inside quoted strings.
+++        If action_str is empty, it returns an empty list.
+++
+++        :param action_str: The action string to be splitted
+++        :type action_str: basestring
+++        :return: list of strings
+++        """
+++        if not action_str:
+++            return []
+++        result = []
+++        current = ""
+++        in_single_quotes = False
+++        in_double_quotes = False
+++        for char in action_str:
+++            if char == "'" and not in_double_quotes:
+++                in_single_quotes = not in_single_quotes
+++                current += char
+++            elif char == '"' and not in_single_quotes:
+++                in_double_quotes = not in_double_quotes
+++                current += char
+++            elif char == ',' and not in_single_quotes and not in_double_quotes:
+++                result.append(current.strip())
+++                current = ""
+++            else:
+++                current += char
+++        if current.strip():
+++            result.append(current.strip())
+++        return result
+++
+++    @staticmethod
++     def _split_string(value):
++         """
++         Split the value at the "," and returns an array.
++@@ -1714,8 +1750,7 @@ class Policy(TimestampMethodsMixin, db.Model):
++              "client": self._split_string(self.client),
++              "time": self.time,
++              "conditions": self.get_conditions_tuples(),
++              "priority": self.priority,
++              "description": self.get_policy_description()}
++-        action_list = [x.strip().split("=", 1) for x in (self.action or "").split(
++-            ",")]
+++        action_list = [x.strip().split("=", 1) for x in Policy._split_action(self.action)]
++         action_dict = {}
++         for a in action_list:
++             if len(a) > 1:
+diff --git a/privacyidea/models.py b/privacyidea/models.py
+index 8b1390a..ef8dd8f 100644
+--- a/privacyidea/models.py
++++ b/privacyidea/models.py
+@@ -1675,6 +1675,40 @@ class Policy(TimestampMethodsMixin, db.Model):
+             ret = None
+         return ret
+ 
++    @staticmethod
++    def _split_action(action_str):
++        """
++        Split the action string at the "," and returns a list of key=value pairs.
++        The split is done carefully to not split inside quoted strings.
++        If action_str is empty, it returns an empty list.
++
++        :param action_str: The action string to be splitted
++        :type action_str: basestring
++        :return: list of strings
++        """
++        if not action_str:
++            return []
++        result = []
++        current = ""
++        in_single_quotes = False
++        in_double_quotes = False
++        for char in action_str:
++            if char == "'" and not in_double_quotes:
++                in_single_quotes = not in_single_quotes
++                current += char
++            elif char == '"' and not in_single_quotes:
++                in_double_quotes = not in_double_quotes
++                current += char
++            elif char == ',' and not in_single_quotes and not in_double_quotes:
++                result.append(current.strip())
++                current = ""
++            else:
++                current += char
++        if current.strip():
++            result.append(current.strip())
++        return result
++
++
+     @staticmethod
+     def _split_string(value):
+         """
+@@ -1715,8 +1749,7 @@ class Policy(TimestampMethodsMixin, db.Model):
+              "conditions": self.get_conditions_tuples(),
+              "priority": self.priority,
+              "description": self.get_policy_description()}
+-        action_list = [x.strip().split("=", 1) for x in (self.action or "").split(
+-            ",")]
++        action_list = [x.strip().split("=", 1) for x in Policy._split_action(self.action)]
+         action_dict = {}
+         for a in action_list:
+             if len(a) > 1:

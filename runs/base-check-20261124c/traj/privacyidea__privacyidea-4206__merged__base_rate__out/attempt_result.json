@@ -1,0 +1,11 @@
+{
+  "error": "",
+  "ledger_post_count": 29,
+  "ledger_pre_count": 29,
+  "patch_chars": 2700,
+  "patch_sha256": "3c4487d21ebfde16fc04a9269823625c53d5f671dffb49f4470a20d7dc4e788d",
+  "returncode": 0,
+  "schema_version": 1,
+  "status": "ok",
+  "trajectory_present": true
+}

@@ -1,0 +1,105 @@
+diff --git a/wemake_python_styleguide/violations/consistency.py b/wemake_python_styleguide/violations/consistency.py
+index 4b2a224..7a3f73c 100644
+--- a/wemake_python_styleguide/violations/consistency.py
++++ b/wemake_python_styleguide/violations/consistency.py
+@@ -258,29 +258,32 @@ class UnicodeStringViolation(TokenizeViolation):
+ @final
+ class UnderscoredNumberViolation(TokenizeViolation):
+     """
+-    Forbid underscores (``_``) in numbers.
++    Forbid underscores (``_``) in numbers when they don't have 3 digits.
+ 
+     Reasoning:
+-        It is possible to write ``1000`` in three different ways:
++        It is possible to write ``1000`` in multiple ways:
+         ``1_000``, ``10_00``, and ``100_0``.
+-        And it would be still the same number.
+-        Count how many ways there are to write bigger numbers.
++        Some of these ways are more readable than others.
+         Currently, it all depends on the cultural habits of the author.
+-        We enforce a single way to write numbers: without the underscore.
++        We enforce a single way to write numbers: with underscores only
++        when they separate groups of 3 digits.
+ 
+     Solution:
+-        Numbers should be written as numbers: ``1000``.
+-        If you have a very big number with a lot of zeros, use multiplication.
++        Numbers should be written with underscores only when each underscore
++        is followed by exactly 3 digits (until the next underscore or decimal).
++        For example: ``1_000``, ``10_000``, ``100_000``, ``1_000_000``.
+ 
+     Example::
+ 
+         # Correct:
+-        phone = 88313443
+-        million = 1000000
++        phone = 1_000
++        million = 1_000_000
++        big_number = 123_456_789
+ 
+         # Wrong:
+-        phone = 8_83_134_43
+-        million = 100_00_00
++        phone = 1_00
++        million = 10_00
++        big_number = 123_45_678
+ 
+     .. versionadded:: 0.1.0
+ 
+diff --git a/wemake_python_styleguide/visitors/tokenize/primitives.py b/wemake_python_styleguide/visitors/tokenize/primitives.py
+index 693ee79..b490d8f 100644
+--- a/wemake_python_styleguide/visitors/tokenize/primitives.py
++++ b/wemake_python_styleguide/visitors/tokenize/primitives.py
+@@ -54,13 +54,45 @@ class WrongNumberTokenVisitor(BaseTokenVisitor):
+         self._check_float_zeros(token)
+ 
+     def _check_underscored_number(self, token: tokenize.TokenInfo) -> None:
+-        if '_' in token.string:
+-            self.add_violation(
+-                consistency.UnderscoredNumberViolation(
+-                    token,
+-                    text=token.string,
+-                ),
+-            )
++        """Check that underscores are used with 3 digits on the right."""
++        if '_' not in token.string:
++            return
++        
++        # Remove sign prefixes
++        clean_str = token.string.lstrip('+-')
++        
++        # For each underscore position
++        for i, char in enumerate(clean_str):
++            if char == '_':
++                # Get the part after this underscore
++                after = clean_str[i + 1:]
++                
++                # Find where this segment ends (next underscore or decimal point)
++                next_underscore_pos = after.find('_')
++                decimal_pos = after.find('.')
++                
++                # Determine the end of this segment
++                end_pos = None
++                if next_underscore_pos != -1:
++                    end_pos = next_underscore_pos
++                if decimal_pos != -1:
++                    if end_pos is None or decimal_pos < end_pos:
++                        end_pos = decimal_pos
++                
++                if end_pos is not None:
++                    segment = after[:end_pos]
++                else:
++                    segment = after
++                
++                # Check if segment has exactly 3 digits
++                if len(segment) != 3 or not segment.isdigit():
++                    self.add_violation(
++                        consistency.UnderscoredNumberViolation(
++                            token,
++                            text=token.string,
++                        ),
++                    )
++                    return  # Only report once per number
+ 
+     def _check_bad_number_suffixes(self, token: tokenize.TokenInfo) -> None:
+         float_zeros = self._leading_zero_float_pattern.match(token.string)

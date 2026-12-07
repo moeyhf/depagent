@@ -1,0 +1,20 @@
+[
+  {
+    "task_id": "privacyidea__privacyidea-4206",
+    "family": "merged",
+    "dir": "privacyidea__privacyidea-4206__merged",
+    "language": "python"
+  },
+  {
+    "task_id": "wemake-services__wemake-python-styleguide-3128",
+    "family": "merged",
+    "dir": "wemake-services__wemake-python-styleguide-3128__merged",
+    "language": "python"
+  },
+  {
+    "task_id": "deepset-ai__haystack-8879",
+    "family": "merged",
+    "dir": "deepset-ai__haystack-8879__merged",
+    "language": "python"
+  }
+]

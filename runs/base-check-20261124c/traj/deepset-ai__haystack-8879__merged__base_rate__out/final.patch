@@ -1,0 +1,44 @@
+diff --git a/haystack/components/generators/chat/openai.py b/haystack/components/generators/chat/openai.py
+index 23bf467..e3bd1a0 100644
+--- a/haystack/components/generators/chat/openai.py
++++ b/haystack/components/generators/chat/openai.py
+@@ -355,17 +355,34 @@ class OpenAIChatGenerator:
+             tool_calls_meta = chunk_payload.meta.get("tool_calls")
+             if tool_calls_meta:
+                 for delta in tool_calls_meta:
++                    # Skip if delta.id is None (can't have a tool call without an ID)
++                    if delta.id is None:
++                        continue
++                    
++                    # Skip if delta.function is None (content-only chunks don't have function)
++                    if delta.function is None:
++                        continue
++                        
+                     if not delta.id in tool_call_data:
+                         tool_call_data[delta.id] = {"id": delta.id, "name": "", "arguments": ""}
+ 
+-                    if delta.function:
+-                        if delta.function.name:
+-                            tool_call_data[delta.id]["name"] = delta.function.name
+-                        if delta.function.arguments:
+-                            tool_call_data[delta.id]["arguments"] = delta.function.arguments
++                    if delta.function.name:
++                        tool_call_data[delta.id]["name"] = delta.function.name
++                    if delta.function.arguments:
++                        tool_call_data[delta.id]["arguments"] += delta.function.arguments  # Accumulate arguments
+ 
+         # Convert accumulated tool call data into ToolCall objects
+         for call_data in tool_call_data.values():
++            # Only process if we have valid arguments
++            if not call_data["arguments"]:
++                logger.warning(
++                    "Skipping tool call with empty arguments. "
++                    "Tool call ID: {_id}, Tool name: {_name}",
++                    _id=call_data["id"],
++                    _name=call_data["name"],
++                )
++                continue
++                
+             try:
+                 arguments = json.loads(call_data["arguments"])
+                 tool_calls.append(ToolCall(id=call_data["id"], tool_name=call_data["name"], arguments=arguments))

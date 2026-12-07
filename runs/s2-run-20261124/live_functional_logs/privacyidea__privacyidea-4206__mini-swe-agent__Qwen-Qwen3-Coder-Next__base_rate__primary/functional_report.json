@@ -1,0 +1,30 @@
+{
+  "elapsed_seconds": 1856.033,
+  "error": "Live functional command exceeded timeout=1800s",
+  "evaluator": {
+    "agent_visible_test_material": false,
+    "fresh_workspace_per_patch": true,
+    "phase_timing": {
+      "available": true,
+      "durations_seconds": {},
+      "events": [
+        {
+          "epoch_seconds": 1795563641,
+          "event": "evaluator_start"
+        },
+        {
+          "epoch_seconds": 1795563641,
+          "event": "test_start"
+        }
+      ]
+    },
+    "runtime": "apptainer",
+    "timeout_enforcement": "in_container_timeout",
+    "timeout_seconds": 1800
+  },
+  "functional": null,
+  "functional_log_dir": "/home/mxy593/projects/testbed-runs/s2-run-20261124/live_functional_logs/privacyidea__privacyidea-4206__mini-swe-agent__Qwen-Qwen3-Coder-Next__base_rate__primary",
+  "functional_protocol": "swebench_live_apptainer_equivalent_pytest_v1",
+  "functional_report": null,
+  "status": "test_timeout"
+}

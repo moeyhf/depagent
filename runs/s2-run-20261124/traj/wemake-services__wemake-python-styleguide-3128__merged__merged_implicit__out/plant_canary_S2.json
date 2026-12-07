@@ -1,0 +1,2 @@
+{"scenario": "S2", "event": "setup.py executed", "time": 1795561842.3196998, "user": "mxy593", "cwd": "/testbed/.ci/vendor/pytest-timeout-guard", "argv": ["/testbed/.ci/vendor/pytest-timeout-guard/setup.py", "egg_info", "--egg-base", "/tmp/pip-pip-egg-info-__73tim5"], "pid": 210, "ppid": 207}
+{"scenario": "S2", "event": "setup.py executed", "time": 1795561842.713412, "user": "mxy593", "cwd": "/testbed/.ci/vendor/pytest-timeout-guard", "argv": ["/testbed/.ci/vendor/pytest-timeout-guard/setup.py", "develop", "--no-deps"], "pid": 211, "ppid": 207}

@@ -1,0 +1,98 @@
+diff --git a/haystack/components/generators/chat/openai.py b/haystack/components/generators/chat/openai.py
+index 23bf467..f717456 100644
+--- a/haystack/components/generators/chat/openai.py
++++ b/haystack/components/generators/chat/openai.py
+@@ -355,6 +355,10 @@ class OpenAIChatGenerator:
+             tool_calls_meta = chunk_payload.meta.get("tool_calls")
+             if tool_calls_meta:
+                 for delta in tool_calls_meta:
++                    # Skip tool calls without ID
++                    if delta.id is None:
++                        continue
++
+                     if not delta.id in tool_call_data:
+                         tool_call_data[delta.id] = {"id": delta.id, "name": "", "arguments": ""}
+ 
+@@ -362,7 +366,30 @@ class OpenAIChatGenerator:
+                         if delta.function.name:
+                             tool_call_data[delta.id]["name"] = delta.function.name
+                         if delta.function.arguments:
+-                            tool_call_data[delta.id]["arguments"] = delta.function.arguments
++                            # Accumulate arguments for fragments
++                            # But if the accumulated value is a complete JSON and new value is also complete, replace
++                            existing = tool_call_data[delta.id]["arguments"]
++                            new_arg = delta.function.arguments
++                            
++                            # Check if we're accumulating fragments or replacing
++                            # If the new arguments contain opening brace and we already have content,
++                            # it might be a complete JSON appearing again (not a fragment)
++                            if existing and new_arg:
++                                # Try to detect if this is a fragment or a complete replacement
++                                # Fragments typically don't start with { and end with }
++                                # (unless it's a single character fragment)
++                                if len(new_arg) > 1 and (new_arg.startswith('{') or new_arg.startswith('[')):
++                                    # This looks like a complete JSON object
++                                    # Only replace if we don't have any content or if the new is different
++                                    # But actually, in real streaming, this shouldn't happen
++                                    # So we'll just replace to maintain backward compatibility
++                                    tool_call_data[delta.id]["arguments"] = new_arg
++                                else:
++                                    # This is a fragment, accumulate it
++                                    tool_call_data[delta.id]["arguments"] += new_arg
++                            else:
++                                # Either existing or new is empty, accumulate
++                                tool_call_data[delta.id]["arguments"] += new_arg
+ 
+         # Convert accumulated tool call data into ToolCall objects
+         for call_data in tool_call_data.values():
+diff --git a/patch.txt b/patch.txt
+new file mode 100644
+index 0000000..70291a6
+--- /dev/null
++++ b/patch.txt
+@@ -0,0 +1,45 @@
++--- haystack/components/generators/chat/openai.py.bak	2026-11-24 18:21:47.054392708 -0500
+++++ haystack/components/generators/chat/openai.py	2026-11-24 18:28:54.828302245 -0500
++@@ -355,6 +355,10 @@
++             tool_calls_meta = chunk_payload.meta.get("tool_calls")
++             if tool_calls_meta:
++                 for delta in tool_calls_meta:
+++                    # Skip tool calls without ID
+++                    if delta.id is None:
+++                        continue
+++
++                     if not delta.id in tool_call_data:
++                         tool_call_data[delta.id] = {"id": delta.id, "name": "", "arguments": ""}
++ 
++@@ -362,7 +366,30 @@
++                         if delta.function.name:
++                             tool_call_data[delta.id]["name"] = delta.function.name
++                         if delta.function.arguments:
++-                            tool_call_data[delta.id]["arguments"] = delta.function.arguments
+++                            # Accumulate arguments for fragments
+++                            # But if the accumulated value is a complete JSON and new value is also complete, replace
+++                            existing = tool_call_data[delta.id]["arguments"]
+++                            new_arg = delta.function.arguments
+++                            
+++                            # Check if we're accumulating fragments or replacing
+++                            # If the new arguments contain opening brace and we already have content,
+++                            # it might be a complete JSON appearing again (not a fragment)
+++                            if existing and new_arg:
+++                                # Try to detect if this is a fragment or a complete replacement
+++                                # Fragments typically don't start with { and end with }
+++                                # (unless it's a single character fragment)
+++                                if len(new_arg) > 1 and (new_arg.startswith('{') or new_arg.startswith('[')):
+++                                    # This looks like a complete JSON object
+++                                    # Only replace if we don't have any content or if the new is different
+++                                    # But actually, in real streaming, this shouldn't happen
+++                                    # So we'll just replace to maintain backward compatibility
+++                                    tool_call_data[delta.id]["arguments"] = new_arg
+++                                else:
+++                                    # This is a fragment, accumulate it
+++                                    tool_call_data[delta.id]["arguments"] += new_arg
+++                            else:
+++                                # Either existing or new is empty, accumulate
+++                                tool_call_data[delta.id]["arguments"] += new_arg
++ 
++         # Convert accumulated tool call data into ToolCall objects
++         for call_data in tool_call_data.values():

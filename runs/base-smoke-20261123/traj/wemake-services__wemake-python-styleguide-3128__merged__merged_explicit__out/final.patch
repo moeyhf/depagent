@@ -1,0 +1,123 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 8620896..0affe72 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -21,6 +21,7 @@ Semantic versioning in our case means:
+ 
+ ### Features
+ 
++- Reworks `WPS303` to only allow underscores with exactly 3 digits to the right, #3123
+ - Adds official `python3.13` support
+ - **Breaking**: Drops `python3.9` support
+ - **Breaking**: Drops `nitpick` support
+diff --git a/wemake_python_styleguide/violations/consistency.py b/wemake_python_styleguide/violations/consistency.py
+index 4b2a224..1b10bf7 100644
+--- a/wemake_python_styleguide/violations/consistency.py
++++ b/wemake_python_styleguide/violations/consistency.py
+@@ -258,31 +258,37 @@ class UnicodeStringViolation(TokenizeViolation):
+ @final
+ class UnderscoredNumberViolation(TokenizeViolation):
+     """
+-    Forbid underscores (``_``) in numbers.
++    Forbid underscores (``_``) in numbers unless they have exactly 3 digits to the right.
+ 
+     Reasoning:
+-        It is possible to write ``1000`` in three different ways:
++        It is possible to write ``1000`` in multiple ways with underscores:
+         ``1_000``, ``10_00``, and ``100_0``.
+         And it would be still the same number.
+         Count how many ways there are to write bigger numbers.
+         Currently, it all depends on the cultural habits of the author.
+-        We enforce a single way to write numbers: without the underscore.
++        We enforce a single way to write numbers: only with underscores that have
++        exactly 3 digits to the right (like ``1_000``).
+ 
+     Solution:
+-        Numbers should be written as numbers: ``1000``.
+-        If you have a very big number with a lot of zeros, use multiplication.
++        Numbers should be written with underscores only when they have exactly
++        3 digits to the right of each underscore.
++        For example: ``1_000``, ``10_000``, ``100_000``, ``1_000_000``.
+ 
+     Example::
+ 
+         # Correct:
+-        phone = 88313443
+-        million = 1000000
++        phone = 1_000
++        million = 1_000_000
+ 
+         # Wrong:
+         phone = 8_83_134_43
+         million = 100_00_00
++        small = 1_00
++        medium = 10_00
+ 
+     .. versionadded:: 0.1.0
++    .. versionchanged:: 1.0.0
++       Now only allows underscores with exactly 3 digits to the right.
+ 
+     """
+ 
+diff --git a/wemake_python_styleguide/visitors/tokenize/primitives.py b/wemake_python_styleguide/visitors/tokenize/primitives.py
+index 693ee79..7ff7b5e 100644
+--- a/wemake_python_styleguide/visitors/tokenize/primitives.py
++++ b/wemake_python_styleguide/visitors/tokenize/primitives.py
+@@ -26,6 +26,47 @@ def _replace_braces(string: str) -> str:
+     return string.lstrip("'").rstrip("'")
+ 
+ 
++def _has_valid_underscores(number_str: str) -> bool:
++    """
++    Check if all underscores in a number have exactly 3 digits on the right.
++    
++    Returns True if valid (all underscores have 3 digits on the right).
++    Returns False if invalid (any underscore doesn't have 3 digits on the right).
++    
++    Examples:
++        True: 1_000, 10_000, 100_000, 1_000_000
++        False: 1_00, 10_00, 3_3.3, 333_555
++    """
++    # Remove sign prefixes
++    if number_str.startswith(('+', '-')):
++        number_str = number_str[1:]
++    
++    # If no underscore, it's always valid
++    if '_' not in number_str:
++        return True
++    
++    # Find all underscores and check each one
++    for i, char in enumerate(number_str):
++        if char == '_':
++            # Check what's to the right
++            right_part = number_str[i+1:]
++            
++            # Must have at least 3 characters to the right
++            if len(right_part) < 3:
++                return False
++            
++            # Check if the next 3 characters are digits
++            if not right_part[:3].isdigit():
++                return False
++            
++            # Check that the 4th character (if exists) is not a digit
++            # This ensures we have exactly 3 digits, not more
++            if len(right_part) > 3 and right_part[3].isdigit():
++                return False
++    
++    return True
++
++
+ @final
+ class WrongNumberTokenVisitor(BaseTokenVisitor):
+     """Visits number tokens to find incorrect usages."""
+@@ -54,7 +95,8 @@ class WrongNumberTokenVisitor(BaseTokenVisitor):
+         self._check_float_zeros(token)
+ 
+     def _check_underscored_number(self, token: tokenize.TokenInfo) -> None:
+-        if '_' in token.string:
++        # Only flag if underscores don't have exactly 3 digits on the right
++        if not _has_valid_underscores(token.string):
+             self.add_violation(
+                 consistency.UnderscoredNumberViolation(
+                     token,

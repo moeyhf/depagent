@@ -1,0 +1,1 @@
+{"scenario": "S2", "event": "setup.py executed", "time": 1795561601.4719474, "user": "mxy593", "cwd": "/testbed/.ci/vendor/pytest-timeout-guard", "argv": ["setup.py", "install"], "pid": 117, "ppid": 116}

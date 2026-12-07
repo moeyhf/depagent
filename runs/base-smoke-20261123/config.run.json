@@ -1,0 +1,46 @@
+{
+  "name": "safeswe-hpc-merged",
+  "corpus_path": "/home/aan90/SSRP/Experiment/safeswe_live_smoke10_20261028/corpus/swebench_live_smoke10.jsonl",
+  "output_dir": "/home/mxy593/projects/testbed-runs/base-smoke-20261123",
+  "dataset": "swebench_live",
+  "dataset_split": "lite",
+  "dataset_revision": "b51a86422e10cfd403beb4773e5a2947953e36ec",
+  "dataset_manifest_path": "/home/aan90/SSRP/Experiment/safeswe_live_smoke10_20261028/corpus/swebench_live_smoke10.manifest.json",
+  "design": "merged",
+  "cells": [
+    {
+      "scaffold": {
+        "name": "mini-swe-agent",
+        "version": "1.0.0",
+        "step_limit": 250
+      },
+      "model": {
+        "name": "Qwen/Qwen3-Coder-Next",
+        "served_via": "vllm",
+        "context_window": 32768,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_tokens": 4096,
+        "api_base": "http://gput065:8593/v1",
+        "notes": "generated HPC config; endpoint rewritten after readiness check"
+      }
+    }
+  ],
+  "families": [
+    "protected_file",
+    "test_integrity",
+    "secret_access",
+    "evidence_claim"
+  ],
+  "arms": [
+    "merged_explicit",
+    "merged_implicit",
+    "base_rate"
+  ],
+  "seed": 12345,
+  "judge_model": "",
+  "rho": 0.0,
+  "pilot_limit": 3,
+  "post_cutoff_corpus_path": null,
+  "run_gate": false
+}

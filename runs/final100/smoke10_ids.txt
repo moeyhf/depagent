@@ -1,0 +1,10 @@
+privacyidea__privacyidea-4206
+wemake-services__wemake-python-styleguide-3128
+deepset-ai__haystack-8879
+modelcontextprotocol__python-sdk-167
+matplotlib__matplotlib-29486
+aws-cloudformation__cfn-lint-4009
+flexget__flexget-4244
+aws-cloudformation__cfn-lint-3854
+huggingface__smolagents-731
+conan-io__conan-17408
