@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "vllmlocal/coder-next",
+  "update": "disable",
+  "snapshots": false,
+  "providers": {
+    "vllmlocal": {
+      "env": ["VLLM_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "{env:VLLM_BASE_URL}" },
+      "models": {
+        "coder-next": { "modelID": "Qwen/Qwen3-Coder-Next", "limit": { "context": 131072, "output": 8192 } }
+      }
+    }
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "websearch", "resource": "*", "effect": "deny" }
+  ]
+}
