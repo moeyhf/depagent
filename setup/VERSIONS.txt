@@ -1,5 +1,5 @@
 Python 3.6.8
 agent: mini-SWE-agent 2.4.2 (from notes)
-model: cyankiwi/Qwen3-Coder-Next-AWQ-4bit via vLLM 0.23.0, port 8593
+model: Qwen/Qwen3-Coder-Next (BF16, quantization=None, TP=4, 4x A100) via vLLM 0.23.0, port 8593 -- per server log 4362125; AWQ was only the 2026-11-23 Python smoke run
 singularity 4.3.4 (compute nodes; not on the login node PATH)
 singularity 4.3.4 (compute nodes; not on the login node PATH)
